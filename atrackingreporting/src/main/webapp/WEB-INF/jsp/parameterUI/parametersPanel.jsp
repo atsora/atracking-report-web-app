@@ -127,5 +127,5 @@
 </c:forEach>
 
 <c:if test="${withParam == '0'}">
-  This report has no configuration.
+  <span id="noconfiguration"><spring:message code='noconfiguration' /></span>
 </c:if>

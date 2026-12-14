@@ -57,7 +57,7 @@ public class ListReportController {
     return "listreport";
   }
 
-  @RequestMapping("/reportdescription")
+  @RequestMapping(value = "/reportdescription", produces = "application/json;charset=UTF-8")
   public @ResponseBody
   Report getReportDescription(@RequestParam(value = "reportid", required = true) String reportId, HttpServletRequest req, HttpServletResponse resp,
       Model model, Locale locale) throws NullPointerException, SecurityException, EngineException, IOException, BirtException {

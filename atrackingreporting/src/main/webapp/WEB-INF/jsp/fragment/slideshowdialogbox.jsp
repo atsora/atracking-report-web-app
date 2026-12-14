@@ -5,9 +5,9 @@
   <div>
 	  <spring:message code="delayoftransition"/>&nbsp;:&nbsp;&nbsp;
     <p>
-      <input type="radio" name="delayoftransition" value="slow">Slow<br>
-      <input type="radio" name="delayoftransition" value="normal" checked>Normal<br>
-      <input type="radio" name="delayoftransition" value="fast">Fast
+      <input type="radio" name="delayoftransition" value="slow"><spring:message code='transition.slow' /><br>
+      <input type="radio" name="delayoftransition" value="normal" checked><spring:message code='transition.normal' /><br>
+      <input type="radio" name="delayoftransition" value="fast"><spring:message code='transition.fast' />
     </p>
   </div>
   <div>

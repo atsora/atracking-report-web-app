@@ -226,7 +226,7 @@ var favoriteManager = {
     // Display them
     if (this._favorites == null || this._favorites.length == 0) {
       // Display "no favorite yet"
-      $('#favorite-list').append("No favorites yet");
+      $('#favorite-list').append(trHtml('noFavorite'));
     } else {
       // Fill with all favorites
       for (var i = 0; i < this._favorites.length; i++) {
@@ -239,10 +239,10 @@ var favoriteManager = {
             (this._favorites[i].description != "" ? ", " : "") + this._favorites[i].description + "</div>" +
             "</div>" +
             "<div class='favorite-actions'>" +
-            "<button title='Edit' class='editfavorite ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only' value='" + i + "'></button>" +
-            "<button title='View' class='viewfavorite ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only' value='" + i +
+            "<button title='" + trHtml('edit') + "' class='editfavorite ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only' value='" + i + "'></button>" +
+            "<button title='" + trHtml('view') + "' class='viewfavorite ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only' value='" + i +
             "'" + ((this._favorites[i].reportParameters == "" || this._favorites[i].reportParameters == null) ? " disabled" : "") + "></button>" +
-            "<button title='Delete' class='deletefavorite ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only' value='" + i + "'></button>" +
+            "<button title='" + trHtml('delete') + "' class='deletefavorite ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only' value='" + i + "'></button>" +
             "</div>" +
             "</div>");
 
@@ -326,8 +326,7 @@ var favoriteManager = {
         });
       },
       error: function (jqXHR, textStatus, errorThrown) {
-        customDialog.openError("Error when trying to open the description of '" + reportPath +
-          "'. Error: " + textStatus + ", " + errorThrown);
+        customDialog.openError(tr('descriptionError', reportPath, textStatus + ", " + errorThrown));
       }
     });
   },
@@ -348,7 +347,7 @@ var favoriteManager = {
 
       if (index == null || parseInt(index) >= this._favorites.length) {
         // Cannot update favorite
-        customDialog.openWarning("Cannot update the favorite: please check the parameters.");
+        customDialog.openWarning(tr('favoriteInvalidParameters'));
         return;
       }
 
@@ -373,10 +372,10 @@ var favoriteManager = {
       this._saveFavorites();
 
       // Confirmation popup
-      customDialog.openInfo("The favorite has been updated successfully!");
+      customDialog.openInfo(tr('favoriteUpdated'));
     } else {
       // Cannot update favorite
-      customDialog.openWarning("Cannot update the favorite: please check the parameters.");
+      customDialog.openWarning(tr('favoriteInvalidParameters'));
     }
 
     this.updateInterface();
@@ -409,7 +408,7 @@ function loadDescription(report) {
   var textDescription = report.description;
 
   if (textDescription == "null")
-    textDescription = "No description";
+    textDescription = tr('noDescription');
 
   //$('x-markdowntext')[0].setText(textDescription); // Mardown formatted !
   $('.report-description-details')[0].setText(textDescription); // Mardown formatted !
@@ -431,13 +430,13 @@ function prepareParameters(result) {
   $('#reportparameters .tile-content').append(result);
 
   // Transform select with the jquery library "chosen"
-  $(".chosen_select").chosen({ disable_search_threshold: 5 });
+  $(".chosen_select").chosen(chosenOptions({ disable_search_threshold: 5 }));
 }
 
 function setDialogBoxes() {
   // Dialog "Add a favorite"
   customDialog.initialize("#addfavoritedialogbox", {
-    title: "Add a favorite",
+    title: tr('addFavorite'),
     autoClose: true,
     onOpen: function () {
       // Prefill the name
@@ -470,7 +469,7 @@ function setDialogBoxes() {
 
       // Close the dialog and display a confirmation
       uiManager.closeAllDialogs();
-      customDialog.openInfo("The favorite has been added successfully!");
+      customDialog.openInfo(tr('favoriteAdded'));
     }
   });
 }
@@ -487,15 +486,15 @@ function setFavoriteSystem() {
   $('#updatefavoritebtn').click(function () {
     var favoriteNumber = $(this).attr("favoriteNumber");
     favoriteManager.updateFavorite(favoriteNumber);
-    customDialog.openInfo("The favorite has been updated successfully!");
+    customDialog.openInfo(tr('favoriteUpdated'));
   });
 
   // Delete favorite button (elements are generated dynamically)
   $('#favorite-list').on('click', '.deletefavorite', function (event) {
-    customDialog.openConfirm("Are you sure you want to delete this favorite?", "Confirmation",
+    customDialog.openConfirm(tr('favoriteDeleteConfirmation'), tr('confirmation'),
       function () {
         favoriteManager.deleteFavorite($(event.target).val());
-        customDialog.openInfo("The favorite has been deleted successfully!");
+        customDialog.openInfo(tr('favoriteDeleted'));
       });
   });
 
@@ -621,7 +620,7 @@ $(document).ready(function () {
     if (aReportTemplate.isValid) {
       launchViewer(aReportTemplate.name, aReportTemplate.getQueryParametersString());
     } else {
-      customDialog.openWarning("Cannot open the view: please check the parameters.");
+      customDialog.openWarning(tr('viewInvalidParameters'));
     }
   });
 

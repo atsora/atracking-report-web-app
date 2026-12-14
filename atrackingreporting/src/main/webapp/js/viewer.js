@@ -309,7 +309,7 @@ function settingDialogbox() {
   $("#printpagerange").prop("disabled", true);
 
   customDialog.initialize("#printdialogbox", {
-    title: "Print report",
+    title: tr('printReport'),
     autoClose: false,
     onOk: function () {
       var format = $("input[name='printformat']:radio:checked").val();
@@ -321,7 +321,7 @@ function settingDialogbox() {
       if (page == 'RANGE') {
         pagerange = $("#printpagerange").val();
         if (!isvalidpagerange(pagerange, totalpage)) {
-          customDialog.openWarning('Page range is not valid!');
+          customDialog.openWarning(tr('invalidPageRange'));
           return;
         }
         url = url + '&__pagerange=' + pagerange;
@@ -363,7 +363,7 @@ function settingDialogbox() {
   $("#exportselect").change();
 
   customDialog.initialize("#exportdialogbox", {
-    title: "Export report",
+    title: tr('exportReport'),
     autoClose: false,
     onOpen: function () { $("#exportformat").val('pdf'); },
     onOk: function () {
@@ -376,7 +376,7 @@ function settingDialogbox() {
       if (page == 'RANGE') {
         pagerange = $("#exportpagerange").val();
         if (!isvalidpagerange(pagerange, totalpage)) {
-          customDialog.openWarning('Page range is not valid!');
+          customDialog.openWarning(tr('invalidPageRange'));
           return;
         }
         url = url + '&__pagerange=' + pagerange;
@@ -393,14 +393,14 @@ function settingDialogbox() {
 
   /* SLIDESHOW DIALOG BOX */
   customDialog.initialize("#slideshowdialogbox", {
-    title: "Start slideshow",
+    title: tr('startSlideshow'),
     autoClose: false,
     onOk: function () {
       var refreshtime = parseInt($('#delayofrefresh').val());
       var delayoftransition = $('input[name=delayoftransition]:checked').val();
       if (refreshtime == null || refreshtime < 1 || refreshtime > 1000 || isNaN(refreshtime) ||
         (delayoftransition != 'slow' && delayoftransition != 'normal' && delayoftransition != 'fast')) {
-        customDialog.openWarning("Cannot start the slideshow: please check the parameters.");
+        customDialog.openWarning(tr('slideshowInvalidParameters'));
       } else {
         // Close the dialog and activate the slideshow 
         customDialog.close("#slideshowdialogbox")
@@ -412,7 +412,7 @@ function settingDialogbox() {
 
   /* PARAMETER DIALOG BOX */
   customDialog.initialize("#parameterdialogboxcontainer", {
-    title: "Update parameters",
+    title: tr('updateParameters'),
     autoClose: false,
     onOk: function () {
       var aReportTemplate = new ReportTemplate();
@@ -497,13 +497,13 @@ function actionBtn() {
       success: function (result) {
         // Button for validation?
         $('#parameterdialogboxcontainer').html(result);
-        if (result.indexOf('This report has no configuration') >= 0)
+        if ($('#noconfiguration').length > 0)
           customDialog.setAttribute("#parameterdialogboxcontainer", "okButton", "hidden");
         else
           customDialog.setAttribute("#parameterdialogboxcontainer", "okButton", null);
 
         // Transform select with the jquery library "chosen"
-        $(".chosen_select").chosen({ disable_search_threshold: 5 });
+        $(".chosen_select").chosen(chosenOptions({ disable_search_threshold: 5 }));
 
         customDialog.closeLoader();
         customDialog.open("#parameterdialogboxcontainer");
@@ -662,7 +662,7 @@ function gotopage(targetedpage, bookmark, refresh) {
   var totalpage = parseInt($('#totalpage').html());
 
   if (!utils.isValidValue(targetedpage, 'INTEGER') || targetedpage < 1 || targetedpage > totalpage) {
-    customDialog.openWarning('Requested page number ' + targetedpage + ' is not correct.\nPage number must be between 1 and ' + totalpage);
+    customDialog.openWarning(tr('invalidPageNumber', targetedpage, totalpage));
     $('#pagenumber').val($('#currentpage').val());
     return;
   }
@@ -696,7 +696,7 @@ function gotopage(targetedpage, bookmark, refresh) {
         if (!refresh)
           pageLoading = false;
         updatePageNavigation();
-        onPageError(response.error || 'Error when trying to load a page.', refresh);
+        onPageError(response.error || tr('pageError'), refresh);
         return;
       }
 
@@ -742,7 +742,7 @@ function gotopage(targetedpage, bookmark, refresh) {
           updateTocSelection();
         }
       }).fail(function (jqXHR, textStatus, errorThrown) {
-        onPageError('Error when trying to load a page: ' + errorThrown + ' (status ' + textStatus + ').', refresh);
+        onPageError(tr('pageErrorDetails', errorThrown + ' (' + textStatus + ')'), refresh);
       }).always(function () {
         if (!refresh)
           pageLoading = false;
@@ -751,12 +751,7 @@ function gotopage(targetedpage, bookmark, refresh) {
     error: function (jqXHR, textStatus, errorThrown) {
       if (!refresh)
         pageLoading = false;
-      var error = 'Error when trying to load a page';
-      if (errorThrown != "")
-        error += ": " + errorThrown;
-      if (textStatus != "")
-        error += " (status " + textStatus + ")";
-      error += ".";
+      var error = tr('pageErrorDetails', errorThrown != "" ? errorThrown + ' (' + textStatus + ')' : textStatus);
       console.error(error);
       onPageError(error, refresh);
     }
@@ -842,7 +837,7 @@ function onReportReady() {
       }
     },
     error: function (jqXHR, textStatus, errorThrown) {
-      customDialog.openError('Cannot load the table of content: ' + textStatus + ', ' + errorThrown);
+      customDialog.openError(tr('tocError', textStatus + ', ' + errorThrown));
       console.error('ajax error : status = ' + textStatus + '  -  error = ' + errorThrown);
     }
   });
@@ -853,8 +848,7 @@ $(document).ready(function () {
   let href = window.location.href;
   let idx = href.indexOf('PulseDateRange');
   if (idx != -1) {
-    customDialog.openError('Cannot run the report, old parameter is used: PulseDateRange. '
-      + 'Please. Change your bookmark');
+    customDialog.openError(tr('oldParameter', 'PulseDateRange'));
     console.error('old parameter used: PulseDateRange - in URL = ' + href);
 
     $('.slideshow-warning').hide();
@@ -862,8 +856,7 @@ $(document).ready(function () {
   }
   idx = href.indexOf('PulseDateTimeRange');
   if (idx != -1) {
-    customDialog.openError('Cannot run the report, old parameter is used: PulseDateTimeRange. '
-      + 'Please. Change your bookmark');
+    customDialog.openError(tr('oldParameter', 'PulseDateTimeRange'));
     console.error('old parameter used: PulseDateTimeRange - in URL = ' + href);
 
     $('.slideshow-warning').hide();
@@ -872,7 +865,7 @@ $(document).ready(function () {
 
   // Page in loading state (some elements are hidden)
   $(document.body).addClass('loading');
-  customDialog.openLoader(null, 'Your report is being generated (the operation can take a few minutes).');
+  customDialog.openLoader(null, tr('generating'));
 
   // Configure header and dialogs
   settingDialogbox();
@@ -890,7 +883,7 @@ $(document).ready(function () {
       dataType: 'json',
       success: function (result) {
         if (result.error != "") {
-          customDialog.openError('Cannot run the report: ' + result.error);
+          customDialog.openError(tr('runError', result.error));
         } else {
           // Fill different parameters in the page
           $('#viewingsession').val(result.sessionid);
@@ -905,7 +898,7 @@ $(document).ready(function () {
         }
       },
       error: function (jqXHR, textStatus, errorThrown) {
-        customDialog.openError('Cannot run the report: ' + textStatus + ', ' + errorThrown);
+        customDialog.openError(tr('runError', textStatus + ', ' + errorThrown));
         console.error('ajax error : status = ' + textStatus + '  -  error = ' + errorThrown);
       },
       complete: function (resultat, statut) {

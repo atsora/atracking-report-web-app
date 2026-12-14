@@ -138,7 +138,7 @@ $(function()
   // Default values
   let defaultValues = getOptionValues('option[isdefault="true"]');
   
-  $('.${scalarParameter.name}_input').chosen().change(function()
+  $('.${scalarParameter.name}_input').chosen(chosenOptions()).change(function()
   {
     // New state of the selection
     let currentValues = getOptionValues('option:selected');

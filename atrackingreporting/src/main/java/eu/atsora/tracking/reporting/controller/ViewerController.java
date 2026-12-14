@@ -76,7 +76,7 @@ public class ViewerController
     - 99: unknown error
   */
   @SuppressWarnings("unchecked")
-  @RequestMapping("/runreport")
+  @RequestMapping(value = "/runreport", produces = "application/json;charset=UTF-8")
   public @ResponseBody
   Map<String, String> runReport(Locale locale, HttpServletRequest req, Model model)
   {
@@ -151,9 +151,9 @@ public class ViewerController
 
       // Find the mandatory parameter "__report" and process it
       if (!parameterMap.containsKey("__report"))
-        return new Triplet<ViewingSession, Integer, String>(null, 1, "report not specified");
+        return new Triplet<ViewingSession, Integer, String>(null, 1, I18nPulseReporting.getString("error.reportnotspecified", locale));
       if (parameterMap.get("__report").length != 1)
-        return new Triplet<ViewingSession, Integer, String>(null, 1, "report not specified");
+        return new Triplet<ViewingSession, Integer, String>(null, 1, I18nPulseReporting.getString("error.reportnotspecified", locale));
       
       String reportId = parameterMap.get("__report")[0];
       reportId = reportId.substring(reportId.replace("\\", "/").lastIndexOf("/") + 1); // Possibly remove the directory
@@ -164,7 +164,7 @@ public class ViewerController
       // Get the corresponding report template
       ReportTemplate reportTemplate = BirtEngineUtils.getReportTemplate(reportId, parameterMap, locale);
       if (reportTemplate == null)
-        return new Triplet<ViewingSession, Integer, String>(null, 2, "report template '" + reportId + "'not found");
+        return new Triplet<ViewingSession, Integer, String>(null, 2, I18nPulseReporting.getString("error.reportnotfound", locale, reportId));
 
       // Create a viewing session for the current report
       ViewingSessionManager sessionmanager = ViewingSessionManager.getInstance();
@@ -177,15 +177,8 @@ public class ViewerController
       // Check that report parameters are correct
       String[] invalidsParameters = reportViewer.validateParameterValue();
       if (invalidsParameters != null) {
-        String msg;
-        if (invalidsParameters.length == 1) {
-          msg = "following parameter is not valid: " + invalidsParameters[0];
-        } else {
-          msg = "following parameters are not valid: ";
-          for (int i = 0; i < invalidsParameters.length; i++) {
-            msg += (i > 0 ? ", " : "") + invalidsParameters[i];
-          }
-        }
+        String msg = I18nPulseReporting.getString(invalidsParameters.length == 1 ? "error.invalidparameter" : "error.invalidparameters",
+          locale, String.join(", ", invalidsParameters));
         return new Triplet<ViewingSession, Integer, String>(null, 3, msg);
       }
 
@@ -230,7 +223,7 @@ public class ViewerController
   }
 
   @SuppressWarnings("unchecked")
-  @RequestMapping("/getviewingpage")
+  @RequestMapping(value = "/getviewingpage", produces = "application/json;charset=UTF-8")
   public @ResponseBody
   Map<String, String> getViewingPage(
       @RequestParam(value = "__page", required = true, defaultValue = "1") int pagenumber,

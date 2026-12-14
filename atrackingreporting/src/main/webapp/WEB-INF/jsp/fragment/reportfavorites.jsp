@@ -4,7 +4,7 @@
 <input id="basedirectory" type="hidden" value="${reportTree.baseDir}" />
 <div id="reportfavorites" class="tile-container">
   <div class="tile">
-    <div class="tile-title title">Favorites</div>
+    <div class="tile-title title"><spring:message code='favorites' /></div>
     <div class="tile-content">
       <div id="favorite-list"></div>
     </div>

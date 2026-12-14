@@ -62,6 +62,9 @@
     src="<%=request.getContextPath()%>/js/translation_component_default.js?v=${f:getAutoVersioningSuffix()}"></script>
   <script type="text/javascript"
     src="<%=request.getContextPath()%>/js/pulse.exports.light.js?v=${f:getAutoVersioningSuffix()}"></script>
+  <%@ include file="fragment/translations.jsp"%>
+  <script type="text/javascript"
+    src="<%=request.getContextPath()%>/js/translate.js?v=${f:getAutoVersioningSuffix()}"></script>
   <script type="text/javascript"
     src="<%=request.getContextPath()%>/js/reporttemplate.js?v=${f:getAutoVersioningSuffix()}"></script>
  <script type="text/javascript"
@@ -90,17 +93,17 @@
   <div id="header">
     <div id="header-right">
       <div id="header-menu">
-        <button id="actionbtn" class="button2 dropdown-button" title="actions" role="button" aria-disabled="false">
+        <button id="actionbtn" class="button2 dropdown-button" title="<spring:message code='actionsbtntitle' />" role="button" aria-disabled="false">
           <span class="button2-icon"></span>
         </button>
         <div id="header-menu-dropdown" class="dropdown-content">
-          <div id="configurationbtn" class="header-menu-item">Configuration</div>
+          <div id="configurationbtn" class="header-menu-item"><spring:message code='configuration' /></div>
         </div>
       </div>
     </div>
     <div class="header-close-to-right">
       <div id="help-div">
-        <button id="help-icon" class="button2" title="help" role="button" aria-disabled="false">
+        <button id="help-icon" class="button2" title="<spring:message code='helpbtntitle' />" role="button" aria-disabled="false">
         </button>
       </div>
     </div>
@@ -108,7 +111,7 @@
       <x-logindisplay donotuseinline='true'></x-logindisplay>
     </div>
     <div id="header-left">
-      <button id="menubtn" class="button2" title="menu" role="button" aria-disabled="false">
+      <button id="menubtn" class="button2" title="<spring:message code='menubtntitle' />" role="button" aria-disabled="false">
         <span class="button2-icon"></span>
       </button>
     </div>
@@ -157,14 +160,14 @@
         <input type="checkbox" id="darkthemebtn">
         <div class="slider round"></div>
       </label>
-      <span>Dark theme</span>
+      <span><spring:message code='darktheme' /></span>
     </div>
     <div class="header-menu-switch">
       <label class="switch">
         <input type="checkbox" id="newtabbtn">
         <div class="slider round"></div>
       </label>
-      <span>Open report in a new tab</span>
+      <span><spring:message code='openinnewtab' /></span>
     </div>
   </div>
 </body>

@@ -302,13 +302,13 @@ function prepareConfigurationPanel() {
       window.open(pdfPath, 'resizable,scrollbars');
     }
     else {
-      customDialog.openInfo("File not found !");
+      customDialog.openInfo(tr('fileNotFound'));
     }
   });
 
   // Create a dialog for the configurations
   customDialog.initialize("#configurationpanel", {
-    title: "Configuration",
+    title: tr('configuration'),
     autoClose: true,
     cancelButton: "hidden"
   });

@@ -19,12 +19,12 @@ function ScalarParameter(element) {
   this._setParametersErrorMsg = function () {
     if (this.value == null || this.value.length == 0) {
       if (this.required == 'true') {
-        this._element.find('.parametererrormsg').show().html('This parameter must be specified');
+        this._element.find('.parametererrormsg').show().html(tr('parameterRequired'));
       }
     } else {
       for (var i = 0; i < this.value.length; i++) {
         if (!utils.isValidValue(this.value[i], this.datatype)) {
-          this._element.find('.parametererrormsg').show().html('Incorrect value');
+          this._element.find('.parametererrormsg').show().html(tr('incorrectValue'));
           break;
         }
       }
@@ -279,16 +279,16 @@ function GroupParameter(element) {
         var maxDateInvalid = maxdateparameter == null || maxdateparameter.value == null || !maxdateparameter.isValid();
 
         if (minDateInvalid && maxDateInvalid) {
-          this._errorMessage = 'Start and end dates must be provided.';
+          this._errorMessage = tr('datesRequired');
           return false;
         } else if (minDateInvalid) {
-          this._errorMessage = 'Start date must be provided.';
+          this._errorMessage = tr('startDateRequired');
           return false;
         } else if (maxDateInvalid) {
-          this._errorMessage = 'End date must be provided.';
+          this._errorMessage = tr('endDateRequired');
           return false;
         } else if (moment(maxdateparameter.value[0]).isBefore(mindateparameter.value[0])) {
-          this._errorMessage = 'Start date should come before end date.';
+          this._errorMessage = tr('datesOrder');
           return false;
         }
         break;
@@ -302,7 +302,7 @@ function GroupParameter(element) {
             // If a unique element is needed, it must be specified
             if (parameter.parametertype == "SIMPLE" &&
               (parameter.value[0] == "_NULL" || parameter.value[0] == -1)) {
-              this._errorMessage = (this.displayform == "MACHINES" ? "A machine" : "An element") + " must be selected";
+              this._errorMessage = tr(this.displayform == "MACHINES" ? 'machineMustBeSelected' : 'elementMustBeSelected');
               return false;
             }
           }

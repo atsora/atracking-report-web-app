@@ -60,6 +60,9 @@
     src="<%=request.getContextPath()%>/js/translation_component_default.js?v=${f:getAutoVersioningSuffix()}"></script>
   <script type="text/javascript"
     src="<%=request.getContextPath()%>/js/pulse.exports.light.js?v=${f:getAutoVersioningSuffix()}"></script>
+  <%@ include file="fragment/translations.jsp"%>
+  <script type="text/javascript"
+    src="<%=request.getContextPath()%>/js/translate.js?v=${f:getAutoVersioningSuffix()}"></script>
   <script type="text/javascript"
     src="<%=request.getContextPath()%>/js/reporttemplate.js?v=${f:getAutoVersioningSuffix()}"></script>
   <script type="text/javascript"
@@ -92,46 +95,46 @@
   <div id="header">
     <div id="header-right">
       <div class="header-actions">
-        <button id="parameterbtn" class="button2" title="Change parameters" role="button" aria-disabled="false">
+        <button id="parameterbtn" class="button2" title="<spring:message code='changeparameters' />" role="button" aria-disabled="false">
           <span class="button2-icon"></span>
         </button>
-        <button id="exportbtn" class="button2" title="Save the report in a file (pdf, excel, ...)" role="button"
+        <button id="exportbtn" class="button2" title="<spring:message code='savereport' />" role="button"
           aria-disabled="false">
           <span class="button2-icon"></span>
         </button>
-        <button id="printbtn" class="button2" title="Print the report" role="button" aria-disabled="false">
+        <button id="printbtn" class="button2" title="<spring:message code='printthereport' />" role="button" aria-disabled="false">
           <span class="button2-icon"></span>
         </button>
-        <button id="slideshowbtn" class="button2" title="Start slideshow" role="button" aria-disabled="false">
+        <button id="slideshowbtn" class="button2" title="<spring:message code='js.startSlideshow' />" role="button" aria-disabled="false">
           <span class="button2-icon"></span>
         </button>
       </div>
       <div id="header-menu">
-        <button id="actionbtn" class="button2 dropdown-button" title="actions" role="button" aria-disabled="false">
+        <button id="actionbtn" class="button2 dropdown-button" title="<spring:message code='actionsbtntitle' />" role="button" aria-disabled="false">
           <span class="button2-icon"></span>
         </button>
         <div id="header-menu-dropdown" class="dropdown-content">
-          <div class="header-menu-item" id="parameterbtn2" title="Change parameters">
-            Change parameters
+          <div class="header-menu-item" id="parameterbtn2" title="<spring:message code='changeparameters' />">
+            <spring:message code='changeparameters' />
           </div>
-          <div class="header-menu-item" id="exportbtn2" title="Save the report in a file (pdf, excel, ...)">
-            Export report
+          <div class="header-menu-item" id="exportbtn2" title="<spring:message code='savereport' />">
+            <spring:message code='js.exportReport' />
           </div>
-          <div class="header-menu-item" id="printbtn2" title="Print the report">
-            Print report
+          <div class="header-menu-item" id="printbtn2" title="<spring:message code='printthereport' />">
+            <spring:message code='js.printReport' />
           </div>
           <div class="header-menu-separator"></div>
           <div class="header-menu-item" id="slideshowbtn2">
-            Start slideshow
+            <spring:message code='js.startSlideshow' />
           </div>
         </div>
       </div>
     </div>
     <div id="header-left">
-      <button id="menubtn" class="button2" title="table of content" role="button" aria-disabled="false">
+      <button id="menubtn" class="button2" title="<spring:message code='tocbtntitle' />" role="button" aria-disabled="false">
         <span class="button2-icon"></span>
       </button>
-      <button id="homebtn" class="button2" title="home" role="button" aria-disabled="false">
+      <button id="homebtn" class="button2" title="<spring:message code='homebtntitle' />" role="button" aria-disabled="false">
         <span class="button2-icon"></span>
       </button>
     </div>
@@ -189,7 +192,7 @@
       <div class="slideshow-warning">
         <div class="slideshow-warning-inner">
           <div class="slideshow-warning-image"></div>
-          <div class="slideshow-warning-view-details">View details</div>
+          <div class="slideshow-warning-view-details"><spring:message code='viewdetails' /></div>
         </div>
       </div>
     </div>

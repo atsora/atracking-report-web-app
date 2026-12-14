@@ -105,10 +105,10 @@ var customDialog = {
       "</div>" +
       "<div class='customDialogContent'></div>" +
       "<div class='customDialogButtons'>" +
-      "<button class='customDialogCancel button2' title='Cancel' role='button' aria-disabled='false'><span class='button2-icon'></span></button>" +
-      "<button class='customDialogPrevious button2' title='Previous' role='button' aria-disabled='false'><span class='button2-icon'></span></button>" +
-      "<button class='customDialogNext button2' title='Next' role='button' aria-disabled='false'><span class='button2-icon'></span></button>" +
-      "<button class='customDialogOk button2' title='Ok' role='button' aria-disabled='false'><span class='button2-icon'></span></button>" +
+      "<button class='customDialogCancel button2' title='" + trHtml('cancel') + "' role='button' aria-disabled='false'><span class='button2-icon'></span></button>" +
+      "<button class='customDialogPrevious button2' title='" + trHtml('previous') + "' role='button' aria-disabled='false'><span class='button2-icon'></span></button>" +
+      "<button class='customDialogNext button2' title='" + trHtml('next') + "' role='button' aria-disabled='false'><span class='button2-icon'></span></button>" +
+      "<button class='customDialogOk button2' title='" + trHtml('ok') + "' role='button' aria-disabled='false'><span class='button2-icon'></span></button>" +
       "</div>" +
       "</div>" +
       "</div>");
@@ -235,7 +235,7 @@ var customDialog = {
   },
   openInfo: function (message, title, onOk) {
     var id = this._createDialog({
-      title: (title == null ? "Information" : title),
+      title: (title == null ? tr('information') : title),
       cancelButton: "hidden",
       previousButton: "hidden",
       autoClose: true,
@@ -248,7 +248,7 @@ var customDialog = {
   },
   openWarning: function (message, title, onOk) {
     var id = this._createDialog({
-      title: (title == null ? "Warning" : title),
+      title: (title == null ? tr('warning') : title),
       cancelButton: "hidden",
       previousButton: "hidden",
       autoClose: true,
@@ -261,7 +261,7 @@ var customDialog = {
   },
   openError: function (message, title, onOk) {
     var id = this._createDialog({
-      title: (title == null ? "Error" : title),
+      title: (title == null ? tr('error') : title),
       cancelButton: "hidden",
       previousButton: "hidden",
       autoClose: true,
@@ -274,7 +274,7 @@ var customDialog = {
   },
   openConfirm: function (message, title, onOk, onCancel) {
     var id = this._createDialog({
-      title: (title == null ? "Confirmation" : title),
+      title: (title == null ? tr('confirmation') : title),
       autoClose: true,
       autoDelete: true,
       onOk: onOk,
@@ -303,7 +303,7 @@ var customDialog = {
     // Create a new dialog with possibly a cancel button
     var id = (abortFunction == null) ?
       this._createDialog({
-        title: "Please wait...",
+        title: tr('pleaseWait'),
         cancelButton: "hidden",
         previousButton: "hidden",
         okButton: "hidden",
@@ -313,7 +313,7 @@ var customDialog = {
         autoDelete: true,
         cancelEnabled: false
       }) : this._createDialog({
-        title: "Please wait...",
+        title: tr('pleaseWait'),
         previousButton: "hidden",
         okButton: "hidden",
         nextButton: "hidden",

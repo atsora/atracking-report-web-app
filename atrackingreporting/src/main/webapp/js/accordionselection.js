@@ -338,14 +338,14 @@ var accordionSelection = {
     if (txt == "") {
       if (categories != null) {
         // Cells
-        var tmp = this._formatDisplayableElements(categories, "Group", "Groups");
+        var tmp = this._formatDisplayableElements(categories, tr('group'), tr('groups'));
         if (tmp != "")
           txt += (txt != "" ? "<br />" + tmp : tmp);
       }
     }
 
     if (txt == "")
-      txt = this._uniqueElement ? "No items selected" : "All items selected";
+      txt = this._uniqueElement ? tr('noItemSelected') : tr('allItemsSelected');
 
     return txt;
   },
@@ -361,28 +361,28 @@ var accordionSelection = {
 
     // Summary
     $(selector).append(
-      "<button title='Change selection' class='accordionSelectionDialogButton button2' id='accordionSelectionDialogButton-" + id + "' role='button' aria-disabled='false'>" +
+      "<button title='" + trHtml('changeSelection') + "' class='accordionSelectionDialogButton button2' id='accordionSelectionDialogButton-" + id + "' role='button' aria-disabled='false'>" +
       "<span class='button2-icon'></span>" +
       "</button>" +
       "<div class='accordionSelectionDialogSummary' id='accordionSelectionDialogSummary-" + id + "'></div>" +
       "<div class='accordionSelectionDialogPart1' id='accordionSelectionDialogPart1-" + id + "'>" +
       (uniqueElement ? "" :
-        "<label><input type='checkbox' class='accordionSelectionDialogCheckAll'><span>Select all</span></label>") +
+        "<label><input type='checkbox' class='accordionSelectionDialogCheckAll'><span>" + trHtml('selectAll') + "</span></label>") +
       "<div class='accordionSelectionDialogElementList'" + (uniqueElement ? "style='top: 4px;'" : "") + ">" +
       this._getElementList(id, uniqueElement) +
       "</div>" +
       "<div class='accordionSelectionDialogSearch'>" +
-      "<button title='Clear search' class='accordionSelectionDialogClearSearch button2' id='accordionSelectionDialogClearSearch-" + id + "' role='button' aria-disabled='false'>" +
+      "<button title='" + trHtml('clearSearch') + "' class='accordionSelectionDialogClearSearch button2' id='accordionSelectionDialogClearSearch-" + id + "' role='button' aria-disabled='false'>" +
       "<span class='button2-icon'></span>" +
       "</button>" +
-      "<span><input type='text' class='accordionSelectionDialogSearchInput' placeholder='Search...'></input></span>" +
+      "<span><input type='text' class='accordionSelectionDialogSearchInput' placeholder='" + trHtml('search') + "'></input></span>" +
       "</div>" +
       "</div>"
     );
 
     // Create a dialog
     customDialog.initialize("#accordionSelectionDialogPart1-" + id, {
-      title: uniqueElement ? "Select an item" : "Select items",
+      title: uniqueElement ? tr('selectItem') : tr('selectItems'),
       autoClose: false,
       onOpen: function () {
         // Reinitialize selection and view
@@ -392,7 +392,7 @@ var accordionSelection = {
       },
       onOk: function () {
         if ($("#accordionSelectionDialogPart1-" + id + " .accordionSelectionDialogElementList li[selection=true]").length == 0) {
-          customDialog.openError(uniqueElement ? "Please select one item." : "Please select at least one item.");
+          customDialog.openError(uniqueElement ? tr('itemRequired') : tr('itemsRequired'));
           return;
         }
         // Store the new parameters

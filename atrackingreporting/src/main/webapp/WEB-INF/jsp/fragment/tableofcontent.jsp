@@ -8,7 +8,7 @@
 
 <c:choose>
   <c:when test="${emptytoc}">
-    <div>Table of content not provided.</div>
+    <div><spring:message code='notableofcontent' /></div>
   </c:when>
   <c:when test="${!emptytoc}">
     <ul>
@@ -22,7 +22,7 @@
                 <span class='page_number'>${toc.pageNumber}</span>
                 <c:choose>
                   <c:when test="${empty toc.displayText}">
-                    <i>empty</i>
+                    <i><spring:message code='empty' /></i>
                   </c:when>
                   <c:otherwise>
                     ${toc.displayText}
@@ -38,7 +38,7 @@
                 <span class='page_number'>${toc.pageNumber}</span>
                 <c:choose>
                   <c:when test="${empty toc.displayText}">
-                    <i>empty</i>
+                    <i><spring:message code='empty' /></i>
                   </c:when>
                   <c:otherwise>
                     ${toc.displayText}

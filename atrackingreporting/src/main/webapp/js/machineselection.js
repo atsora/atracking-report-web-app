@@ -166,12 +166,12 @@ var machineSelection = {
     var data = this._dataManager.get(id);
     var categories = data['machineDataAdaptor'].getCategories();
     
-    var list = "<ul><li><ul><li><label><input type='checkbox' class='customMachineSelectionNoFilter'><span>No filter</span></label></li></ul></li>";
-    list += getCategoryList2("companyId", "Companies", categories.companies);
-    list += getCategoryList2("departmentId", "Departments", categories.departments);
-    list += getCategoryList2("categoryId", "Categories", categories.categories);
-    list += getCategoryList2("subcategoryId", "Subcategories", categories.subcategories);
-    list += getCategoryList2("cellId", "Cells", categories.cells);
+    var list = "<ul><li><ul><li><label><input type='checkbox' class='customMachineSelectionNoFilter'><span>" + trHtml('noFilter') + "</span></label></li></ul></li>";
+    list += getCategoryList2("companyId", trHtml('companies'), categories.companies);
+    list += getCategoryList2("departmentId", trHtml('departments'), categories.departments);
+    list += getCategoryList2("categoryId", trHtml('categories'), categories.categories);
+    list += getCategoryList2("subcategoryId", trHtml('subcategories'), categories.subcategories);
+    list += getCategoryList2("cellId", trHtml('cells'), categories.cells);
     
     return list + "</ul>";
   },
@@ -190,7 +190,7 @@ var machineSelection = {
       }
       list += "</ul>";
     } else {
-      list = "No machines";
+      list = trHtml('noMachine');
     }
     return list;
   },
@@ -376,32 +376,32 @@ var machineSelection = {
     if (txt == "") {
       if (categories != null) {
         // Companies
-        txt = this._formatDisplayableElements(categories.companies, "Company", "Companies");
+        txt = this._formatDisplayableElements(categories.companies, tr('company'), tr('companies'));
         
         // Departments
-        var tmp = this._formatDisplayableElements(categories.departments, "Department", "Departments");
+        var tmp = this._formatDisplayableElements(categories.departments, tr('department'), tr('departments'));
         if (tmp != "")
           txt += (txt != "" ? "<br />" + tmp : tmp);
         
         // Categories
-        var tmp = this._formatDisplayableElements(categories.categories, "Category", "Categories");
+        var tmp = this._formatDisplayableElements(categories.categories, tr('category'), tr('categories'));
         if (tmp != "")
           txt += (txt != "" ? "<br />" + tmp : tmp);
         
         // Subcategories
-        var tmp = this._formatDisplayableElements(categories.subcategories, "Subcategory", "Subcategories");
+        var tmp = this._formatDisplayableElements(categories.subcategories, tr('subcategory'), tr('subcategories'));
         if (tmp != "")
           txt += (txt != "" ? "<br />" + tmp : tmp);
         
         // Cells
-        var tmp = this._formatDisplayableElements(categories.cells, "Cell", "Cells");
+        var tmp = this._formatDisplayableElements(categories.cells, tr('cell'), tr('cells'));
         if (tmp != "")
           txt += (txt != "" ? "<br />" + tmp : tmp);
       }
     }
     
     if (txt == "")
-      txt = data['uniqueMachine'] ? "No machines selected" : "All machines selected";
+      txt = data['uniqueMachine'] ? tr('noMachineSelected') : tr('allMachinesSelected');
     
     return txt;
   },
@@ -416,7 +416,7 @@ var machineSelection = {
   
     // Summary
     $(selector).append(
-      "<button title='Change machines' class='machineSelectionDialogButton button2' id='machineSelectionDialogButton-" + id + "' role='button' aria-disabled='false'>" +
+      "<button title='" + trHtml('changeMachines') + "' class='machineSelectionDialogButton button2' id='machineSelectionDialogButton-" + id + "' role='button' aria-disabled='false'>" +
         "<span class='button2-icon'></span>" +
       "</button>" +
       "<div class='machineSelectionDialogSummary' id='machineSelectionDialogSummary-" + id + "'></div>" +
@@ -427,22 +427,22 @@ var machineSelection = {
       "</div>" +
       "<div class='machineSelectionDialogPart2' id='machineSelectionDialogPart2-" + id + "'>" +
         (uniqueMachine ? "" :
-        "<label><input type='checkbox' class='machineSelectionDialogCheckAll'><span>Select all</span></label>") +
+        "<label><input type='checkbox' class='machineSelectionDialogCheckAll'><span>" + trHtml('selectAll') + "</span></label>") +
         "<div class='machineSelectionDialogMachineList'" + (uniqueMachine ? "style='top: 4px;'" : "") + ">" +
           this._getMachineList(id) +
         "</div>" +
         "<div class='machineSelectionDialogSearch'>" +
-          "<button title='Clear search' class='machineSelectionDialogClearSearch button2' id='machineSelectionDialogClearSearch-" + id + "' role='button' aria-disabled='false'>" +
+          "<button title='" + trHtml('clearSearch') + "' class='machineSelectionDialogClearSearch button2' id='machineSelectionDialogClearSearch-" + id + "' role='button' aria-disabled='false'>" +
             "<span class='button2-icon'></span>" +
           "</button>" +
-          "<span><input type='text' class='machineSelectionDialogSearchInput' placeholder='Search...'></input></span>" +
+          "<span><input type='text' class='machineSelectionDialogSearchInput' placeholder='" + trHtml('search') + "'></input></span>" +
         "</div>" +
       "</div>"
     );
     
     // Create a dialog
     customDialog.initialize("#machineSelectionDialogPart1-" + id, {
-      title: uniqueMachine ? "Select a machine" : "Select machines",
+      title: uniqueMachine ? tr('selectMachine') : tr('selectMachines'),
       autoClose: false,
       onOpen: function() {
         // Reinitialize selection and view
@@ -453,12 +453,12 @@ var machineSelection = {
       onOk: function() {
         if ($("#machineSelectionDialogPart2-" + id + " .machineSelectionDialogMachineList li[selectable=true][selection=true]:visible").length == 0) {
           if (uniqueMachine) {
-            customDialog.openError("Please select one machine.");
+            customDialog.openError(tr('machineRequired'));
             return;
           } else {
             // It's ok if "Select all" is checked
             if (!$("#machineSelectionDialogPart2-" + id + " .machineSelectionDialogCheckAll").prop("checked")) {
-              customDialog.openError("Please select at least one machine.");
+              customDialog.openError(tr('machinesRequired'));
               return;
             }
           }
