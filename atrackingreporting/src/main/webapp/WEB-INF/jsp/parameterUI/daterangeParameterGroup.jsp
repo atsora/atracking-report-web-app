@@ -4,7 +4,6 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="eu.atsora.tracking.reporting.domain.GroupParameter"%>
 <%@ page import="eu.atsora.tracking.reporting.domain.ScalarParameter"%>
-<%@ page import="eu.atsora.tracking.reporting.treeview.TreeView"%>
 <%@ page import="eu.atsora.tracking.reporting.util.Utils"%>
 <%@ page import="java.util.List"%>
 <%@ page import="java.util.ArrayList"%>

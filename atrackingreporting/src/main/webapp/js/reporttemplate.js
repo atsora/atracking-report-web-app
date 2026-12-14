@@ -103,48 +103,6 @@ function ScalarParameter(element) {
     this._setParametersErrorMsg();
   };
 
-  this.initializeTree = function (tree, allSelectedNodes, allPartialSelectedNodes) {
-    // parameterkey is the scalar parameter level in the current parameter group
-    var parameterkey = this._element.find('#parameterkey').attr('value');
-    var valuearray = new Array();
-    for (var i = 0; i < allSelectedNodes.length; i++) {
-      var node = allSelectedNodes[i];
-      if (node.getLevel() > 1) {
-        if (node.getLevel() - 1 == parameterkey) {
-          if (valuearray.indexOf(node.data.key) < 0) {
-            valuearray.push(node.data.key);
-          }
-        }
-      }
-    }
-    for (var i = 0; i < allPartialSelectedNodes.length; i++) {
-      var node = allPartialSelectedNodes[i];
-      if (node.getLevel() > 1) {
-        if (node.getLevel() - 1 == parameterkey) {
-          if (valuearray.indexOf(node.data.key) < 0) {
-            valuearray.push(node.data.key);
-          }
-        }
-      }
-    }
-
-    // This code block is used to count node for this level
-    var nodecount = 0;
-    tree.visit(function (node) {
-      if (node.getLevel() - 1 == parameterkey)
-        nodecount++;
-    });
-    if (this.parametertype.toUpperCase() == 'SIMPLE') {
-      this.value = valuearray;
-    } else if (this.parametertype.toUpperCase() == 'MULTI_VALUE') {
-      if (valuearray.length == nodecount) {
-        this.value = ["-1"];
-      } else {
-        this.value = valuearray;
-      }
-    }
-  };
-
   this.initializeDateRange = function (groupName) {
     var array = new Array();
     switch (this._element.find('#parameterkey').attr('value')) {
@@ -278,26 +236,6 @@ function GroupParameter(element) {
         this._element.find('.parameter').each(function () {
           var aScalarParameter = new ScalarParameter($(this));
           aScalarParameter.initializeDateRange(groupName);
-          groupParameter._addScalarParameter($(this).find('#parameterkey').attr('value'), aScalarParameter);
-        });
-        break;
-      case 'TREEVIEW': case 'TREEVIEW_BY_LEAF':
-        var tree;
-        var allSelectedNodes;
-        if (this._element.find('.treeviewparameter').length > 0) {
-          tree = this._element.find('.treeviewparameter').dynatree("getTree");
-          allSelectedNodes = this._element.find('.treeviewparameter').dynatree("getSelectedNodes");
-        } else {
-          tree = this._element.find('.treeviewparametersingle').dynatree("getTree");
-          allSelectedNodes = this._element.find('.treeviewparametersingle').dynatree("getSelectedNodes");
-        }
-        var allPartialSelectedNodes = new Array();
-        this._element.find(".dynatree-partsel").each(function () {
-          allPartialSelectedNodes[allPartialSelectedNodes.length] = $.ui.dynatree.getNode(this);
-        });
-        this._element.find('.parameter').each(function () {
-          var aScalarParameter = new ScalarParameter($(this));
-          aScalarParameter.initializeTree(tree, allSelectedNodes, allPartialSelectedNodes);
           groupParameter._addScalarParameter($(this).find('#parameterkey').attr('value'), aScalarParameter);
         });
         break;

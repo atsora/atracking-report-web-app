@@ -694,32 +694,9 @@ public class BirtEngineUtils
     IScalarParameterDefn scalarParameterDefn;
     
     if (displayForm.equals("TREEVIEW") || displayForm.equals("TREEVIEW_BY_LEAF")) {
-      int size = scalarParameterDefns.size();
-      int level;
-
-      // test = (2 pow size) - 1
-      // if size = 4, then test = 1111 in binary representation
-      int test = ((1 << size) - 1);
-      for (int i = 0; i < size; i++) {
-        scalarParameterDefn = (IScalarParameterDefn) scalarParameterDefns.get(i);
-        expressionHandle = scalarParameterDefn.getHandle().getExpressionProperty("GROUPPOSITION");
-        String groupPosition = (expressionHandle != null) ? expressionHandle.getStringValue() : "0";
-        level = Integer.parseInt(groupPosition);
-        try {
-          level = Integer.parseInt(groupPosition);
-        } catch (NumberFormatException e) {
-          level = 0;
-        }
-        if ((level >= 1) && (level <= size)) {
-          test = test ^ (1 << (level - 1));
-        }
-      }
-
-      // It means that at least one parameter do not have expected value at expression property
-      if (test != 0 || (displayForm.equals("TREEVIEW_BY_LEAF") && size != 3)) {
-        displayForm = "DEFAULT";
-        LOGGER.warn("Display form of group of parameters " + parameterGroupDefn.getDisplayName() + " is set to default");
-      }
+      // The tree views are not supported any more: display the parameters of the old reports as ordinary lists
+      displayForm = "DEFAULT";
+      LOGGER.warn("Tree views are not supported: display form of group of parameters " + parameterGroupDefn.getName() + " is set to default");
     } else if (displayForm.equals("DATERANGE")) {
         int test = 3;
         for (int i = 0; i < scalarParameterDefns.size(); i++) {
@@ -755,7 +732,7 @@ public class BirtEngineUtils
       scalarParameterDefn = (IScalarParameterDefn) scalarParameterDefns.get(i);
       ScalarParameter scalarParameter = getScalarParameter(parameterDefinitionTask, scalarParameterDefn, parameterGroupDefn);
 
-      String groupPosition = (displayForm.equals("TREEVIEW") || displayForm.equals("TREEVIEW_BY_LEAF") || displayForm.equals("DATERANGE") || displayForm.equals("MACHINES")) ?
+      String groupPosition = (displayForm.equals("DATERANGE") || displayForm.equals("MACHINES")) ?
         scalarParameterDefn.getHandle().getExpressionProperty("GROUPPOSITION").getStringValue().toUpperCase() :
         scalarParameter.getName();
 

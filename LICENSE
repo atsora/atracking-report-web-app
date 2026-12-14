@@ -8,10 +8,6 @@ Some external frameworks have a specific license:
 - jQuery & jQuery UI : http://jquery.org/license/
 	jQuery is under the terms of the MIT Licence.
 	
-- dynatree : http://code.google.com/p/dynatree/wiki/LicenseInfo
-	Dynatree under the terms of either the MIT License or the GNU General Public License (GPL) Version 2.
-	You don’t have to do anything special to choose one license or the other and you don’t have to notify anyone which license you are using.
-	
 - jquery.timer : http://code.google.com/p/jquery-timer/
 	MIT Licence
 	

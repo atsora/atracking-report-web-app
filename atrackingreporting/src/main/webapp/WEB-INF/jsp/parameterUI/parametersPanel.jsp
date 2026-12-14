@@ -50,12 +50,6 @@
       </div>
       <div class="parameterGroupContent">
         <c:choose>
-          <c:when test="${groupParameter.displayForm == 'TREEVIEW'}">
-            <%@ include file="treeviewParameterGroup.jsp" %>
-          </c:when>
-          <c:when test="${groupParameter.displayForm == 'TREEVIEW_BY_LEAF'}">
-            <%@ include file="treeviewParameterGroup.jsp" %>
-          </c:when>
           <c:when test="${groupParameter.displayForm == 'DATERANGE'}">
             <%@ include file="daterangeParameterGroup.jsp" %>
           </c:when>
