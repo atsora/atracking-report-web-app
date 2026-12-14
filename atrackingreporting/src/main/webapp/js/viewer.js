@@ -6,6 +6,9 @@
 var xhr = null;
 var computedParameterQueryString = '';
 var slideshowtimer = null;
+var slideshowRetryDate = null; // After an error, no new page is requested before this date
+var pageLoading = false; // A page is being loaded (a refresh of the report is not considered)
+var reportRefreshFailed = false; // The displayed report is not up to date
 
 /**
  * return true if first parameter represents a valid 
@@ -184,7 +187,8 @@ function activateSlideShow(refreshtime, delayoftransition) {
   // Save parameters
   storageManager.write('delayoftransition', delayoftransition);
   storageManager.write('refreshtime', refreshtime);
-  storageManager.writeLocal('slideshow', true);
+  storageManager.writeLocal('slideshow', $('#reportid').val()); // Only for this report
+  slideshowRetryDate = null;
 
   // Add a css for a full screen report
   $('head').append('<link rel="stylesheet" type="text/css" href="css/slideshow.css" id="slideshow_stylesheet">');
@@ -201,6 +205,9 @@ function activateSlideShow(refreshtime, delayoftransition) {
     slideshowtimer.stop();
   slideshowtimer = $.timer(
     function () {
+      if (pageLoading || (slideshowRetryDate != null && new Date() < slideshowRetryDate))
+        return;
+
       var currentPos = $('#mainarea-inner').scrollTop();
       var visibleHeight = $('#mainarea').height();
       var totalHeight = $('#report-container').height();
@@ -216,7 +223,7 @@ function activateSlideShow(refreshtime, delayoftransition) {
         var totalpage = parseInt($('#totalpage').html());
 
         // New page to display
-        var newPage = (pagenumber % totalpage) + 1;
+        var newPage = pagenumber >= totalpage ? 1 : pagenumber + 1;
 
         if (newPage == 1) {
           // Refresh the report?
@@ -244,6 +251,38 @@ function deactivateSlideshow() {
   slideshowtimer = null;
   storageManager.writeLocal('slideshow', false);
   $('#slideshow_stylesheet').remove();
+}
+
+// Display an error that occurred while loading a page: the page that is already displayed is kept
+function onPageError(error, refresh) {
+  if (refresh)
+    reportRefreshFailed = true;
+  $('#pagenumber').val($('#currentpage').val());
+
+  if (slideshowtimer != null) {
+    // If the refresh failed, the slideshow goes on with the previous version of the report.
+    // Else wait before a new try, since the server may have to run the report again
+    if (!refresh)
+      slideshowRetryDate = new Date(new Date().getTime() + 60000);
+
+    // Discrete clickable notification in slideshow mode
+    $('.slideshow-warning-view-details').unbind();
+    $('.slideshow-warning-view-details').click(function () {
+      customDialog.openError(error);
+    });
+    $('.slideshow-warning').show();
+  } else {
+    // Normal error dialog
+    customDialog.openError(error);
+  }
+}
+
+function updatePageNavigation() {
+  var currentpage = parseInt($('#currentpage').val());
+  var totalpage = parseInt($('#totalpage').html());
+  $('#firstpagebtn, #previouspagebtn').toggleClass("button_disabled", !(currentpage > 1));
+  $('#nextpagebtn, #lastpagebtn').toggleClass("button_disabled", !(currentpage < totalpage));
+  $('#pagenumber').prop("disabled", totalpage <= 1);
 }
 
 function saveLeftPanelState() {
@@ -628,25 +667,12 @@ function gotopage(targetedpage, bookmark, refresh) {
     return;
   }
 
-  if (targetedpage <= 1) {
-    $('#firstpagebtn').addClass("button_disabled");
-    $('#previouspagebtn').addClass("button_disabled");
-  } else {
-    $('#firstpagebtn').removeClass("button_disabled");
-    $('#previouspagebtn').removeClass("button_disabled");
-  }
-
-  if (totalpage <= 1 || targetedpage == totalpage) {
-    $('#nextpagebtn').addClass("button_disabled");
-    $('#lastpagebtn').addClass("button_disabled");
-  } else {
-    $('#nextpagebtn').removeClass("button_disabled");
-    $('#lastpagebtn').removeClass("button_disabled");
-  }
-
   var querystring = getReportParameterEncodedQueryString() +
     (refresh ? "" : '&__session=' + $('#viewingsession').val()) +
     '&__page=' + targetedpage;
+
+  if (!refresh)
+    pageLoading = true;
 
   xhr = $.ajax({
     type: "GET",
@@ -654,66 +680,77 @@ function gotopage(targetedpage, bookmark, refresh) {
     data: utils.insertLoginInQueryString(querystring),
     dataType: 'json',
     success: function (response) {
-      if (typeof response.outputfilepath != 'undefined') {
-        $('.slideshow-warning').hide();
+      let failed = response.error || !response.outputfilepath;
+      let newRun = response.sessionid && response.sessionid != $('#viewingsession').val();
+
+      // Update the session id and the number of pages, which may have changed if the report was run again.
+      // If a refresh failed, keep the session of the report that is still displayed
+      if (!failed || !refresh) {
+        if (response.sessionid)
+          $('#viewingsession').val(response.sessionid);
+        if (response.totalpage)
+          $('#totalpage').html(response.totalpage);
+      }
+
+      if (failed) {
+        if (!refresh)
+          pageLoading = false;
+        updatePageNavigation();
+        onPageError(response.error || 'Error when trying to load a page.', refresh);
+        return;
+      }
+
+      // Load content
+      var subUrl = window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1) +
+        'download?source=' + escape(response.outputfilepath);
+      $.get(subUrl, function (pageContent) {
+        // Remove the warning once the displayed report is up to date
+        if (refresh || newRun)
+          reportRefreshFailed = false;
+        if (!reportRefreshFailed)
+          $('.slideshow-warning').hide();
+        slideshowRetryDate = null;
 
         // Update page number
         $('#currentpage').val(targetedpage);
         $('#pagenumber').val(targetedpage);
+        updatePageNavigation();
 
-        // Load content
-        var subUrl = window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1) +
-          'download?source=' + escape(response.outputfilepath);
-        $('#report-content').empty();
-        $.get(subUrl, function (pageContent) {
-          // Process the content: image links must be relative and not absolute
-          pageContent = pageContent.replace(/http[^'"]+\/downloadimage\?/g, 'downloadimage?');
+        // Process the content: image links must be relative and not absolute
+        pageContent = pageContent.replace(/http[^'"]+\/downloadimage\?/g, 'downloadimage?');
 
-          // Add the content
-          $('#report-content').html(pageContent);
+        // Replace the content
+        $('#mainarea-inner').stop(true).scrollTop(0);
+        $('#report-content').html(pageContent);
 
-          if (bookmark) {
-            // Select the bookmark
-            $('#tableofcontenttree .active').removeClass('active');
-            $('li[data="bookmark:\'' + bookmark + '\'"]').addClass('active');
+        if (bookmark) {
+          // Select the bookmark
+          $('#tableofcontenttree .active').removeClass('active');
+          $('li[data="bookmark:\'' + bookmark + '\'"]').addClass('active');
 
-            // Prevent the automatic bookmark selection
-            $('#tableofcontenttree').addClass('noscrollselection');
-            setTimeout(function () { $('#tableofcontenttree').removeClass('noscrollselection'); }, 700);
+          // Prevent the automatic bookmark selection
+          $('#tableofcontenttree').addClass('noscrollselection');
+          setTimeout(function () { $('#tableofcontenttree').removeClass('noscrollselection'); }, 700);
 
-            // Scroll to the bookmark
-            let scrollTo = $("[id='" + bookmark + "']");
-            if (scrollTo != null) {
-              $('#mainarea-inner').animate({ scrollTop: scrollTo.position().top + 15 }, 600);
-            }
-          } else {
-            // Select the bookmark normally
-            updateTocSelection();
+          // Scroll to the bookmark
+          let scrollTo = $("[id='" + bookmark + "']");
+          if (scrollTo != null) {
+            $('#mainarea-inner').animate({ scrollTop: scrollTo.position().top + 15 }, 600);
           }
-        });
-
-        // Update the session id and the maximum number of pages
-        if (typeof response.sessionid != 'undefined')
-          $('#viewingsession').val(response.sessionid);
-        if (typeof response.totalpage != 'undefined') {
-          $('#totalpage').html(response.totalpage);
-        }
-      }
-      if (typeof response.error != 'undefined') {
-        if (storageManager.readLocal('slideshow') == true) {
-          // Discrete clickable notification in slideshow mode
-          $('.slideshow-warning-view-details').unbind();
-          $('.slideshow-warning-view-details').click(function () {
-            customDialog.openError(response.error);
-          });
-          $('.slideshow-warning').show();
         } else {
-          // Normal error dialog
-          customDialog.openError(response.error);
+          // Select the bookmark normally
+          updateTocSelection();
         }
-      }
+      }).fail(function (jqXHR, textStatus, errorThrown) {
+        onPageError('Error when trying to load a page: ' + errorThrown + ' (status ' + textStatus + ').', refresh);
+      }).always(function () {
+        if (!refresh)
+          pageLoading = false;
+      });
     },
     error: function (jqXHR, textStatus, errorThrown) {
+      if (!refresh)
+        pageLoading = false;
       var error = 'Error when trying to load a page';
       if (errorThrown != "")
         error += ": " + errorThrown;
@@ -721,17 +758,7 @@ function gotopage(targetedpage, bookmark, refresh) {
         error += " (status " + textStatus + ")";
       error += ".";
       console.error(error);
-      if (storageManager.readLocal('slideshow') == true) {
-        // Discrete clickable notification in slideshow mode
-        $('.slideshow-warning-view-details').unbind();
-        $('.slideshow-warning-view-details').click(function () {
-          customDialog.openError(error);
-        });
-        $('.slideshow-warning').show();
-      } else {
-        // Normal error dialog
-        customDialog.openError(error);
-      }
+      onPageError(error, refresh);
     }
   });
 }
@@ -806,9 +833,12 @@ function onReportReady() {
       gotopage(currentPage);
 
       // Possibly activate the slideshow
-      let txt = location.search;
-      if (storageManager.readLocal('slideshow') == true) {
-        activateSlideShow(storageManager.read('refreshtime'), storageManager.read('delayoftransition'));
+      let slideshowReport = storageManager.readLocal('slideshow');
+      if (slideshowReport) {
+        if (slideshowReport == $('#reportid').val())
+          activateSlideShow(storageManager.read('refreshtime'), storageManager.read('delayoftransition'));
+        else // It was started on another report
+          storageManager.writeLocal('slideshow', false);
       }
     },
     error: function (jqXHR, textStatus, errorThrown) {

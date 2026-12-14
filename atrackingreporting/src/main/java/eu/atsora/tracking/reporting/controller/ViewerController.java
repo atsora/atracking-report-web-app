@@ -252,10 +252,23 @@ public class ViewerController
     }
 
     try {
-      File file = new File(session.getDocumentPath());
       ReportViewer reportViewer = session.getReportViewer();
+
+      // The session may be new (report refresh): the number of pages may have changed.
+      // It is returned even if the requested page cannot be rendered
+      if (reportViewer.getTotalPage() == 0) {
+        IReportDocument reportDocument = BirtEngineHelper.getReportEngine().openReportDocument(session.getDocumentPath());
+        try {
+          reportViewer.setTotalPage((int) reportDocument.getPageCount());
+        } finally {
+          reportDocument.close();
+        }
+      }
+      result.put("totalpage", Integer.toString(reportViewer.getTotalPage()));
+      result.put("sessionid", session.getId());
+
       String outputfilepath = session.getReportPath(pagenumber);
-      file = new File(outputfilepath);
+      File file = new File(outputfilepath);
       if (!file.exists()) {
         String baseUrl;
         String imageUrl;
@@ -264,7 +277,6 @@ public class ViewerController
         reportEngineService.renderHtmlPage(Utils.getWebAppBaseUrl(req), reportViewer, pagenumber, baseUrl, imageUrl, locale);
       }
       result.put("outputfilepath", outputfilepath);
-      result.put("sessionid", session.getId());
       LOGGER.debug("Request to get viewing page return output file path: " + outputfilepath);
       return result;
     } catch (Exception e) {
