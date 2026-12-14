@@ -415,7 +415,11 @@ function loadDescription(report) {
   $('.report-description-details')[0].setText(textDescription); // Mardown formatted !
 
   $('#report-comment').html((report.comment + '').replace(/\n/g, "<br />")); // Where is it ? 
-  $('#thumbnail').attr('src', 'downloadimage?source=' + report.thumbnailPath);
+  // Nothing is displayed or requested if the report has no thumbnail
+  if (report.thumbnailPath)
+    $('#thumbnail').attr('src', 'downloadimage?source=' + report.thumbnailPath).show();
+  else
+    $('#thumbnail').hide().removeAttr('src');
   $('#path').val(report.path);
 }
 

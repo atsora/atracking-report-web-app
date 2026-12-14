@@ -14,8 +14,6 @@
   border: 1px solid var(--color_window_border);
   border-radius: 6px;
 }
-/* No thumbnail for this report */
-#thumbnail[src=""], #thumbnail[src$="source="] { display: none; }
 
 #reportdescription {
   width: 100%;
