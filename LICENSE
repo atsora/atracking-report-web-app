@@ -21,25 +21,10 @@ Some external frameworks have a specific license:
 
 Some images have a specific license
 
-- validate.png : https://github.com/google/material-design-icons/blob/master/symbols/web/check/materialsymbolsoutlined/check_24px.svg
-  License: Apache License 2.0
-  Author: Google / Material Symbols
-  The PNG is an enlarged and slightly thickened 24 px raster adaptation of the official `check` SVG.
-
 - warning.png : https://www.iconfinder.com/icons/173946/warning_icon#size=32
   Licence:  Free for commercial use
   Author: Creative Freedom Ltd(https://www.creativefreedom.co.uk/)
   
-- jquery.datetimepicker
-  License: MIT License
-  Link: http://xdsoft.net/jqplugins/datetimepicker/
-  Author: Valeriy(xdan) http://xdsoft.net
-
-- Bootstrap Glyphicon Components (in some web pages)
-  License: free of cost for Boostrap (http://www.w3schools.com/bootstrap/bootstrap_ref_comp_glyphs.asp)
-  Link: http://glyphicons.com/
-  Author: Jan Kovarik (http://jankovarik.net/)
-
 - Many icons
   License: CC BY 4.0 License (https://creativecommons.org/licenses/by/4.0/)
   Link: https://fontawesome.com/
