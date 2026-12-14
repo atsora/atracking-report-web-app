@@ -20,6 +20,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import eu.atsora.tracking.reporting.birt.Configuration;
+import eu.atsora.tracking.reporting.util.DownloadUtils;
 import eu.atsora.tracking.reporting.util.Utils;
 
 @Controller
@@ -33,14 +35,21 @@ public class DownloadImageController {
     BufferedOutputStream out = null;
     BufferedInputStream in = null;
     try {
-      File file = new File(source);
-      if (!file.exists()) {
-        LOGGER.warn("File " + source + " not found!");
+      // Only the images of the generated reports and the thumbnails can be downloaded.
+      // Without any THUMBNAIL_FOLDER, the thumbnails are next to the reports
+      String thumbnailFolder = Configuration.THUMBNAIL_FOLDER;
+      if (thumbnailFolder == null || thumbnailFolder.isEmpty()) {
+        thumbnailFolder = Configuration.DESIGN_FOLDER;
+      }
+      File file = DownloadUtils.getAllowedImage(source, Configuration.IMAGE_FOLDER, thumbnailFolder);
+      if (file == null) {
+        LOGGER.warn("Image " + source + " not found or not allowed!");
         file = new File(req.getSession().getServletContext().getRealPath("/") + File.separator + "images/blank.png");
       }
       if (!file.exists()) {
         LOGGER.warn("Blank image do not exists at following path : " + file.getAbsolutePath());
         resp.sendError(HttpServletResponse.SC_NOT_FOUND); // 404.
+        return;
       }
       String s = file.getName();
       int index = s.lastIndexOf(".");

@@ -20,6 +20,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import eu.atsora.tracking.reporting.birt.Configuration;
+import eu.atsora.tracking.reporting.util.DownloadUtils;
 import eu.atsora.tracking.reporting.util.Utils;
 
 @Controller
@@ -35,10 +37,12 @@ public class DownloadController {
 		BufferedOutputStream out = null;
 		BufferedInputStream in = null;
 		try {
-			File file = new File(source);
-			if (!file.exists()) {
-				LOGGER.warn("Downloaded file " + source + " not found!");
+			// Only the pages of the generated reports can be downloaded
+			File file = DownloadUtils.getAllowedFile(source, Configuration.REPORT_FOLDER);
+			if (file == null) {
+				LOGGER.warn("Downloaded file " + source + " not found or not allowed!");
 				resp.sendError(HttpServletResponse.SC_NOT_FOUND); // 404.
+				return;
 			}
 			String s = file.getName();
 			int index = s.lastIndexOf(".");
