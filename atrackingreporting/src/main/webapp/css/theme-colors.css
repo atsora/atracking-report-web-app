@@ -6,7 +6,8 @@
 
 /*
  * Colors of the two themes. Same names and values as in atracking-web
- * (pomamo-web-components/libraries/themes/light.less and dark.less).
+ * (pomamo-web-components/libraries/themes/light.less and dark.less),
+ * except the highlight colors of the light theme.
  *
  * :root = light theme, html.dark = dark theme.
  * js/theme-init.js toggles the class "dark" on <html>.
@@ -27,8 +28,8 @@
   --color_text: #334155;
   --color_text_alternate: #67748b;
   --color_text_button: #334155;
-  --color_highlight: #0ea5e9;
-  --color_highlight_contrasted: #121212;
+  --color_highlight: #0369a1; /* darker than in atracking-web (#0ea5e9), to be readable on a light background */
+  --color_highlight_contrasted: #ffffff;
   --color_highlight_alternate: #e4e4e7;
 
   --color_red: #ef4444;
