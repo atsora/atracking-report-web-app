@@ -27,10 +27,15 @@
   <link rel="shortcut icon" href="<%=request.getContextPath()%>/images/favicon.ico" type="image/x-icon">
   <link rel="icon" type="image/gif" href="<%=request.getContextPath()%>/images/favicon.ico">
   <link rel="stylesheet" type="text/css" href="<%=request.getContextPath()%>/css/chosen.css" />
+  <!-- Web components: one style sheet per theme, enabled in theme-init.js -->
+  <link rel="stylesheet" type="text/css" id="components-light"
+    href="<%=request.getContextPath()%>/css/style_light/pulse.exports.light.css?v=${f:getAutoVersioningSuffix()}" />
+  <link rel="stylesheet" type="text/css" id="components-dark"
+    href="<%=request.getContextPath()%>/css/style_dark/pulse.exports.light.css?v=${f:getAutoVersioningSuffix()}" />
+  <link rel="stylesheet" type="text/css"
+    href="<%=request.getContextPath()%>/css/theme-colors.css?v=${f:getAutoVersioningSuffix()}" />
   <link rel="stylesheet" type="text/css"
     href="<%=request.getContextPath()%>/css/customwidgets.css?v=${f:getAutoVersioningSuffix()}" />
-  <!-- Done in common.js 
-    link rel="stylesheet" type="text/css" href="<%=request.getContextPath()%>/css/pulse.exports.light.css?v=${f:getAutoVersioningSuffix()}" /-->
   <link rel="stylesheet" type="text/css"
     href="<%=request.getContextPath()%>/css/style.css?v=${f:getAutoVersioningSuffix()}" />
   <link rel="stylesheet" type="text/css"
@@ -49,6 +54,8 @@
     src="<%=request.getContextPath()%>/js/config_install.js?v=${f:getAutoVersioningSuffix()}"></script>
   <script type="text/javascript"
     src="<%=request.getContextPath()%>/js/config_custom.js?v=${f:getAutoVersioningSuffix()}"></script>
+  <script type="text/javascript"
+    src="<%=request.getContextPath()%>/js/theme-init.js?v=${f:getAutoVersioningSuffix()}"></script>
   <script type="text/javascript"
     src="<%=request.getContextPath()%>/js/translation_component_default.js?v=${f:getAutoVersioningSuffix()}"></script>
   <script type="text/javascript"
@@ -128,8 +135,9 @@
         <span class="button2-icon"></span>
       </button>
     </div>
+    <div id="header-logo" role="img" aria-label="Atsora"></div>
     <div id="header-center">
-      <div id="header-title" class="title">Atsora Tracking Reports</div>
+      <div id="header-title" class="title">Tracking Reports</div>
     </div>
   </div>
 

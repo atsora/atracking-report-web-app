@@ -1,33 +1,36 @@
 /*
  * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
  *
  * SPDX-License-Identifier: EPL-2.0
  */
+
+/* Description */
 
 #thumbnail {
   float: right;
   max-width: 300px;
   max-height: 200px;
-  border: 1px solid #dddddd;
+  border: 1px solid var(--color_window_border);
+  border-radius: 6px;
 }
+/* No thumbnail for this report */
+#thumbnail[src=""], #thumbnail[src$="source="] { display: none; }
 
 #reportdescription {
   width: 100%;
   overflow: hidden;
-  padding-right: 10px;
-  padding-bottom: 10px;
 }
 
 .report-description {
   width: auto;
   overflow: hidden;
   padding-right: 10px;
-  padding-bottom: 10px;
 }
 
 /* Markdown display */
 #reportdescription h1 {
-  color: #c93232;
+  color: var(--color_highlight);
   font-size: initial;
   margin: 0 0 10px 0;
 }
@@ -38,239 +41,164 @@
   justify-content: space-between;
 }
 
-#reportparameters {
-  width: 66%;
-}
+/* Parameters and actions */
 
+#reportparameters { width: 66%; }
 #reportparameters .tile-content {
   display: flex;
   flex-direction: column;
 }
 
-#reportactions {
-  width: 34%;
-}
+#reportactions { width: 34%; }
+#reportactions .tile-content { position: relative; }
 
-#reportactions .tile-content {
-  position: relative;
-}
+#addfavoritebtn, #updatefavoritebtn { --icon: url('../images/star.png'); }
+#viewbtn { --icon: url('../images/eye.png'); }
+#configurationbtn { --icon: url('../images/configuration.png'); }
 
-#reportfavorites {
-  width: 100%;
-}
+#addfavoritedialogbox { margin: 15px; }
+
+/* Favorites */
+
+#reportfavorites { width: 100%; }
 
 .favorite {
-  margin: 10px 0;
-  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
 }
-
-.favorite-description {
-  float: left;
-}
+.favorite + .favorite { border-top: 1px solid var(--color_window_border); }
 
 .favorite-reportname {
   font-style: italic;
   font-size: 12px;
-  color: #888;
+  color: var(--color_text_alternate);
 }
 
 .favorite-actions {
-  float: right;
+  flex: none;
+  display: flex;
+  gap: 6px;
 }
-
 .favorite-actions button {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  color: var(--color_text_button);
+  background-color: var(--color_background);
+  border: 1px solid var(--color_window_border);
+  border-radius: 6px;
   cursor: pointer;
-  margin: .5em .4em .5em 0;
 }
+.favorite-actions button::before {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+}
+.favorite-actions button:hover:enabled {
+  color: var(--color_highlight);
+  background-color: var(--color_background_alternate);
+}
+.favorite-actions button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.editfavorite { --icon: url('../images/parameter.png'); }
+.viewfavorite { --icon: url('../images/eye.png'); }
+.deletefavorite { --icon: url('../images/trash.png'); }
+
+/* Left panel: list of the reports or of the favorites */
 
 #left-actions {
-  padding: 5px 0;
-  overflow: hidden;
-  border-bottom: 1px solid #c2c0b9;
+  display: flex;
+  gap: 7px;
+  padding-bottom: 7px;
 }
 
 #left-action-list,
 #left-action-favorites {
+  flex: 1;
+  position: relative;
+  height: 30px;
+  border-radius: 6px;
   cursor: pointer;
-  width: 50%;
-  height: 20px;
-  display: inline-block;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  float: left;
-  margin-top: 3px;
-  image-rendering: -webkit-optimize-contrast;
+}
+#left-action-list::before,
+#left-action-favorites::before {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  right: 5px;
+  bottom: 5px;
+}
+#left-action-list { --icon: url('../images/list.png'); }
+#left-action-favorites { --icon: url('../images/star.png'); }
+#left-action-list:hover,
+#left-action-favorites:hover { background-color: var(--color_highlight_alternate); }
+#left-action-list.enabled,
+#left-action-favorites.enabled {
+  color: var(--color_highlight);
+  cursor: default;
 }
 
-#tree {
-  overflow-x: hidden;
-  font-size: 10pt;
-}
-
-#tree ul ul {
-  padding: 0;
-  box-shadow: inset 0px 7px 10px -12px #000, inset 0px -7px 10px -12px #000;
-}
-
+#tree { overflow-x: hidden; }
 #tree ul {
   padding: 0;
   margin: 0;
+  list-style: none;
 }
-
-#tree>ul {
-  border-bottom: 1px solid #FFFFFF;
-  background-color: #FFF;
-}
-
 #tree span {
   display: block;
   cursor: pointer;
 }
 
-#tree ul span {
-  padding: 5px 10px;
-  margin: 0;
-  color: #444;
+/* Categories */
+#tree > ul > li {
+  margin-bottom: 4px;
+  border-radius: 6px;
+  overflow: hidden;
 }
-
-#tree li.active span,
-#left-favorites .enabled {
-  color: #c93232 !important;
-  padding: 5px 10px 5px 6px;
-  border-left: 4px solid #c93232;
+#tree > ul > li > span {
+  position: relative;
+  padding: 8px 30px 8px 10px;
+  font-size: 16px;
   font-weight: bold;
+  border-radius: 6px;
 }
-
-#tree>ul>li>span {
-  background-color: #ebe9e3;
-  border-top: 1px solid #fff;
-  border-bottom: 1px solid #c2c0b9;
-  font-weight: bold;
-  padding: 15px 10px;
-  color: #222;
+#tree > ul > li.folder > span::after {
+  content: '\025BE';
+  position: absolute;
+  right: 10px;
 }
+#tree > ul > li > span:hover { background-color: var(--color_highlight_alternate); }
+/* Open category */
+#tree > ul > li.folder:has(> ul[style*="block"]) { background-color: var(--color_window_alternate); }
 
-#tree>ul>li>span:hover {
-  background-color: #dbd9d3;
-}
-
-#left-action-favorites {
-  background-image: url('../images/star.png');
-}
-
-#left-action-favorites.enabled {
-  background-image: url('../images/star_enabled.png');
-  cursor: default;
-}
-
-#left-action-list {
-  background-image: url('../images/list.png');
-}
-
-#left-action-list.enabled {
-  background-image: url('../images/list_enabled.png');
-  cursor: default;
-}
-
-#left-favorites {
-  background-color: #ffffff;
-  box-shadow: inset 0px 7px 10px -12px #000, inset 0px -7px 10px -12px #000;
-}
-
+/* Reports */
+#tree ul ul span,
 .left-favorite {
   padding: 5px 10px;
   cursor: pointer;
-  font-size: 10pt;
 }
+#tree ul ul span:hover,
+.left-favorite:hover { color: var(--color_text); }
 
-.editfavorite,
-.viewfavorite,
-.deletefavorite {
-  background-size: 30px 30px;
-  background-repeat: no-repeat;
-  background-position: 3px 3px;
-  width: 36px;
-  height: 36px;
-  margin: 0 10px;
-}
-
-.editfavorite {
-  background-image: url('../images/parameter.png');
-}
-
-.viewfavorite {
-  background-image: url('../images/eye.png');
-}
-
-.deletefavorite {
-  background-image: url('../images/trash.png');
-}
-
-.editfavorite:disabled {
-  background-image: url('../images/parameter_dark.png');
+#tree li.active > span,
+#left-favorites .enabled {
+  color: var(--color_highlight);
+  padding: 5px 10px 5px 6px;
+  border-left: 4px solid var(--color_highlight);
+  font-weight: bold;
   cursor: default;
 }
 
-.viewfavorite:disabled {
-  background-image: url('../images/eye_dark.png');
-  cursor: default;
-}
-
-.deletefavorite:disabled {
-  background-image: url('../images/trash_dark.png');
-  cursor: default;
-}
-
-.editfavorite:hover:enabled {
-  background-image: url('../images/parameter_enabled.png');
-}
-
-.viewfavorite:hover:enabled {
-  background-image: url('../images/eye_enabled.png');
-}
-
-.deletefavorite:hover:enabled {
-  background-image: url('../images/trash_enabled.png');
-}
-
-#configurationbtn {
-  background-image: url('../images/configuration.png');
-}
-
-#viewbtn .button1-text {
-  background-image: url('../images/eye.png');
-}
-
-#viewbtn .button1-icon {
-  background-image: url('../images/eye_enabled.png');
-}
-
-#addfavoritebtn .button1-text,
-#updatefavoritebtn .button1-text {
-  background-image: url('../images/star.png');
-}
-
-#addfavoritebtn .button1-icon,
-#updatefavoritebtn .button1-icon {
-  background-image: url('../images/star_enabled.png');
-}
+#tree .visible_false { display: none; }
 
 /* Small screen adaptation */
 @media (max-width: 980px) {
-  #reportactions {
-    width: 100%;
-  }
-
-  #reportparameters {
-    width: 100%;
-  }
-}
-
-#addfavoritedialogbox {
-  margin: 10px;
-}
-
-#tree .visible_false {
-  display: none;
+  #reportactions { width: 100%; }
+  #reportparameters { width: 100%; }
 }

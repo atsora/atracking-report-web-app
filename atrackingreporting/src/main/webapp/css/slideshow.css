@@ -1,24 +1,28 @@
 /*
  * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
  *
  * SPDX-License-Identifier: EPL-2.0
  */
 
-#stop-slideshow {
-  display: block;
-}
+/* Full screen report: white page in the two themes, as the report itself */
+
+#stop-slideshow { display: block; }
 #leftpanel { display: none; }
 #header {
   display: none;
   height: 0 !important;
 }
-#inner {
-  top: 0 !important;
-}
+#inner { top: 0 !important; }
 #mainarea {
   left: 0 !important;
+  right: 0;
+  bottom: 0;
   padding: 0;
+  border: none;
+  border-radius: 0;
+  background-color: #fff;
 }
-.tile { margin: 0; box-shadow: none; }
-body { background-image: none; background-color: #fff; }
-.ui-dialog, .ui-widget-overlay, .header-pagination { display: none !important; }
+.tile { margin: 0; border: none; border-radius: 0; }
+body { background-color: #fff; }
+.header-pagination { display: none !important; }

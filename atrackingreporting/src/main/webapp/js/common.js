@@ -185,59 +185,6 @@ var storageManager = {
   eraseLocal: function (name) { sessionStorage.removeItem(name); }
 }
 
-////////////
-// Themes //
-////////////
-
-var themeManager = {
-  _itemName: "theme",
-  _defaultThemeName: "default", // == light (?)
-  _version: "",
-
-  load: function (name) {
-    var oldTheme = storageManager.read(this._itemName);
-    if (oldTheme != null && oldTheme != "" && oldTheme != this._defaultThemeName) {
-      // Unload the previous theme
-      $('link[rel=stylesheet][href*="css/' + oldTheme + '_theme.css"]').remove();
-      // Unload for pulse exports
-      $('link[rel=stylesheet][href*="css/style_' + 'dark' + '/pulse.exports.light.css"]').remove();
-    }
-    else {
-      // For pulse exports
-      $('link[rel=stylesheet][href*="css/style_' + 'light' + '/pulse.exports.light.css"]').remove();
-    }
-
-    // Find the version of the js and css if not already read
-    if (this._version == null || this._version == "") {
-      this._version = $('link[rel=stylesheet][href*="css/style.css"]').attr("href").split('=')[1];
-    }
-
-    // Load the new theme 
-    if (name != null && name != "" && name != this._defaultThemeName) {
-      // For pulse exports (light, before reporting)
-      $('head').append('<link rel="stylesheet" type="text/css" href="css/style_' + name
-        + '/pulse.exports.light.css?v=' + this._version + '">');
-      $('head').append('<link rel="stylesheet" type="text/css" href="css/' + 'dark' + '_theme.css?v=' + this._version + '">');
-    }
-    else {
-      // For pulse exports
-      $('head').prepend('<link rel="stylesheet" type="text/css" href="css/style_' + 'light'
-        + '/pulse.exports.light.css?v=' + this._version + '">');
-    }
-
-    if (name == null || name == "")
-      storageManager.write(this._itemName, this._defaultThemeName);
-    else
-      storageManager.write(this._itemName, name);
-  },
-  initialize: function () {
-    this.load(this.current());
-  },
-  current: function () {
-    return storageManager.read(this._itemName);
-  }
-}
-
 ///////////////////////
 // Range computation //
 ///////////////////////
@@ -367,10 +314,9 @@ function prepareConfigurationPanel() {
   });
   $('#configurationbtn').click(function () { customDialog.open('#configurationpanel'); });
 
-  // Theme switcher (to be adapted if more than 2 themes are available) and initialization
+  // Theme switcher (themeManager is in theme-init.js)
   $('#darkthemebtn').prop('checked', themeManager.current() == "dark");
-  $('#darkthemebtn').click(function () { themeManager.load(themeManager.current() == "dark" ? "" : "dark"); });
-  themeManager.initialize();
+  $('#darkthemebtn').click(function () { themeManager.load(this.checked ? "dark" : "light"); });
 
   // "New tab" option
   $('#newtabbtn').prop('checked', storageManager.read("new_tab") != "false");

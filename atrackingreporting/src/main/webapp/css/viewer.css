@@ -1,13 +1,14 @@
 /*
  * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
  *
  * SPDX-License-Identifier: EPL-2.0
  */
 
-@CHARSET "ISO-8859-1";
-
 #report-container { min-width: 100%; }
+/* The report is a white page in the two themes: its colors are in the report design */
 #report-content {
+  color-scheme: light;
   position: relative;
   background-color: #fff;
   color: #000;
@@ -15,10 +16,12 @@
 }
 
 #tableofcontenttitle {
-  color: #ffffff; 
-  background-color: #999;
+  color: var(--color_text);
+  background-color: var(--color_window_alternate);
+  border-radius: 6px;
+  font-weight: bold;
   text-align: center;
-  padding: 3px;
+  padding: 5px;
 }
 #tableofcontenttree > ul {
   padding-right: 30px;
@@ -54,17 +57,17 @@
   width: 20px;
   height: 20px;
   cursor: pointer;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-image: url('../images/collapsed.png');
+  --icon: url('../images/collapsed.png');
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
 }
 #tableofcontenttree .tocexpanded {
-  background-image: url('../images/expanded.png');
+  --icon: url('../images/expanded.png');
 }
 
 #tableofcontenttree li.active > span  {
-  color: #c93232 !important;
+  color: var(--color_highlight);
   font-weight: bold;
 }
 
@@ -76,18 +79,12 @@
 
 /********** Begin action Button **********/
 
-#parameterbtn, #parameterbtn2 { background-image: url('../images/parameter.png'); }
-#parameterbtn .button2-icon { background-image: url('../images/parameter_enabled.png'); }
-#exportbtn, #exportbtn2 { background-image: url('../images/export.png'); }
-#exportbtn .button2-icon { background-image: url('../images/export_enabled.png'); }
-#printbtn, #printbtn2 { background-image: url('../images/print.png'); }
-#printbtn .button2-icon { background-image: url('../images/print_enabled.png'); }
-#stop-slideshowbtn { background-image: url('../images/stop_slideshow.png'); }
-#stop-slideshowbtn .button2-icon { background-image: url('../images/stop_slideshow_enabled.png'); }
-#homebtn { background-image: url('../images/home.png'); margin-left: 4px; }
-#homebtn .button2-icon { background-image: url('../images/home_enabled.png'); }
-#slideshowbtn, #slideshowbtn2 { background-image: url('../images/slideshow.png'); }
-#slideshowbtn .button2-icon { background-image: url('../images/slideshow_enabled.png'); }
+#parameterbtn, #parameterbtn2 { --icon: url('../images/parameter.png'); }
+#exportbtn, #exportbtn2 { --icon: url('../images/export.png'); }
+#printbtn, #printbtn2 { --icon: url('../images/print.png'); }
+#slideshowbtn, #slideshowbtn2 { --icon: url('../images/slideshow.png'); }
+#stop-slideshowbtn { --icon: url('../images/stop_slideshow.png'); }
+#homebtn { --icon: url('../images/home.png'); }
 
 /********** End action Button **********/
 
@@ -100,54 +97,30 @@
 }
 
 .header-pagination-inner {
-  display: table;
+  display: flex;
+  align-items: center;
+  padding: 3px 6px;
   margin: 0 auto;
-  background-color: #111;
-  padding: 2px 5px 5px 5px;
-  border-radius: 5px;
-  opacity: 0.3;
-  -webkit-transition: opacity 0.2s ease-in-out;
-  -moz-transition: opacity 0.2s ease-in-out;
-  -ms-transition: opacity 0.2s ease-in-out;
-  -o-transition: opacity 0.2s ease-in-out;
+  width: max-content;
+  color: var(--color_text);
+  background-color: var(--color_background);
+  border: 1px solid var(--color_window_border);
+  border-radius: 6px;
+  opacity: 0.7;
   transition: opacity 0.2s ease-in-out;
-  color: #ddd;
 }
-
-.header-pagination-inner:hover {
-  opacity: 1;
-}
+.header-pagination-inner:hover,
+.header-pagination-inner:focus-within { opacity: 1; }
 
 #pagenumber {
-  border: none;
-  color: #ddd;
+  width: 2.5em;
+  padding: 2px 4px;
 }
 
-.header-pagination-inner > span {
-  vertical-align: middle;
-  color: #ddd;
-}
-.header-pagination-inner > input,
-.header-pagination-inner > span {
-  padding-top: 4px;
-  display: inline-block;
-}
-.header-pagination button {
-   margin-top: 2px;
-}
-
-#firstpagebtn { background-image: url('../images/firstpage_dark.png'); }
-#firstpagebtn .button2-icon { background-image: url('../images/firstpage_enabled_dark.png'); }
-#firstpagebtn.button_disabled { background-image: url('../images/firstpage.png'); }
-#previouspagebtn { background-image: url('../images/previouspage_dark.png'); }
-#previouspagebtn .button2-icon { background-image: url('../images/previouspage_enabled_dark.png'); }
-#previouspagebtn.button_disabled { background-image: url('../images/previouspage.png'); }
-#nextpagebtn { background-image: url('../images/nextpage_dark.png'); }
-#nextpagebtn .button2-icon { background-image: url('../images/nextpage_enabled_dark.png'); }
-#nextpagebtn.button_disabled { background-image: url('../images/nextpage.png'); }
-#lastpagebtn { background-image: url('../images/lastpage_dark.png'); }
-#lastpagebtn .button2-icon { background-image: url('../images/lastpage_enabled_dark.png'); }
-#lastpagebtn.button_disabled { background-image: url('../images/lastpage.png'); }
+#firstpagebtn { --icon: url('../images/firstpage.png'); }
+#previouspagebtn { --icon: url('../images/previouspage.png'); }
+#nextpagebtn { --icon: url('../images/nextpage.png'); }
+#lastpagebtn { --icon: url('../images/lastpage.png'); }
 
 /********** End Pagination **********/
 
@@ -160,40 +133,31 @@
 }
 
 .slideshow-warning-inner {
-  display: table;
+  padding: 4px 8px;
+  text-align: center;
   margin: 0 auto;
-  background-color: #111;
-  padding: 2px 5px 5px 5px;
-  border-radius: 5px;
-  opacity: 0.3;
-  -webkit-transition: opacity 0.2s ease-in-out;
-  -moz-transition: opacity 0.2s ease-in-out;
-  -ms-transition: opacity 0.2s ease-in-out;
-  -o-transition: opacity 0.2s ease-in-out;
+  width: max-content;
+  color: var(--color_text);
+  background-color: var(--color_background);
+  border: 1px solid var(--color_window_border);
+  border-radius: 6px;
+  opacity: 0.7;
   transition: opacity 0.2s ease-in-out;
-  color: #ddd;
 }
-
-.slideshow-warning-inner:hover {
-  opacity: 1;
-}
+.slideshow-warning-inner:hover { opacity: 1; }
 
 .slideshow-warning-image {
-  background-image: url('../images/warning_dark.png');
-  background-position: center;
-  background-size: contain;
-  background-repeat: no-repeat;
+  --icon: url('../images/warning.png');
+  background-color: var(--color_orange);
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
   width: 48px;
   height: 48px;
   margin: auto;
-  margin-top: 4px;
 }
 
 .slideshow-warning-view-details {
-  vertical-align: middle;
-  color: #ddd;
   padding-top: 4px;
-  display: inline-block;
   cursor: pointer;
   font-weight: bold;
   font-size: 0.8em;
@@ -224,7 +188,7 @@
 #stop-slideshow:hover { opacity: 1;}
 
 @media (max-width: 685px) {
-  .header-actions { display: none !important; }
+  #header .header-actions { display: none; }
 }
 @media (min-width: 686px) {
   #header-menu { display: none; }

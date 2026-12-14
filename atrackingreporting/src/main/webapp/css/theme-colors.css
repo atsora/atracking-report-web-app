@@ -1,0 +1,77 @@
+/*
+ * Copyright (C) 2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: EPL-2.0
+ */
+
+/*
+ * Colors of the two themes. Same names and values as in atracking-web
+ * (pomamo-web-components/libraries/themes/light.less and dark.less).
+ *
+ * :root = light theme, html.dark = dark theme.
+ * js/theme-init.js toggles the class "dark" on <html>.
+ * All the other style sheets must only use these variables, and no fixed color.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Atsora brand: the logos only */
+  --color_atsora: #fab803;
+
+  --color_window: #fafafa;
+  --color_window_border: #d4d4d8;
+  --color_window_alternate: #e4e4e7;
+  --color_background: #f4f4f5;
+  --color_background_alternate: #e4e4e7;
+  --color_text: #334155;
+  --color_text_alternate: #67748b;
+  --color_text_button: #334155;
+  --color_highlight: #0ea5e9;
+  --color_highlight_contrasted: #121212;
+  --color_highlight_alternate: #e4e4e7;
+
+  --color_red: #ef4444;
+  --color_orange: #f97316;
+  --color_green: #22c55e;
+  --color_error_text: #dc2626;
+
+  --input_background_color: #ffffff;
+  --input_color: #334155;
+  --input_border_color: #d4d4d8;
+
+  --shadow_color: rgba(0, 0, 0, 0.25);
+  --overlay_color: rgba(0, 0, 0, 0.4);
+
+  --logindisplay_icon: url('../images/logindisplay-sign-out_light.svg');
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --color_window: #09090b;
+  --color_window_border: #3f3f46;
+  --color_window_alternate: #27272a;
+  --color_background: #18181b;
+  --color_background_alternate: #27272a;
+  --color_text: #ffffff;
+  --color_text_alternate: #a1a1aa;
+  --color_text_button: #d4d4d8;
+  --color_highlight: #38bff8;
+  --color_highlight_contrasted: #121212;
+  --color_highlight_alternate: #27272a;
+
+  --color_red: #b91c1c;
+  --color_orange: #c2410c;
+  --color_green: #009900;
+  --color_error_text: #fca5a5;
+
+  --input_background_color: #09090b;
+  --input_color: #ffffff;
+  --input_border_color: #3f3f46;
+
+  --shadow_color: rgba(0, 0, 0, 0.7);
+  --overlay_color: rgba(0, 0, 0, 0.6);
+
+  --logindisplay_icon: url('../images/logindisplay-sign-out_dark.svg');
+}

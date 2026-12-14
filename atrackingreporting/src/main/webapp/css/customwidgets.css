@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
  *
  * SPDX-License-Identifier: EPL-2.0
  */
@@ -25,7 +26,7 @@
 .customDialogEnabled { display: block; }
 
 .customDialogShadow {
-  background-color: rgba(0, 0, 0, 0.4);
+  background-color: var(--overlay_color);
   position: absolute;
   width: 100%;
   height: 100%;
@@ -36,10 +37,13 @@
   top: 40%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background-color: #fff;
+  color: var(--color_text);
+  background-color: var(--color_background);
+  border: 1px solid var(--color_window_border);
+  border-radius: 12px;
   width: 50%;
   min-width: 400px;
-  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+  box-shadow: 0 6px 24px var(--shadow_color);
   overflow: hidden;
 }
 
@@ -48,6 +52,7 @@
     min-width: 0;
     width: 100%;
     border: none;
+    border-radius: 0;
   }
   .customDialogWindowFullScreenOnSmartphone {
     transform: none;
@@ -69,8 +74,8 @@
 }
 
 .customDialogHeader {
-  border-bottom: 1px solid #ddd;
-  background-color: #ebe9e3;
+  border-bottom: 1px solid var(--color_window_border);
+  background-color: var(--color_window_alternate);
   position: relative;
 }
 
@@ -78,8 +83,7 @@
   padding: 5px 10px;
   font-weight: bold;
   text-transform: uppercase;
-  text-shadow: 1px 4px 6px #EEE, 0 0 0 #000, 1px 4px 6px #EEE;
-  color: rgba(20, 20, 20, 0.5);
+  color: var(--color_text);
   margin-right: 35px;
 }
 
@@ -88,12 +92,18 @@
   height: 100%;
   width: 35px;
   position: absolute;
-  background-size: 50%;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-image: url('../images/close.png');
+  --icon: url('../images/close.png');
+  color: var(--color_text_alternate);
   cursor: pointer;
 }
+.customDialogCloseBox::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 10px;
+  right: 10px;
+}
+.customDialogCloseBox:hover { color: var(--color_highlight); }
 
 .customDialogContent {
   margin-bottom: 39px;
@@ -109,20 +119,21 @@
   position: absolute;
   bottom: 0;
   width: 100%;
-  border-top: 1px solid #ddd;
+  border-top: 1px solid var(--color_window_border);
   height: 39px;
   text-align: center;
 }
 
 .customDialogButtons > button {
   width: 50%;
-  margin: 5px 0;
+  height: 100%;
+  border-radius: 0;
 }
 
 .customDialogIcon {
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
+  background-color: var(--color_text_alternate);
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
   float: left;
   width: 80px;
   height: 80px;
@@ -134,23 +145,19 @@
   padding-top: 5px;
 }
 
-.customDialogIconInformation { background-image: url('../images/information.png'); }
-.customDialogIconWarning { background-image: url('../images/warning.png'); }
-.customDialogIconError { background-image: url('../images/error.png'); }
-.customDialogIconQuestion { background-image: url('../images/question.png'); }
+.customDialogIconInformation { --icon: url('../images/information.png'); background-color: var(--color_highlight); }
+.customDialogIconWarning { --icon: url('../images/warning.png'); background-color: var(--color_orange); }
+.customDialogIconError { --icon: url('../images/error.png'); background-color: var(--color_red); }
+.customDialogIconQuestion { --icon: url('../images/question.png'); background-color: var(--color_highlight); }
 
 /***********
  Navigation 
 ***********/
 
-.customDialogCancel { background-image: url('../images/cancel.png'); }
-.customDialogCancel .button2-icon { background-image: url('../images/cancel_enabled.png'); }
-.customDialogPrevious { background-image: url('../images/previous.png'); }
-.customDialogPrevious .button2-icon { background-image: url('../images/previous.png'); }
-.customDialogNext { background-image: url('../images/next.png'); }
-.customDialogNext .button2-icon { background-image: url('../images/next.png'); }
-.customDialogOk { background-image: url('../images/ok.png'); }
-.customDialogOk .button2-icon { background-image: url('../images/ok_enabled.png'); }
+.customDialogCancel { --icon: url('../images/cancel.png'); }
+.customDialogPrevious { --icon: url('../images/previous.png'); }
+.customDialogNext { --icon: url('../images/next.png'); }
+.customDialogOk { --icon: url('../images/ok.png'); }
 
 @media (max-width: 685px) {
   /* multipage on */
@@ -234,11 +241,8 @@
 .customProgress {
   height: 10px;
   overflow: hidden;
-  background-color: #f5f5f5;
+  background-color: var(--color_window_alternate);
   border-radius: 4px;
-  box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
-  background-image: linear-gradient(to bottom,#ebebeb 0%,#f5f5f5 100%);
-  background-repeat: repeat-x;
 }
 .customProgressBar {
   -webkit-animation: progress-bar-stripes 2s linear infinite;
@@ -249,7 +253,7 @@
   background-repeat: repeat-x;
   float: left;
   height: 100%;
-  background-color: #c93232;
+  background-color: var(--color_highlight);
   box-shadow: inset 0 -1px 0 rgba(0,0,0,0.15);
 }
 
@@ -285,7 +289,7 @@
   transition: opacity 0.2s ease;
 }
 .customImagePopupShadow {
-  background-color: rgba(0, 0, 0, 0.4);
+  background-color: var(--overlay_color);
   position: absolute;
   width: 100%;
   height: 100%;
