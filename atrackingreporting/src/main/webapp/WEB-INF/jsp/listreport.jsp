@@ -17,7 +17,7 @@
   pageContext.setAttribute("WEB_SERVICE_TIMEOUT_MS", Configuration.WEB_SERVICE_TIMEOUT_MS);
 %>
 
-<!DOCTYPE>
+<!DOCTYPE html>
 <html>
 
 <head>
