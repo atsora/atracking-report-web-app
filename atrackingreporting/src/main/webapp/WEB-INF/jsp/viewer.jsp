@@ -40,7 +40,8 @@
   <link rel="stylesheet" type="text/css"
     href="<%=request.getContextPath()%>/css/viewer.css?v=${f:getAutoVersioningSuffix()}" />
 
-  <script type="text/javascript" src="<%=request.getContextPath()%>/js/moment.js"></script>
+  <script type="text/javascript" src="<%=request.getContextPath()%>/js/moment.js?v=${f:getAutoVersioningSuffix()}"></script>
+  <script type="text/javascript" src="<%=request.getContextPath()%>/js/moment-locales.js?v=${f:getAutoVersioningSuffix()}"></script>
   <script type="text/javascript" src="<%=request.getContextPath()%>/js/jquery/jquery.js"></script>
   <script type="text/javascript" src="<%=request.getContextPath()%>/js/jquery/jquery.timer.js"></script>
   <script type="text/javascript" src="<%=request.getContextPath()%>/js/jquery/chosen.jquery.js"></script>
@@ -61,6 +62,7 @@
     // Language of the web components: the one of the page if they have it, else English
     (function (language) {
       setAtsoraLocale(['fr', 'de', 'ja'].indexOf(language) >= 0 ? language : 'default');
+      document.documentElement.setAttribute('lang', language); // setAtsoraLocale sets 'default' for English
     })('<%=RequestContextUtils.getLocale(request).getLanguage()%>');
   </script>
   <script type="text/javascript"
