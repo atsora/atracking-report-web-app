@@ -29,11 +29,9 @@
   <link rel="shortcut icon" href="<%=request.getContextPath()%>/images/favicon.ico" type="image/x-icon">
   <link rel="icon" type="image/gif" href="<%=request.getContextPath()%>/images/favicon.ico">
   <link rel="stylesheet" type="text/css" href="<%=request.getContextPath()%>/css/chosen.css" />
-  <!-- Web components: one style sheet per theme, enabled in theme-init.js -->
-  <link rel="stylesheet" type="text/css" id="components-light"
-    href="<%=request.getContextPath()%>/css/style_light/pulse.exports.light.css?v=${f:getAutoVersioningSuffix()}" />
-  <link rel="stylesheet" type="text/css" id="components-dark"
-    href="<%=request.getContextPath()%>/css/style_dark/pulse.exports.light.css?v=${f:getAutoVersioningSuffix()}" />
+  <!-- Web components: one style sheet for both themes (class "dark" on <html>, see theme-init.js) -->
+  <link rel="stylesheet" type="text/css"
+    href="<%=request.getContextPath()%>/css/pulse.exports.light.css?v=${f:getAutoVersioningSuffix()}" />
   <link rel="stylesheet" type="text/css"
     href="<%=request.getContextPath()%>/css/theme-colors.css?v=${f:getAutoVersioningSuffix()}" />
   <link rel="stylesheet" type="text/css"
@@ -60,6 +58,12 @@
     src="<%=request.getContextPath()%>/js/theme-init.js?v=${f:getAutoVersioningSuffix()}"></script>
   <script type="text/javascript"
     src="<%=request.getContextPath()%>/js/translation_component_default.js?v=${f:getAutoVersioningSuffix()}"></script>
+  <script type="text/javascript">
+    // Language of the web components: the one of the page if they have it, else English
+    (function (language) {
+      setAtsoraLocale(['fr', 'de', 'ja'].indexOf(language) >= 0 ? language : 'default');
+    })('<%=RequestContextUtils.getLocale(request).getLanguage()%>');
+  </script>
   <script type="text/javascript"
     src="<%=request.getContextPath()%>/js/pulse.exports.light.js?v=${f:getAutoVersioningSuffix()}"></script>
   <%@ include file="fragment/translations.jsp"%>

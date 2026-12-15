@@ -1,0 +1,5960 @@
+:root {
+  /* MAIN COLORS */
+  --color_window: #fafafa;
+  --color_background: #ffffff;
+  --color_background_alternate: #E4E4E7;
+  --color_window_alternate: #E4E4E7;
+  --color_text: #334155;
+  --color_text_alternate: #475569;
+  --color_text_button: #334155;
+  --color_alternate: #353b41;
+  --color_highlight: #0369a1;
+  --color_highlight_contrasted: #ffffff;
+  --color_highlight_alternate: #f8fafc;
+  --color_red: #ef4444;
+  --color_orange: #f97316;
+  --color_yellow: #ffff33;
+  --color_blue: #3b82f6;
+  --color_green: #22c55e;
+  --color_gray: #64748b;
+  --color_white: #ddd;
+  --color_purple: #963462;
+  --color_text_red: #b91c1c;
+  --color_text_orange: #b83c0a;
+  --color_text_green: #15803d;
+  /* RELATIVE COLORS */
+  --color_window_border: #a1a1aa;
+  --color_window_border_light: #d4d4d8;
+  --color_window_border_hover: #71717a;
+  --color_window_alternate_border: #c9c9cf;
+  --color_window_hover: #ededed;
+  --color_page: #ececef;
+  --color_muted_background: #d4d4d8;
+  --clickable_hover_color: #E4E4E7;
+  --icon_hover_color: #E4E4E7;
+  --donut_ring_color: #E4E4E7;
+  --progress_ring_color: #E4E4E7;
+  --box_color: #ffffff;
+  --box_text_color: #475569;
+  --box_text_color_transparent: rgba(2, 2, 2, 0.3);
+  --box_header_color: #E4E4E7;
+  --box_header_text_color: #475569;
+  --input_background_color: #ffffff;
+  --input_color: #334155;
+  --input_color_bold: #334155;
+  --input_border_color: #85858f;
+  --input_background_color_hover: #e6e6e6;
+  --input_background_color_highlight: #e6e6e6;
+  --input_text_shadow_color: #fafafa;
+  --switch_off_color: #67748b;
+  /* LIGHT FUNCTIONAL COLORS - to use in Pulse Web components */
+  --widget_background: #E4E4E7;
+  --widget_text: #475569;
+  --widget_separator: #475569;
+  --color_needle: #000000;
+  --widget_contrasted_background: #18181B;
+  --widget_contrasted_separator_or_text: #ffffff;
+  --current_background_color: #E4E4E7;
+  --current_text_color: #E4E4E7;
+  --current_border_color: #c9c9cf;
+  /* IMAGES */
+  --background_image: url('../images/background.png');
+  --product_logo: url('../images/product_logo.svg');
+  --customer_logo: url('../images/customer_logo.svg');
+  /* MISC */
+  --box_shadow: 0px 5px 7px -6px rgba(0, 0, 0, 0.5);
+  /* VUE APP COLORS */
+  --vue_text_red: #ffb4b4;
+  --vue_text_green: #22c55e;
+  --vue_text_orange: #ffb988;
+  --vue_text_blue: #b9d4ff;
+  --vue_text_gray: #64748b;
+  /* CHARTS */
+  --chart_grid_color: rgba(0, 0, 0, 0.4);
+  --chart_axis_color: #222;
+  /* PREPARE NEW theme management */
+  /* DERIVED VARIANTS (precomputed) */
+  --color_highlight_lighten15: #049aec;
+  --box_color_darken10: #e6e6e6;
+  --input_background_color_darken10: #e6e6e6;
+  --color_background_alternate_lighten15: #ffffff;
+  --color_window_alternate_darken10: #c9c9cf;
+  --color_window_lighten15: #ffffff;
+  --box_color_lighten10: #ffffff;
+  --color_window_darken5: #ededed;
+  --color_window_lighten4: #ffffff;
+  --color_background_alternate_lighten10: #ffffff;
+  --color_window_darken4: #f0f0f0;
+  --input_background_color_lighten10: #ffffff;
+  --color_window_border_lighten15: #c9c9ce;
+  --color_window_lighten5: #ffffff;
+  --color_background_alternate_lighten35: #ffffff;
+  --color_background_lighten10: #ffffff;
+  --color_white_darken10: #c4c4c4;
+  --color_background_darken10: #e6e6e6;
+  --color_text_fade90: rgba(51, 65, 85, 0.9);
+  --color_red_fade70: rgba(239, 68, 68, 0.7);
+  --color_highlight_fade5: rgba(3, 105, 161, 0.05);
+  --color_highlight_fade2: rgba(3, 105, 161, 0.02);
+  --color_purple_fade50: rgba(150, 52, 98, 0.5);
+}
+html.dark {
+  /* MAIN COLORS */
+  --color_window: #09090b;
+  --color_background: #18181b;
+  --color_background_alternate: #27272A;
+  --color_window_alternate: #27272A;
+  --color_text: #ffffff;
+  --color_text_alternate: #a1a1aa;
+  --color_text_button: #d4d4d8;
+  --color_alternate: #dfdfdf;
+  --color_highlight: #38bff8;
+  --color_highlight_contrasted: #121212;
+  --color_highlight_alternate: #27272a;
+  --color_red: #B91C1C;
+  --color_orange: #c2410c;
+  --color_yellow: #eeee22;
+  --color_blue: #0369A1;
+  --color_green: #009900;
+  --color_gray: #27272A;
+  --color_white: #dfdfdf;
+  --color_purple: #bd4d81;
+  --color_text_red: #B91C1C;
+  --color_text_orange: #c2410c;
+  --color_text_green: #009900;
+  /* RELATIVE COLORS */
+  --color_window_border: #3f3f46;
+  --color_window_border_light: #63636e;
+  --color_window_border_hover: #63636e;
+  --color_window_alternate_border: #0e0e10;
+  --color_window_hover: #141419;
+  --color_page: #09090b;
+  --color_muted_background: #3f3f46;
+  --clickable_hover_color: #404044;
+  --icon_hover_color: #4c4c52;
+  --donut_ring_color: #4c4c52;
+  --progress_ring_color: #7d7d86;
+  --box_color: #18181b;
+  --box_text_color: #ffffff;
+  --box_text_color_transparent: rgba(223, 223, 223, 0.3);
+  --box_header_color: #27272A;
+  --box_header_text_color: #ffffff;
+  --input_background_color: #ffffff;
+  --input_color: #3f3f46;
+  --input_color_bold: #09090b;
+  --input_border_color: #63636e;
+  --input_background_color_hover: #e6e6e6;
+  --input_background_color_highlight: #ffffff;
+  --input_text_shadow_color: #ffffff;
+  --switch_off_color: #63636e;
+  /* LIGHT FUNCTIONAL COLORS - to use in Pulse Web components */
+  --widget_background: #27272A;
+  --widget_text: #a1a1aa;
+  --widget_separator: #a1a1aa;
+  --color_needle: #f1f1f1;
+  --widget_contrasted_background: #f9f9f9;
+  --widget_contrasted_separator_or_text: #222;
+  --current_background_color: #27272A;
+  --current_text_color: #a1a1aa;
+  --current_border_color: #0e0e10;
+  /* IMAGES */
+  --background_image: url('../images/background_dark.png');
+  --product_logo: url('../images/product_logo.svg');
+  --customer_logo: url('../images/customer_logo_dark.png');
+  /* MISC */
+  --box_shadow: 0px 5px 7px -6px rgba(0, 0, 0, 0.7);
+  /* VUE APP COLORS */
+  --vue_text_red: #FCA5A5;
+  --vue_text_green: #6EE7B7;
+  --vue_text_orange: #fa8;
+  --vue_text_blue: #7DD3FC;
+  --vue_text_gray: #D4D4D8;
+  /* CHARTS */
+  --chart_grid_color: rgba(255, 255, 255, 0.1);
+  --chart_axis_color: #dfdfdf;
+  /* PREPARE NEW theme management */
+  /* DERIVED VARIANTS (precomputed) */
+  --color_highlight_lighten15: #82d7fb;
+  --box_color_darken10: #000000;
+  --input_background_color_darken10: #e6e6e6;
+  --color_background_alternate_lighten15: #4c4c52;
+  --color_window_alternate_darken10: #0e0e10;
+  --color_window_lighten15: #2b2b35;
+  --box_color_lighten10: #303036;
+  --color_window_darken5: #000000;
+  --color_window_lighten4: #121216;
+  --color_background_alternate_lighten10: #404044;
+  --color_window_darken4: #000000;
+  --input_background_color_lighten10: #ffffff;
+  --color_window_border_lighten15: #63636e;
+  --color_window_lighten5: #141419;
+  --color_background_alternate_lighten35: #7d7d86;
+  --color_background_lighten10: #303036;
+  --color_white_darken10: #c6c6c6;
+  --color_background_darken10: #000000;
+  --color_text_fade90: rgba(255, 255, 255, 0.9);
+  --color_red_fade70: rgba(185, 28, 28, 0.7);
+  --color_highlight_fade5: rgba(56, 191, 248, 0.05);
+  --color_highlight_fade2: rgba(56, 191, 248, 0.02);
+  --color_purple_fade50: rgba(189, 77, 129, 0.5);
+}
+
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+/*****************************************************
+* FUNCTIONAL COLORS - to use in Pulse Web components *
+******************************************************/
+/***************
+* COMMON STYLE *
+***************/
+button {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  font-weight: bold;
+  background-color: var(--color_background);
+  color: var(--color_text_button);
+  border: 1px solid var(--color_window_border);
+}
+button:hover {
+  background-color: var(--color_background_alternate);
+}
+button:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+button::after {
+  content: "";
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 3px;
+}
+.bar-rounded-shadow {
+  position: relative;
+  background-color: var(--color_background_alternate);
+  color: var(--color_text);
+  border-radius: 0.2em;
+  overflow: hidden;
+}
+.bar-rounded-shadow a {
+  color: var(--widget_text);
+}
+.bar-rounded-shadow::after {
+  content: "";
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 3px;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+svg .highlightcolor {
+  color: var(--color_highlight);
+}
+/* SELECTION TABLE - should be changed - but always used in 2019-01 */
+.pulse-selection-table-container {
+  background-color: var(--color_background);
+  color: var(--color_text);
+}
+.pulse-selection-table-container table {
+  width: 100%;
+  box-sizing: border-box;
+  border-collapse: collapse;
+}
+.pulse-selection-table-container table tr {
+  width: 100%;
+  border-top: 1px solid var(--color_window_border_light);
+}
+.pulse-selection-table-container table tr:first-child {
+  border-top: 1px none var(--color_window_border_light);
+}
+.pulse-selection-table-container table tr.selectable {
+  cursor: pointer;
+}
+.pulse-selection-table-container table tr.selectable:hover {
+  color: var(--color_highlight);
+}
+.pulse-selection-table-container table tr.missing {
+  padding-right: 10px;
+  font-style: italic;
+  background-color: var(--color_purple);
+  color: var(--color_white);
+}
+.pulse-selection-table-container table tr.missing:hover {
+  background-color: var(--color_purple_fade50) !important;
+}
+.pulse-selection-table-container table tr td {
+  padding: 3px;
+}
+.pulse-selection-table-container table tr td:not(first-child) {
+  padding-left: 5px;
+  padding-right: 5px;
+}
+.pulse-selection-table-container table tr td.selectable {
+  cursor: pointer;
+}
+.pulse-selection-table-container table tr td.selectable:hover {
+  color: var(--color_highlight);
+}
+.pulse-selection-table-container table tr td.missing {
+  padding-right: 10px;
+  font-style: italic;
+  background-color: var(--color_purple);
+  color: var(--color_white);
+}
+.pulse-selection-table-container table tr td.missing:hover {
+  background-color: var(--color_purple_fade50) !important;
+}
+/* pulse-XXX-content */
+/* ICON in machineTab, for example */
+/*.pulse-icon-content{
+  //height: 32px;
+  //width:  32px;
+}*/
+/* ********** ********** *********** *********** */
+/* Mode categories ***** *********** *********** */
+/* ********** ********** *********** *********** */
+.pulse-mode-category-inactive {
+  background-image: url('../images/machinemode-inactive.svg');
+  background-repeat: no-repeat;
+}
+.pulse-mode-category-inactive svg {
+  filter: url(#innerShadow);
+  height: 100%;
+  width: 100%;
+}
+.pulse-mode-category-active {
+  background-image: url('../images/machinemode-active.svg');
+  background-repeat: no-repeat;
+}
+.pulse-mode-category-active svg {
+  filter: url(#innerShadow);
+  height: 100%;
+  width: 100%;
+}
+.pulse-mode-category-error {
+  background-image: url('../images/machinemode-error.svg');
+  background-repeat: no-repeat;
+}
+.pulse-mode-category-error svg {
+  filter: url(#innerShadow);
+  height: 100%;
+  width: 100%;
+}
+.pulse-mode-category-unknown {
+  background-image: url('../images/machinemode-unknown.svg');
+  background-repeat: no-repeat;
+}
+.pulse-mode-category-unknown svg {
+  filter: url(#innerShadow);
+  height: 100%;
+  width: 100%;
+}
+.pulse-mode-category-eco {
+  background-image: url('../images/machinemode-eco.svg');
+  background-repeat: no-repeat;
+}
+.pulse-mode-category-eco svg {
+  filter: url(#innerShadow);
+  height: 100%;
+  width: 100%;
+}
+.pulse-mode-category-stopping {
+  background-image: url('../images/machinemode-stopping.svg');
+  background-repeat: no-repeat;
+}
+.pulse-mode-category-stopping svg {
+  filter: url(#innerShadow);
+  height: 100%;
+  width: 100%;
+}
+.pulse-mode-category-manual {
+  background-image: url('../images/machinemode-manual.svg');
+  background-repeat: no-repeat;
+}
+.pulse-mode-category-manual svg {
+  filter: url(#innerShadow);
+  height: 100%;
+  width: 100%;
+}
+/* ********** ********** *********** *********** */
+/* END Mode categories * *********** *********** */
+/* ********** ********** *********** *********** */
+/* ********** ********** *********** *********** */
+/* LEGENDS ** ********** *********** *********** */
+/* ********** ********** *********** *********** */
+.pulse-legend-onelegend {
+  display: flex;
+  flex-direction: row;
+  container-type: inline-size;
+  container-name: legend-group;
+  padding: 0.3cqw;
+  width: 100%;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--widget_background);
+}
+.pulse-legend-onelegend .pulse-legend-title {
+  display: inline-block;
+  font-weight: bold;
+  width: 25%;
+  padding-top: 0.3cqw;
+}
+.pulse-legend-onelegend .pulse-legend-elements {
+  display: flex;
+  flex-wrap: wrap;
+  text-align: left;
+  width: 75%;
+}
+.pulse-legend-onelegend .pulse-legend-elements .pulse-legend-empty-element-to-align {
+  height: 1px;
+}
+.pulse-legend-onelegend .pulse-legend-elements .pulse-legend-empty-element-to-align,
+.pulse-legend-onelegend .pulse-legend-elements .pulse-legend-element {
+  flex-basis: 19%;
+  flex-grow: 0;
+  flex-shrink: 0;
+}
+.pulse-legend-onelegend .pulse-legend-elements .pulse-legend-element {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-top: 0.4cqw;
+  vertical-align: middle;
+  max-width: 100%;
+  position: relative;
+  pointer-events: initial;
+}
+.pulse-legend-onelegend .pulse-legend-elements .pulse-legend-element .pulse-legend-icon {
+  margin-left: 1.2cqw;
+  margin-right: 0.4cqw;
+  box-sizing: border-box;
+  width: 2cqw;
+  height: 2cqw;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  overflow: hidden;
+  /* to vertically center */
+}
+.pulse-legend-onelegend .pulse-legend-elements .pulse-legend-element .pulse-legend-icon > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  flex: 0 0 auto;
+}
+.pulse-legend-onelegend .pulse-legend-elements .pulse-legend-element .pulse-legend-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+}
+.pulse-legend-onelegend .pulse-legend-elements .pulse-legend-element .pulse-legend-label {
+  max-width: 90%;
+  box-sizing: border-box;
+  margin-left: 0.4cqw;
+  margin-right: 0.4cqw;
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: 9;
+}
+.pulse-legend-onelegend .pulse-legend-elements .pulse-legend-element .pulse-legend-label span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  width: 100%;
+}
+/* ********** ********** *********** *********** */
+/* END LEGENDS ********* *********** *********** */
+/* ********** ********** *********** *********** */
+/* ********** *********** *********** */
+/* inside DETAILS ******* *********** */
+/* ********** *********** *********** */
+/* DETAILS + POPUP */
+.detailed-main {
+  display: flex;
+  height: auto;
+  margin: 4px;
+}
+/*
+.detailed-main:after {
+  content: ""; // Important, otherwise the element is not generated.
+  display: table;
+  clear: both; // Prevents following elements from rendering over it
+}*/
+.detailed-title {
+  display: inline-block;
+  width: 24ex;
+  max-width: 20%;
+  font-weight: bold;
+  vertical-align: top;
+}
+.detailed-content {
+  display: inline-flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  flex-grow: 5;
+  flex-shrink: 5;
+  align-items: center;
+}
+.detailed-content .pulse-message-div {
+  position: relative;
+}
+.detailed-range {
+  display: inline-block;
+  width: 38ex;
+  padding: 3px 5px;
+  vertical-align: top;
+}
+.detailed-at-subtitle {
+  display: block;
+  font-style: italic;
+  text-align: center;
+  position: relative;
+  margin: auto;
+}
+/* .detailed-machinemodule-span::after {
+  content: " : ";
+} */
+.detailed-module-content {
+  display: inline-block;
+  position: relative;
+  background-color: var(--color_background_alternate);
+  color: var(--color_text);
+  border-radius: 0.2em;
+  overflow: hidden;
+  margin: 2px;
+  align-self: baseline;
+  flex-grow: 0;
+}
+.detailed-module-content a {
+  color: var(--widget_text);
+}
+.detailed-module-content::after {
+  content: "";
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 3px;
+}
+.detailed-machinemodule {
+  display: block;
+}
+.detailed-machinemodule span {
+  padding: 3px;
+}
+.detailed-mainmachinemodule {
+  font-weight: bold;
+}
+.detailed-module-data {
+  display: block;
+}
+.detailed-module-data span {
+  padding: 3px;
+}
+.detailed-data {
+  display: inline-block;
+  max-width: 100%;
+  position: relative;
+  background-color: var(--color_background_alternate);
+  color: var(--color_text);
+  border-radius: 0.2em;
+  overflow: hidden;
+  margin: 0;
+}
+.detailed-data a {
+  color: var(--widget_text);
+}
+.detailed-data::after {
+  content: "";
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 3px;
+}
+.detailed-data span {
+  padding: 3px;
+}
+.detailed-single-data {
+  display: block;
+  padding: 3px;
+  line-height: 1;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  -o-text-overflow: ellipsis;
+  /* for Opera*/
+  white-space: nowrap;
+  overflow: hidden;
+}
+.detailed-more-auto-reason {
+  display: inline-block;
+  padding: 2px 2px 0 0;
+}
+.detailed-more-auto-reason span {
+  display: inline-block;
+  cursor: pointer;
+  font-size: 0.7em;
+  padding: 1px 2px;
+  margin: 2px 2px 0 2px;
+  filter: url(#innerShadow);
+  position: relative;
+  background-color: var(--color_background_alternate);
+  color: var(--color_text);
+  border-radius: 0.2em;
+  overflow: hidden;
+}
+.detailed-more-auto-reason span a {
+  color: var(--widget_text);
+}
+.detailed-more-auto-reason span::after {
+  content: "";
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 3px;
+}
+.detailed-button {
+  cursor: pointer;
+  padding: 3px;
+  background-color: var(--color_purple);
+  color: var(--color_white);
+}
+.detailed-button:hover {
+  background-color: var(--color_purple_fade50) !important;
+}
+/* POPUP */
+#popup-fade {
+  /*-- Masque opaque noir de fond --*/
+  /*-- default hidden --*/
+  display: none;
+  background: #000;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.7;
+  z-index: 9999;
+}
+/* POPUP */
+.popup-block {
+  /*-- was default hidden --*/
+  display: block;
+  background-color: var(--color_window);
+  color: var(--color_text);
+  border: 4px solid var(--color_text_alternate);
+  padding: 4px;
+  font-size: 0.7em;
+  position: fixed;
+  z-index: 11000;
+  box-shadow: 0px 0px 20px #000;
+  /*--Coins arrondis en CSS3--*/
+  border-radius: 4px;
+}
+.popup-block .detailed-range {
+  display: none;
+}
+.popup-block .detailed-button {
+  display: none;
+}
+.popup-block .detailed-title {
+  width: 30%;
+  max-width: 30%;
+}
+.popup-block .detailed-content {
+  max-width: 70%;
+}
+/* ********** ********** *********** *********** */
+/* END DETAILS ********* *********** *********** */
+/* ********** ********** *********** *********** */
+/* ********** ********** *********** *********** */
+/* BARS : style LastXXX  or text *** *********** */
+/* ********** ********** *********** *********** */
+.pulse-text .pulse-cellbar-main {
+  width: 100%;
+}
+.pulse-text .pulse-cellbar-main .pulse-cellbar-current-data {
+  text-overflow: ellipsis;
+  -o-text-overflow: ellipsis;
+  /* for Opera*/
+  white-space: nowrap;
+  overflow: hidden;
+}
+.pulse-text .pulse-cellbar-main .pulse-cellbar-between {
+  display: none;
+}
+.pulse-text .pulse-cellbar-main .pulse-cellbar-cell-missing {
+  display: none;
+}
+.pulse-text .pulse-cellbar-main .pulse-cellbar-past-data {
+  display: none;
+}
+.pulse-lastbar {
+  width: 100%;
+  position: relative;
+}
+.pulse-lastbar .pulse-cellbar-main {
+  position: relative;
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: space-between;
+  align-items: center;
+}
+.pulse-lastbar .pulse-cellbar-main .pulse-cellbar-first {
+  flex-shrink: 99999;
+  align-self: flex-start;
+  padding: 0 6px;
+  position: relative;
+}
+.pulse-lastbar .pulse-cellbar-main .pulse-cellbar-first.pulse-cellbar-current-data {
+  text-overflow: ellipsis;
+  -o-text-overflow: ellipsis;
+  /* for Opera*/
+  white-space: nowrap;
+  overflow: hidden;
+  min-width: 4%;
+  flex-basis: content;
+  flex-shrink: 9999;
+}
+.pulse-lastbar .pulse-cellbar-main .pulse-cellbar-first.pulse-cellbar-current-data.clickable {
+  cursor: pointer;
+  color: var(--color_text_button);
+}
+.pulse-lastbar .pulse-cellbar-main .pulse-cellbar-first.pulse-cellbar-current-data.clickable:hover {
+  background-color: var(--clickable_hover_color);
+}
+.pulse-lastbar .pulse-cellbar-main .pulse-cellbar-between {
+  display: flex;
+  height: 0;
+  flex-shrink: 0;
+  flex-grow: 2;
+  min-width: 5px;
+}
+.pulse-lastbar .pulse-cellbar-main .pulse-cellbar-last {
+  flex-shrink: 1;
+  align-self: flex-end;
+  padding: 0 6px;
+}
+.pulse-lastbar .pulse-cellbar-main .pulse-cellbar-last.pulse-cellbar-left-border {
+  border-left: 1px solid var(--color_window_border);
+}
+.pulse-lastbar .pulse-cellbar-main .pulse-cellbar-last.pulse-cellbar-past-data {
+  overflow: hidden;
+  border-left: 1px solid var(--color_window_border);
+  color: var(--color_text_button);
+  cursor: pointer;
+}
+.pulse-lastbar .pulse-cellbar-main .pulse-cellbar-last.pulse-cellbar-past-data:hover {
+  background-color: var(--clickable_hover_color);
+}
+.pulse-lastbar .pulse-cellbar-main .pulse-cellbar-cell-missing {
+  flex-shrink: 1;
+  cursor: pointer;
+}
+.pulse-lastbar .pulse-cellbar-main .pulse-cellbar-cell-missing:hover {
+  background-color: var(--color_highlight);
+}
+.pulse-lastbar .pulse-cellbar-main .pulse-cellbar-cell-missing .pulse-missing-data {
+  display: inline-block;
+}
+.pulse-missing-data {
+  display: none;
+  position: absolute;
+  top: 1px;
+  right: 1px;
+}
+.pulse-missing-data .pulse-missing-data-circle {
+  display: inline-block;
+  fill: red;
+}
+/* ********** ********** *********** *********** *********** */
+/* ********** ********** Mainteance  *********** *********** */
+/* ********** ********** *********** *********** *********** */
+.pulse-maintenance {
+  z-index: 10001;
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+}
+.pulse-maintenance .pulse-maintenance-shadow {
+  background-color: rgba(0, 0, 0, 0.4);
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.pulse-maintenance .pulse-maintenance-display-box {
+  position: relative;
+  background-image: var(--background_image);
+  color: var(--color_text_alternate);
+  width: 100%;
+  height: 100%;
+}
+.pulse-maintenance .pulse-maintenance-display-box .pulse-maintenance-centered-div {
+  position: relative;
+  margin: auto;
+  top: 25%;
+  max-width: 50%;
+  height: 50%;
+}
+.pulse-maintenance .pulse-maintenance-display-box .pulse-maintenance-centered-div .pulse-maintenance-svg {
+  background-image: url('../images/pulse-maintenance.svg');
+  background-repeat: no-repeat;
+  box-sizing: border-box;
+  height: 100%;
+  margin: auto;
+}
+.pulse-maintenance .pulse-maintenance-display-box .pulse-maintenance-centered-div .pulse-maintenance-svg svg {
+  height: 100%;
+  width: 100%;
+  stroke: var(--color_text);
+  fill: var(--color_text);
+  color: var(--color_text);
+  transition-property: transform, fill;
+}
+.pulse-maintenance .pulse-maintenance-display-box .pulse-maintenance-centered-div .pulse-maintenance-svg:hover svg {
+  stroke: var(--color_text);
+  fill: var(--color_text);
+  color: var(--color_text);
+}
+.pulse-maintenance .pulse-maintenance-display-box .pulse-maintenance-centered-div .pulse-maintenance-svg:disabled svg {
+  stroke: var(--color_text);
+  fill: var(--color_text);
+  color: var(--color_text);
+  opacity: 0.5;
+}
+.pulse-maintenance .pulse-maintenance-display-box .pulse-maintenance-centered-div .pulse-maintenance-text {
+  font-weight: bold;
+  margin-top: 10px;
+  text-align: center;
+}
+/* ********** ********** *********** *********** *********** */
+/* ********** ********** End Mainteance  ******* *********** */
+/* ********** ********** *********** *********** *********** */
+/* ********** ********** *********** *********** *********** */
+/* ERROR / WARNING / LOADING -> to overload in main app **** */
+/* Linked classes can be :                                   */
+/* pulse-icon, pulse-smalltext, pulse-text, pulse-details    */
+/* pulse-lastbar, pulse-slotbar,                             */
+/* pulse-piegauge, pulse-bigdisplay                          */
+/* ********** ********** *********** *********** *********** */
+/* Defined in themes :
+@error_main_color:#DF4343;
+@error_contrasted_color: #ffffff;
+@warn_main_color:#DF7722;
+@warn_contrasted_color: #000000;*/
+/* Global messages */
+.pulse-message-div {
+  display: none;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+.pulse-message-div.force-visibility {
+  display: inline-block;
+}
+.pulse-message-div .pulse-message {
+  max-width: 100%;
+  display: inline-block;
+  text-overflow: ellipsis;
+  -o-text-overflow: ellipsis;
+  /* for Opera*/
+  white-space: nowrap;
+  overflow: hidden;
+}
+.pulse-details {
+  /*.pulse-message-div {
+  }*/
+}
+.pulse-details .pulse-loader-div {
+  height: 100%;
+  position: absolute;
+  display: inline-block;
+}
+.pulse-icon .pulse-loader-div {
+  position: absolute;
+}
+.pulse-icon .pulse-message-div {
+  position: absolute;
+}
+.pulse-details .pulse-message-div .pulse-message {
+  text-overflow: ellipsis;
+  -o-text-overflow: ellipsis;
+  overflow: hidden;
+}
+.pulse-text .pulse-loader-div {
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+.pulse-text .pulse-message-div {
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+.pulse-text .pulse-message-div .pulse-message {
+  width: 100%;
+  text-overflow: ellipsis;
+  -o-text-overflow: ellipsis;
+  overflow: hidden;
+}
+.pulse-slotbar .pulse-loader-div {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 100%;
+}
+.pulse-slotbar .pulse-message-div .pulse-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  /* prevent line wrapping */
+}
+.pulse-lastbar .pulse-loader-div {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+.pulse-lastbar .pulse-message-div {
+  position: absolute;
+  top: 0;
+}
+.pulse-lastbar .pulse-message-div .pulse-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  /* prevent line wrapping */
+}
+.pulse-piegauge {
+  min-height: 50px;
+}
+.pulse-piegauge .pulse-loader-div {
+  position: absolute;
+}
+.pulse-piegauge > div {
+  min-height: 50px;
+}
+.pulse-piegauge > div > .pulse-message-div {
+  position: absolute;
+  min-height: 50px;
+  height: 100%;
+}
+.pulse-piegauge > div > .pulse-message-div .pulse-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.pulse-piegauge > div > div > .pulse-message-div {
+  position: absolute;
+  min-height: 50px;
+  height: 100%;
+}
+.pulse-piegauge > div > div > .pulse-message-div .pulse-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.pulse-piegauge > ol {
+  min-height: 100px;
+}
+.pulse-piegauge > ol > .pulse-message-div {
+  position: absolute;
+  min-height: 100px;
+}
+.pulse-piegauge > ol > .pulse-message-div .pulse-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.pulse-bigdisplay > div {
+  min-height: 50px;
+  position: relative;
+}
+.pulse-bigdisplay > div > .pulse-message-div {
+  position: absolute;
+  min-height: 50px;
+}
+.pulse-bigdisplay > div > .pulse-message-div .pulse-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.pulse-bigdisplay > ol > .pulse-message-div {
+  position: absolute;
+  min-height: 100px;
+}
+.pulse-bigdisplay > ol > .pulse-message-div .pulse-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.pulse-component-not-applicable {
+  display: none;
+}
+.pulse-component-error .pulse-message-div {
+  visibility: visible;
+  display: inline-block;
+  color: var(--color_text_orange);
+}
+.pulse-component-warning .pulse-message-div {
+  visibility: visible;
+  display: inline-block;
+  color: var(--color_text_orange);
+}
+.pulsecomponent-context-Stop .pulse-message-div {
+  visibility: visible;
+  display: inline-block;
+  color: var(--color_text_orange);
+}
+/* END - Global messages */
+.pulse-component-error.pulse-icon .pulse-icon-content {
+  display: none;
+}
+.pulse-component-warning.pulse-icon .pulse-icon-content {
+  display: none;
+}
+.pulsecomponent-context-Stop.pulse-icon .pulse-icon-content {
+  display: none;
+}
+.pulse-component-error.pulse-smalltext {
+  display: none;
+}
+.pulse-component-warning.pulse-smalltext {
+  display: none;
+}
+.pulsecomponent-context-Stop.pulse-smalltext {
+  display: none;
+}
+.pulse-component-error.pulse-details .pulse-message {
+  color: var(--color_text_orange);
+}
+.pulse-component-warning.pulse-details .pulse-message {
+  color: var(--color_text_orange);
+}
+.pulsecomponent-context-Stop.pulse-details .pulse-message {
+  color: var(--color_text_orange);
+}
+.pulse-component-error.pulse-text .pulse-message {
+  color: var(--color_text_orange);
+}
+.pulse-component-error.pulse-text .pulse-cellbar-main > div {
+  display: none;
+}
+.pulse-component-warning.pulse-text .pulse-message {
+  color: var(--color_text_orange);
+}
+.pulse-component-warning.pulse-text .pulse-cellbar-main > div {
+  display: none;
+}
+.pulsecomponent-context-Stop.pulse-text .pulse-message {
+  color: var(--color_text_orange);
+}
+.pulsecomponent-context-Stop.pulse-text .pulse-cellbar-main > div {
+  display: none;
+}
+x-machinedisplay.pulse-component-error {
+  color: var(--color_text_orange);
+}
+x-machinedisplay.pulse-component-warning {
+  color: var(--color_text_orange);
+}
+.pulse-component-error.pulse-lastbar .pulse-cellbar-main {
+  filter: opacity(30%);
+}
+.pulse-component-error.pulse-lastbar .pulse-cellbar-main .pulse-cellbar-current-data {
+  max-width: 20%;
+}
+.pulse-component-warning.pulse-lastbar .pulse-cellbar-main {
+  filter: opacity(30%);
+}
+.pulse-component-warning.pulse-lastbar .pulse-cellbar-main .pulse-cellbar-current-data {
+  max-width: 20%;
+}
+.pulsecomponent-context-Stop.pulse-lastbar .pulse-cellbar-main {
+  filter: opacity(30%);
+}
+.pulsecomponent-context-Stop.pulse-lastbar .pulse-cellbar-main .pulse-cellbar-current-data {
+  max-width: 20%;
+}
+.pulse-component-error.pulse-slotbar svg {
+  filter: opacity(30%);
+}
+.pulse-component-warning.pulse-slotbar svg {
+  filter: opacity(30%);
+}
+.pulsecomponent-context-Stop.pulse-slotbar svg {
+  filter: opacity(30%);
+}
+.pulse-component-error.pulse-piegauge svg {
+  filter: opacity(30%);
+}
+.pulse-component-warning.pulse-piegauge svg {
+  filter: opacity(30%);
+}
+.pulsecomponent-context-Stop.pulse-piegauge svg {
+  filter: opacity(30%);
+}
+.pulse-loader-div {
+  pointer-events: none;
+}
+.pulse-loader-div .pulse-loader {
+  text-indent: -9999em;
+}
+:not(.pulse-component-loading) .pulse-loader-div {
+  display: none;
+}
+.pulse-component-loading:not(.pulse-details) .pulse-loader-div {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.pulse-component-loading.pulse-details .pulse-loader-div {
+  position: revert;
+  top: 0;
+  height: 100%;
+}
+.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader-div {
+  display: inline-block;
+}
+.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader-div .pulse-loader {
+  display: inline-block !important;
+}
+.pulse-component-loading.pulse-icon .pulse-icon-content {
+  display: none;
+}
+.pulse-details.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader-div .pulse-loader {
+  -webkit-transform: translateZ(0);
+  -ms-transform: translateZ(0);
+  transform: translateZ(0);
+  -webkit-animation-delay: -0.16s;
+  animation-delay: -0.16s;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+}
+.pulse-details.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader,
+.pulse-details.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader:before,
+.pulse-details.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader:after {
+  border-radius: 50%;
+  width: 0.5em;
+  height: 0.5em;
+  -webkit-animation-fill-mode: both;
+  animation-fill-mode: both;
+  -webkit-animation: load3smallpoints 1.8s infinite ease-in-out;
+  animation: load3smallpoints 1.8s infinite ease-in-out;
+}
+.pulse-details.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader:before,
+.pulse-details.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader:after {
+  content: '';
+  position: absolute;
+  top: 0;
+}
+.pulse-details.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader:before {
+  left: -2em;
+  -webkit-animation-delay: -0.32s;
+  animation-delay: -0.32s;
+}
+.pulse-details.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader:after {
+  left: 2em;
+}
+.pulse-text.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader-div .pulse-loader {
+  -webkit-transform: translateZ(0);
+  -ms-transform: translateZ(0);
+  transform: translateZ(0);
+  -webkit-animation-delay: -0.16s;
+  animation-delay: -0.16s;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+}
+.pulse-text.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader,
+.pulse-text.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader:before,
+.pulse-text.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader:after {
+  border-radius: 50%;
+  width: 0.5em;
+  height: 0.5em;
+  -webkit-animation-fill-mode: both;
+  animation-fill-mode: both;
+  -webkit-animation: load3smallpoints 1.8s infinite ease-in-out;
+  animation: load3smallpoints 1.8s infinite ease-in-out;
+}
+.pulse-text.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader:before,
+.pulse-text.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader:after {
+  content: '';
+  position: absolute;
+  top: 0;
+}
+.pulse-text.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader:before {
+  left: -2em;
+  -webkit-animation-delay: -0.32s;
+  animation-delay: -0.32s;
+}
+.pulse-text.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader:after {
+  left: 2em;
+}
+@-webkit-keyframes load3smallpoints {
+  0%,
+  80%,
+  100% {
+    box-shadow: 0 0.5em 0 -1.3em;
+  }
+  40% {
+    box-shadow: 0 0.5em 0 0;
+  }
+}
+@keyframes load3smallpoints {
+  0%,
+  80%,
+  100% {
+    box-shadow: 0 0.5em 0 -1.3em;
+  }
+  40% {
+    box-shadow: 0 0.5em 0 0;
+  }
+}
+.pulse-lastbar.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader-div .pulse-loader {
+  -webkit-transform: translateZ(0);
+  -ms-transform: translateZ(0);
+  transform: translateZ(0);
+  -webkit-animation-delay: -0.16s;
+  animation-delay: -0.16s;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+}
+.pulse-lastbar.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader,
+.pulse-lastbar.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader:before,
+.pulse-lastbar.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader:after {
+  border-radius: 50%;
+  width: 0.5em;
+  height: 0.5em;
+  -webkit-animation-fill-mode: both;
+  animation-fill-mode: both;
+  -webkit-animation: load3points 1.8s infinite ease-in-out;
+  animation: load3points 1.8s infinite ease-in-out;
+}
+.pulse-lastbar.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader:before,
+.pulse-lastbar.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader:after {
+  content: '';
+  position: absolute;
+  top: 0;
+}
+.pulse-lastbar.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader:before {
+  left: -3.5em;
+  -webkit-animation-delay: -0.32s;
+  animation-delay: -0.32s;
+}
+.pulse-lastbar.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader:after {
+  left: 3.5em;
+}
+.pulse-slotbar.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader-div .pulse-loader {
+  -webkit-transform: translateZ(0);
+  -ms-transform: translateZ(0);
+  transform: translateZ(0);
+  -webkit-animation-delay: -0.16s;
+  animation-delay: -0.16s;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+}
+.pulse-slotbar.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader,
+.pulse-slotbar.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader:before,
+.pulse-slotbar.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader:after {
+  border-radius: 50%;
+  width: 0.5em;
+  height: 0.5em;
+  -webkit-animation-fill-mode: both;
+  animation-fill-mode: both;
+  -webkit-animation: load3points 1.8s infinite ease-in-out;
+  animation: load3points 1.8s infinite ease-in-out;
+}
+.pulse-slotbar.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader:before,
+.pulse-slotbar.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader:after {
+  content: '';
+  position: absolute;
+  top: 0;
+}
+.pulse-slotbar.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader:before {
+  left: -3.5em;
+  -webkit-animation-delay: -0.32s;
+  animation-delay: -0.32s;
+}
+.pulse-slotbar.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader:after {
+  left: 3.5em;
+}
+@-webkit-keyframes load3points {
+  0%,
+  80%,
+  100% {
+    box-shadow: 0 0.5em 0 -1.3em;
+  }
+  40% {
+    box-shadow: 0 0.5em 0 0;
+  }
+}
+@keyframes load3points {
+  0%,
+  80%,
+  100% {
+    box-shadow: 0 0.5em 0 -1.3em;
+  }
+  40% {
+    box-shadow: 0 0.5em 0 0;
+  }
+}
+.pulse-piegauge.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader-div .pulse-loader {
+  margin: auto;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  text-indent: -9999em;
+  -webkit-animation: loadcircle 1.3s infinite linear;
+  animation: loadcircle 1.3s infinite linear;
+  /*-webkit-transform: translateZ(0);
+      -ms-transform: translateZ(0);
+      transform: translateZ(0);*/
+  position: absolute;
+  top: 50%;
+  /* shifted by half the referent's height */
+  left: 50%;
+  -webkit-transform: translateX(-50%) translateY(-50%) translateZ(0);
+  -ms-transform: translateX(-50%) translateY(-50%) translateZ(0);
+  transform: translateX(-50%) translateY(-50%) translateZ(0);
+}
+.pulse-bigdisplay.pulse-component-loading:not(.pulse-component-error):not(.pulse-component-warning) .pulse-loader-div .pulse-loader {
+  margin: auto;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  text-indent: -9999em;
+  -webkit-animation: loadcircle 1.3s infinite linear;
+  animation: loadcircle 1.3s infinite linear;
+  /*-webkit-transform: translateZ(0);
+      -ms-transform: translateZ(0);
+      transform: translateZ(0);*/
+  position: absolute;
+  top: 50%;
+  /* shifted by half the referent's height */
+  left: 50%;
+  -webkit-transform: translateX(-50%) translateY(-50%) translateZ(0);
+  -ms-transform: translateX(-50%) translateY(-50%) translateZ(0);
+  transform: translateX(-50%) translateY(-50%) translateZ(0);
+}
+@-webkit-keyframes loadcircle {
+  0%,
+  100% {
+    box-shadow: 0 -3em 0 0.2em, 2em -2em 0 0em, 3em 0 0 -1em, 2em 2em 0 -1em, 0 3em 0 -1em, -2em 2em 0 -1em, -3em 0 0 -1em, -2em -2em 0 0;
+  }
+  12.5% {
+    box-shadow: 0 -3em 0 0, 2em -2em 0 0.2em, 3em 0 0 0, 2em 2em 0 -1em, 0 3em 0 -1em, -2em 2em 0 -1em, -3em 0 0 -1em, -2em -2em 0 -1em;
+  }
+  25% {
+    box-shadow: 0 -3em 0 -0.5em, 2em -2em 0 0, 3em 0 0 0.2em, 2em 2em 0 0, 0 3em 0 -1em, -2em 2em 0 -1em, -3em 0 0 -1em, -2em -2em 0 -1em;
+  }
+  37.5% {
+    box-shadow: 0 -3em 0 -1em, 2em -2em 0 -1em, 3em 0em 0 0, 2em 2em 0 0.2em, 0 3em 0 0em, -2em 2em 0 -1em, -3em 0em 0 -1em, -2em -2em 0 -1em;
+  }
+  50% {
+    box-shadow: 0 -3em 0 -1em, 2em -2em 0 -1em, 3em 0 0 -1em, 2em 2em 0 0em, 0 3em 0 0.2em, -2em 2em 0 0, -3em 0em 0 -1em, -2em -2em 0 -1em;
+  }
+  62.5% {
+    box-shadow: 0 -3em 0 -1em, 2em -2em 0 -1em, 3em 0 0 -1em, 2em 2em 0 -1em, 0 3em 0 0, -2em 2em 0 0.2em, -3em 0 0 0, -2em -2em 0 -1em;
+  }
+  75% {
+    box-shadow: 0em -3em 0 -1em, 2em -2em 0 -1em, 3em 0em 0 -1em, 2em 2em 0 -1em, 0 3em 0 -1em, -2em 2em 0 0, -3em 0em 0 0.2em, -2em -2em 0 0;
+  }
+  87.5% {
+    box-shadow: 0em -3em 0 0, 2em -2em 0 -1em, 3em 0 0 -1em, 2em 2em 0 -1em, 0 3em 0 -1em, -2em 2em 0 0, -3em 0em 0 0, -2em -2em 0 0.2em;
+  }
+}
+@keyframes loadcircle {
+  0%,
+  100% {
+    box-shadow: 0 -3em 0 0.2em, 2em -2em 0 0em, 3em 0 0 -1em, 2em 2em 0 -1em, 0 3em 0 -1em, -2em 2em 0 -1em, -3em 0 0 -1em, -2em -2em 0 0;
+  }
+  12.5% {
+    box-shadow: 0 -3em 0 0, 2em -2em 0 0.2em, 3em 0 0 0, 2em 2em 0 -1em, 0 3em 0 -1em, -2em 2em 0 -1em, -3em 0 0 -1em, -2em -2em 0 -1em;
+  }
+  25% {
+    box-shadow: 0 -3em 0 -0.5em, 2em -2em 0 0, 3em 0 0 0.2em, 2em 2em 0 0, 0 3em 0 -1em, -2em 2em 0 -1em, -3em 0 0 -1em, -2em -2em 0 -1em;
+  }
+  37.5% {
+    box-shadow: 0 -3em 0 -1em, 2em -2em 0 -1em, 3em 0em 0 0, 2em 2em 0 0.2em, 0 3em 0 0em, -2em 2em 0 -1em, -3em 0em 0 -1em, -2em -2em 0 -1em;
+  }
+  50% {
+    box-shadow: 0 -3em 0 -1em, 2em -2em 0 -1em, 3em 0 0 -1em, 2em 2em 0 0em, 0 3em 0 0.2em, -2em 2em 0 0, -3em 0em 0 -1em, -2em -2em 0 -1em;
+  }
+  62.5% {
+    box-shadow: 0 -3em 0 -1em, 2em -2em 0 -1em, 3em 0 0 -1em, 2em 2em 0 -1em, 0 3em 0 0, -2em 2em 0 0.2em, -3em 0 0 0, -2em -2em 0 -1em;
+  }
+  75% {
+    box-shadow: 0em -3em 0 -1em, 2em -2em 0 -1em, 3em 0em 0 -1em, 2em 2em 0 -1em, 0 3em 0 -1em, -2em 2em 0 0, -3em 0em 0 0.2em, -2em -2em 0 0;
+  }
+  87.5% {
+    box-shadow: 0em -3em 0 0, 2em -2em 0 -1em, 3em 0 0 -1em, 2em 2em 0 -1em, 0 3em 0 -1em, -2em 2em 0 0, -3em 0em 0 0, -2em -2em 0 0.2em;
+  }
+}
+/* END ERROR / WARNING / LOADING *** *********** *********** */
+/* ********** ********** *********** *********** *********** */
+/* ********** ********** *********** *********** *********** */
+/* CHART : bar chart                                         */
+/* ********** ********** *********** *********** *********** */
+.pulse-chart-content {
+  box-sizing: border-box;
+  height: 100%;
+  width: 100%;
+  margin: auto;
+  color: var(--color_text);
+  border-radius: 6px;
+  border: 1px solid var(--color_window_border);
+  /*.bar.negative {
+    fill: @color-red; // Can be added when needed
+  }*/
+  /*
+  line#limit {
+    stroke: #FED966;
+    stroke-width: 3;
+    stroke-dasharray: 3 6;
+  }*/
+  /*
+  text.divergence {
+    font-size: 14px;
+    fill: #2F4A6D;
+  }*/
+}
+.pulse-chart-content svg {
+  box-sizing: border-box;
+  height: 100%;
+  width: 100%;
+}
+.pulse-chart-content .bar {
+  fill: currentColor;
+}
+.pulse-chart-content text {
+  font-size: 12px;
+  fill: currentColor;
+}
+.pulse-chart-content path {
+  stroke: currentColor;
+}
+.pulse-chart-content .x-bottom-axis path {
+  display: none;
+}
+.pulse-chart-content line {
+  stroke: currentColor;
+}
+.pulse-chart-content .grid path {
+  stroke-width: 0;
+}
+.pulse-chart-content .grid .tick line {
+  stroke: currentColor;
+  stroke-opacity: 0.3;
+}
+.pulse-chart-content text.value {
+  font-size: 14px;
+}
+.pulse-chart-content text.title {
+  font-size: 22px;
+  font-weight: 600;
+}
+.pulse-chart-content text.label {
+  font-size: 14px;
+  font-weight: 400;
+}
+.pulse-chart-content text.source {
+  font-size: 10px;
+}
+/* ********** ********** *********** *********** *********** */
+/* ********** ********** End CHART  ************ *********** */
+/* ********** ********** *********** *********** *********** */
+/*
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-detailsatdialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+x-detailsatdialog .detailsatdialog-title {
+  font-size: 1.4em;
+  text-align: center;
+  margin-bottom: 0.5em;
+  line-height: normal;
+}
+x-detailsatdialog .detailsatdialog-subtitle {
+  font-size: 0.9em;
+}
+x-detailsatdialog x-datetimerange {
+  font-size: 0.85em;
+  line-height: normal;
+}
+x-detailsatdialog x-datetimerange .datetimerange-display {
+  padding: 0 0.4em;
+}
+x-detailsatdialog x-datetimerange .datetimerange-bar {
+  margin: 0;
+}
+x-detailsatdialog x-datetimerange .datetimerange-li-btn {
+  margin: 0;
+}
+x-detailsatdialog x-datetimegraduation .datetimegraduation {
+  margin: 0 !important;
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+  width: 100% !important;
+}
+x-detailsatdialog x-datetimegraduation .datetimegraduation-axis text {
+  fill: var(--color_text);
+}
+x-detailsatdialog x-datetimegraduation .datetimegraduation-axis line,
+x-detailsatdialog x-datetimegraduation .datetimegraduation-axis path {
+  stroke: var(--color_text);
+}
+x-detailsatdialog x-datetimegraduation .datetimegraduation-axis .domain {
+  stroke: var(--color_text);
+}
+x-detailsatdialog .pulse-bar-div {
+  border-radius: 0.12em;
+  margin: 0 24px;
+  line-height: normal;
+}
+x-detailsatdialog .detailsatdialog-content {
+  color: var(--color_text_alternate);
+  margin: 0;
+  padding: 0.5em 24px;
+  border: 1px solid var(--color_window_border);
+  border-radius: 6px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1em 0.5em;
+}
+x-detailsatdialog .detailsatdialog-content .detailed-main {
+  margin: 0;
+  gap: 1em 0.5em;
+}
+x-detailsatdialog .detailsatdialog-content .detailed-content {
+  gap: 0.2em 0;
+}
+x-detailsatdialog .detailsatdialog-content .detailedreasonat,
+x-detailsatdialog .detailsatdialog-content .detailedmodeat {
+  margin: 0;
+  gap: 1em 0.5em;
+}
+x-detailsatdialog .detailsatdialog-content .detailed-module-content {
+  margin: 0;
+}
+x-detailsatdialog .detailsatdialog-content .detailed-range {
+  padding: 0;
+  width: 25em;
+  flex-shrink: 0;
+}
+x-detailsatdialog .detailsatdialog-content .detailed-data span,
+x-detailsatdialog .detailsatdialog-content .detailed-machinemodule span,
+x-detailsatdialog .detailsatdialog-content .detailed-module-data span {
+  padding: 0.3em 0.5em;
+}
+x-detailsatdialog .detailsatdialog-content .detailed-single-data {
+  padding: 0.3em 0.5em;
+}
+x-detailsatdialog .detailsatdialog-content .detailed-module-data .detailedcncvaluesat-field,
+x-detailsatdialog .detailsatdialog-content .detailed-module-data .detailedcncvaluesat-value {
+  padding: 0;
+}
+@media (max-width: 685px), (max-width: 1000px) and (orientation: landscape) and (pointer: coarse) {
+  x-detailsatdialog .detailsatdialog-content {
+    font-size: 0.85em;
+    padding: 0.3em 0.6em;
+  }
+  x-detailsatdialog .detailsatdialog-content .detailed-title {
+    width: 7em;
+    max-width: none;
+    flex-shrink: 0;
+  }
+  x-detailsatdialog .detailsatdialog-content .detailed-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  x-detailsatdialog .detailsatdialog-content .detailed-range {
+    width: auto;
+    flex-shrink: 1;
+  }
+}
+x-clock {
+  display: block;
+  /* To make is(':visible') works */
+}
+.clock-div {
+  height: 100%;
+  /*CAN be re-defined */
+  line-height: 100%;
+  /*MUST be the same as height*/
+  text-align: center;
+}
+.clock-text {
+  text-align: center;
+  display: inline-block;
+  vertical-align: middle;
+  line-height: normal;
+  /* restoring line-height */
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-checkcurrenttime {
+  display: block;
+  height: 0;
+  width: 0;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-checkpath {
+  /* To make is(':visible') works */
+  display: block;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-checkversion {
+  display: block;
+  height: 0;
+  width: 0;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-checkconfigupdate {
+  display: block;
+  height: 0;
+  width: 0;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-checklogin {
+  /* To make is(':visible') works for refresh */
+  display: block;
+  height: 0;
+  width: 0;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-logindisplay {
+  /* To make is(':visible') works */
+  display: block;
+}
+x-logindisplay .logindisplay-content {
+  display: flex;
+  cursor: pointer;
+}
+x-logindisplay .logindisplay-content .logindisplay-span {
+  font-style: italic;
+  display: inline-block;
+  vertical-align: middle;
+  pointer-events: none;
+}
+x-logindisplay .logindisplay-content .logindisplay-icon {
+  background-image: url('../images/logindisplay-sign-out.svg');
+  background-repeat: no-repeat;
+  height: 16px;
+  width: 16px;
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 6px;
+  pointer-events: none;
+}
+x-logindisplay .logindisplay-content .logindisplay-icon svg {
+  height: 100%;
+  width: 100%;
+  stroke: var(--color_text);
+  fill: var(--color_text);
+  color: var(--color_text);
+  transition-property: transform, fill;
+}
+x-logindisplay .logindisplay-content .logindisplay-icon:hover svg {
+  stroke: var(--color_highlight);
+  fill: var(--color_highlight);
+  color: var(--color_highlight);
+}
+x-logindisplay .logindisplay-content .logindisplay-icon:disabled svg {
+  stroke: var(--color_text);
+  fill: var(--color_text);
+  color: var(--color_text);
+  opacity: 0.5;
+}
+x-logindisplay .logindisplay-content:hover {
+  color: var(--color_highlight);
+}
+x-logindisplay .logindisplay-content:hover svg {
+  stroke: var(--color_highlight) !important;
+  fill: var(--color_highlight) !important;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-checkserveraccess {
+  display: block;
+  height: 0;
+  width: 0;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-freetext {
+  display: block;
+  /* To make is(':visible') works */
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-message {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 10%;
+  width: 80%;
+  z-index: 999;
+}
+x-message .hidden-span {
+  display: none;
+}
+x-message .xmessage {
+  text-align: center;
+}
+@keyframes messageappear {
+  from {
+    height: 0;
+    line-height: 0;
+  }
+  to {
+    height: 1.3em;
+    line-height: 1.3em;
+  }
+}
+@keyframes spanappear {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0.9;
+  }
+}
+x-message .message-alert {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: stretch;
+  background: none;
+  opacity: 0.9;
+  color: var(--color_text);
+  padding: 4px;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+  border-radius: 3px;
+  margin: 1px 20% 2px 20%;
+  line-height: 1.3em;
+  animation-name: messageappear;
+  animation-duration: 1s;
+  /*message-close{
+      display: none;
+    }*/
+}
+x-message .message-alert span {
+  animation-name: spanappear;
+  animation-duration: 1s;
+  flex-basis: 90%;
+  flex-grow: 2;
+}
+x-message .message-alert .message-reload-button {
+  display: inline;
+  border: 1px solid var(--color_text);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+  border-radius: 3px;
+  font-size: 0.9em;
+  padding: 2px 4px;
+  margin-left: 10px;
+  animation-name: spanappear;
+  animation-duration: 1s;
+}
+x-message .message-alert a.message-reload-button {
+  color: var(--color_text);
+  text-decoration: none;
+}
+x-message .message-alert a.message-reload-button:hover {
+  color: var(--color_highlight);
+  border: 1px solid var(--color_highlight);
+  text-decoration: none;
+}
+x-message .message-alert a.message-reload-button:visited {
+  color: var(--color_text);
+  text-decoration: none;
+}
+x-message .xmessage-default {
+  background-color: var(--color_green);
+}
+x-message .xmessage-info {
+  background-color: var(--color_blue);
+}
+x-message .xmessage-warning {
+  background-color: var(--color_orange);
+}
+x-message .xmessage-error {
+  background-color: var(--color_red);
+}
+x-message .closable {
+  cursor: pointer;
+}
+x-message .closable .message-close {
+  background-image: url('../images/close-error-on-top.svg');
+  background-repeat: no-repeat;
+  /*&:hover svg {
+    fill: @hoverColor;
+    color: @hoverColor; // to use currentColor
+  }*/
+  display: inline-block;
+  width: 1em;
+  pointer-events: none;
+  color: var(--color_text);
+}
+x-message .closable .message-close svg {
+  height: 100%;
+  width: 100%;
+  transition: stroke 0.3s ease-in-out, fill 0.3s ease-in-out;
+}
+x-message .closable .message-close:disabled svg {
+  opacity: 0.5;
+}
+@media (max-width: 685px), (max-width: 1000px) and (orientation: landscape) and (pointer: coarse) {
+  x-message .message-alert {
+    margin: 1px 1px 2px 1px;
+  }
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+/*
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-alertdialog {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  padding: clamp(10px, calc(1vh + 0.6vw), 20px);
+  gap: clamp(12px, calc(1.4vh + 0.8vw), 24px);
+  box-sizing: border-box;
+  min-width: 0;
+}
+x-alertdialog .alertdialog-icon {
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  flex: 0 0 auto;
+  width: clamp(52px, calc(5vh + 3vw), 100px);
+  height: clamp(52px, calc(5vh + 3vw), 100px);
+  pointer-events: none;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+x-alertdialog .alertdialog-message {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: clamp(14px, calc(1.6vh + 0.7vw), 20px);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+/*
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-datetimerange {
+  /*buttons in toolbar*/
+  /*end buttons*/
+}
+x-datetimerange .datetimerange {
+  text-align: center;
+  width: 100%;
+}
+x-datetimerange .datetimerange-dialog-div-warning {
+  color: red;
+}
+x-datetimerange .datetimerange-dialog-span-warning {
+  margin: 8px;
+}
+x-datetimerange .datetimerange-rangedisplay {
+  border-radius: 6px;
+  display: inline-block;
+}
+x-datetimerange .datetimerange-bar {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 5px 0;
+  vertical-align: top;
+}
+x-datetimerange ol.datetimerange-toolbar {
+  display: inline-flex;
+  align-items: center;
+  padding: 0px;
+  list-style-type: none;
+  margin: 0;
+}
+x-datetimerange .datetimerange-li-btn {
+  display: inline-block;
+  vertical-align: top;
+}
+x-datetimerange .datetimerange-li-spacer {
+  width: 12px;
+}
+x-datetimerange .datetimerange-li-text {
+  display: inline-block;
+  vertical-align: top;
+  height: 24px;
+  min-width: 300px;
+}
+x-datetimerange .datetimerange-display {
+  min-width: 150px;
+  text-align: center;
+  padding: 4px;
+  line-height: 24px;
+  vertical-align: middle;
+  color: var(--color_text);
+}
+x-datetimerange .datetimerange-editable {
+  cursor: pointer;
+  color: var(--color_text_button);
+  border-radius: 6px;
+}
+x-datetimerange .datetimerange-editable:hover {
+  background-color: var(--color_background_alternate);
+}
+x-datetimerange .datetimerange-btn {
+  height: 24px;
+  width: 24px;
+  cursor: pointer;
+}
+x-datetimerange .datetimerange-button-previous {
+  background-image: url('../images/previous.svg');
+  background-repeat: no-repeat;
+  border-radius: 6px;
+  padding: 4px;
+  box-sizing: content-box;
+}
+x-datetimerange .datetimerange-button-previous svg {
+  height: 100%;
+  width: 100%;
+  transition: stroke 0.3s ease-in-out, fill 0.3s ease-in-out;
+}
+x-datetimerange .datetimerange-button-previous:hover svg {
+  color: var(--color_text);
+}
+x-datetimerange .datetimerange-button-previous:disabled svg {
+  opacity: 0.5;
+}
+x-datetimerange .datetimerange-button-previous:hover {
+  background-color: var(--color_background_alternate);
+}
+x-datetimerange .datetimerange-button-next {
+  background-image: url('../images/next.svg');
+  background-repeat: no-repeat;
+  border-radius: 6px;
+  padding: 4px;
+  box-sizing: content-box;
+}
+x-datetimerange .datetimerange-button-next svg {
+  height: 100%;
+  width: 100%;
+  transition: stroke 0.3s ease-in-out, fill 0.3s ease-in-out;
+}
+x-datetimerange .datetimerange-button-next:hover svg {
+  color: var(--color_text);
+}
+x-datetimerange .datetimerange-button-next:disabled svg {
+  opacity: 0.5;
+}
+x-datetimerange .datetimerange-button-next:hover {
+  background-color: var(--color_background_alternate);
+}
+x-datetimerange .datetimerange-button-zoomin {
+  background-image: url('../images/periodtoolbar-zoomin.svg');
+  background-repeat: no-repeat;
+  border-radius: 6px;
+  padding: 4px;
+  box-sizing: content-box;
+}
+x-datetimerange .datetimerange-button-zoomin svg {
+  height: 100%;
+  width: 100%;
+  transition: stroke 0.3s ease-in-out, fill 0.3s ease-in-out;
+}
+x-datetimerange .datetimerange-button-zoomin:hover svg {
+  color: var(--color_text);
+}
+x-datetimerange .datetimerange-button-zoomin:disabled svg {
+  opacity: 0.5;
+}
+x-datetimerange .datetimerange-button-zoomin:hover {
+  background-color: var(--color_background_alternate);
+}
+x-datetimerange .datetimerange-button-zoomout {
+  background-image: url('../images/periodtoolbar-zoomout.svg');
+  background-repeat: no-repeat;
+  border-radius: 6px;
+  padding: 4px;
+  box-sizing: content-box;
+}
+x-datetimerange .datetimerange-button-zoomout svg {
+  height: 100%;
+  width: 100%;
+  transition: stroke 0.3s ease-in-out, fill 0.3s ease-in-out;
+}
+x-datetimerange .datetimerange-button-zoomout:hover svg {
+  color: var(--color_text);
+}
+x-datetimerange .datetimerange-button-zoomout:disabled svg {
+  opacity: 0.5;
+}
+x-datetimerange .datetimerange-button-zoomout:hover {
+  background-color: var(--color_background_alternate);
+}
+/* DIALOG - NOT INCLUDED in x-datetimerange */
+.datetimerange-dialog-divinput {
+  padding: 1em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8em;
+}
+.datetimerange-dialog-divinput .datetimerange-dialog-pickers-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 1.5em;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.datetimerange-dialog-divinput .datetimerange-dialog-divinputbegin,
+.datetimerange-dialog-divinput .datetimerange-dialog-divinputend {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.datetimerange-dialog-divinput .datetimerange-dtp-disabled {
+  opacity: 0.35;
+  pointer-events: none;
+  user-select: none;
+}
+.datetimerange-dialog-divinput .datetimerange-dialog-noend {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 1em;
+  color: var(--color_text);
+}
+.datetimerange-dialog-divinput .datetimerange-dialog-noend input[type="checkbox"] {
+  width: 1.1em;
+  height: 1.1em;
+  cursor: pointer;
+  accent-color: var(--color_highlight);
+  flex-shrink: 0;
+}
+.datetimerange-dialog-divinput .datetimerange-dialog-noend label {
+  cursor: pointer;
+  user-select: none;
+}
+.datetimerange-dialog-divinput .datetimerange-dtp-input {
+  font-size: 1.5em;
+  width: 200px;
+}
+x-reasoncommentdialog {
+  display: block;
+  width: 100%;
+  padding: 1em;
+  font-size: 1.3em;
+}
+x-reasoncommentdialog .reasoncommentdialog-machine,
+x-reasoncommentdialog .reasoncommentdialog-period,
+x-reasoncommentdialog .reasoncommentdialog-reason {
+  margin-bottom: 0.6em;
+}
+x-reasoncommentdialog .reasoncommentdialog-label {
+  vertical-align: bottom;
+  display: inline-block;
+  margin-right: 5px;
+  font-weight: bold;
+}
+x-reasoncommentdialog .reasoncommentdialog-machine x-machinedisplay {
+  display: inline-block;
+  font-weight: normal;
+}
+x-reasoncommentdialog .reasoncommentdialog-period {
+  display: flex;
+  align-items: center;
+}
+x-reasoncommentdialog .reasoncommentdialog-period x-datetimerange {
+  display: inline-block;
+  vertical-align: bottom;
+}
+x-reasoncommentdialog .reasoncommentdialog-period x-datetimerange .datetimerange-rangedisplay {
+  margin: 0;
+  color: var(--color_text);
+}
+x-reasoncommentdialog .reasoncommentdialog-period x-datetimerange .datetimerange-rangedisplay:after {
+  display: none;
+}
+x-reasoncommentdialog .reasoncommentdialog-period x-datetimerange .datetimerange-bar {
+  margin: 0;
+}
+x-reasoncommentdialog .reasoncommentdialog-period x-datetimerange .datetimerange-display {
+  line-height: inherit;
+}
+x-reasoncommentdialog .reasoncommentdialog-reason-name {
+  display: inline-block;
+}
+x-reasoncommentdialog .reasoncommentdialog-details textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: none;
+  font-size: 1em;
+  background-color: var(--color_window);
+  color: var(--color_text);
+  border-radius: 6px;
+  outline: 0 none transparent;
+  border: 1px solid var(--color_window_border);
+}
+x-reasoncommentdialog .reasoncommentdialog-details textarea:hover {
+  border-color: var(--color_window_border_hover);
+}
+x-reasoncommentdialog .reasoncommentdialog-details textarea:focus {
+  border-color: var(--color_highlight);
+}
+/*
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-grouplist {
+  /* To make is(':visible') works */
+  display: block;
+  height: 100%;
+  box-sizing: border-box;
+  width: 100%;
+}
+x-grouplist .group-main {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+}
+x-grouplist .group-main .group-single {
+  min-height: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+x-grouplist .pulse-message-div.force-visibility {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 100px;
+}
+x-grouplist .pulse-message-div.force-visibility .pulse-message {
+  color: var(--color_text_orange);
+  font-size: 14px;
+  font-weight: normal;
+  text-align: center;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+/*
+ * Copyright (C) 2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+.workinfodocs-cell.workinfodocs-cell {
+  display: flex;
+  align-items: center;
+}
+.workinfodocs-cell.workinfodocs-cell .workinfodocs-value {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+x-workinfodocs {
+  display: none;
+  flex: 0 0 auto;
+  align-self: center;
+  vertical-align: middle;
+}
+x-workinfodocs.workinfodocs-visible {
+  display: inline-flex;
+}
+x-workinfodocs .workinfodocs-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4em;
+  height: 1.4em;
+  margin: 0 0 0 0.3em;
+  padding: 0.2em;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+}
+x-workinfodocs .workinfodocs-button:hover,
+x-workinfodocs .workinfodocs-button:focus-visible {
+  opacity: 1;
+  background: rgba(127, 127, 127, 0.2);
+}
+x-workinfodocs .workinfodocs-button svg {
+  width: 100%;
+  height: 100%;
+}
+x-productionmachiningstatus {
+  display: block;
+  /* To make is(':visible') works */
+}
+x-productionmachiningstatus a {
+  text-decoration: none;
+  color: var(--widget_text);
+}
+x-productionmachiningstatus a:hover {
+  text-decoration: none;
+}
+x-productionmachiningstatus a:visited {
+  color: var(--widget_text);
+}
+x-productionmachiningstatus .productionmachiningstatus-shiftspan {
+  display: inline-block;
+  font-weight: bold;
+}
+x-productionmachiningstatus .productionmachiningstatus-linkreport::after {
+  content: ': ';
+}
+x-productionmachiningstatus.pulse-text {
+  position: relative;
+}
+x-productionmachiningstatus.pulse-text .pulse-cellbar-main {
+  /*.productionmachiningstatus-shiftspan{
+      // Remove special color -> from pulse-bar-div
+      a {
+        color: @widget_text;
+      }
+      a:visited {
+        color: @widget_text;
+      }
+    }*/
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-lastworkinformation.lwi-no-operation {
+  display: none;
+}
+.lastworkinformation-dialog {
+  padding-top: 10px;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-stacklight {
+  display: block;
+  /* To make is(':visible') works */
+  height: 100%;
+  position: relative;
+  /*
+<defs>
+    <radialGradient id="grad1" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+      <stop offset="0%" style="stop-color:rgb(255,255,255);stop-opacity:0" />
+      <stop offset="100%" style="stop-color:rgb(0,0,255);stop-opacity:1" />
+    </radialGradient>
+  </defs>
+
+var def = pulseUtility.createPatternDef(svgNS,
+            self._machinestateslots[i].patternName,
+            self._machinestateslots[i].patternColor,
+            coloredPatternName);
+          svg.appendChild(def);
+*/
+}
+x-stacklight .stacklight {
+  height: 100%;
+  vertical-align: middle;
+}
+x-stacklight .stacklight .stacklight-svg {
+  width: 100%;
+  height: 100%;
+  vertical-align: middle;
+}
+x-stacklight .stacklight .stacklight-svg path,
+x-stacklight .stacklight .stacklight-svg ellipse {
+  filter: url(#innerShadow);
+}
+x-stacklight .stacklight-top {
+  fill: var(--widget_background);
+}
+.stacklight-Off {
+  fill: var(--widget_background);
+}
+@keyframes stacklight-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50%,
+  70% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    opacity: 0.4;
+  }
+}
+.stacklight-Flashing {
+  animation: stacklight-blink 1s ease infinite;
+}
+.stacklight-color-Red.stacklight-Flashing {
+  fill: var(--color_red);
+}
+.stacklight-color-Yellow.stacklight-Flashing {
+  fill: var(--color_yellow);
+}
+.stacklight-color-Green.stacklight-Flashing {
+  fill: var(--color_green);
+}
+.stacklight-color-Blue.stacklight-Flashing {
+  fill: var(--color_blue);
+}
+.stacklight-color-White.stacklight-Flashing {
+  fill: var(--color_white);
+}
+.stacklight-color-Red.stacklight-On {
+  fill: var(--color_red);
+}
+.stacklight-color-Yellow.stacklight-On {
+  fill: var(--color_yellow);
+}
+.stacklight-color-Green.stacklight-On {
+  fill: var(--color_green);
+}
+.stacklight-color-Blue.stacklight-On {
+  fill: var(--color_blue);
+}
+.stacklight-color-White.stacklight-On {
+  fill: var(--color_white);
+}
+x-currentcncvalue {
+  display: block;
+  /* To make isVisible work. Chrome: always inline */
+  /*&.pulse-component-not-applicable {
+    //&pulsecomponent-context-NotApplicable
+    display: none;
+  } -> moved to global */
+}
+x-currentcncvalue .currentcncvalue-data {
+  display: inline-block;
+}
+x-currentcncvalue .currentcncvalue-data-label {
+  display: none;
+}
+x-currentcncvalue .currentcncvalue-data-span {
+  font-style: italic;
+}
+x-currentcncvalue .stacklight-svg path {
+  fill: transparent;
+  stroke: rgba(0, 0, 0, 0.3);
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-lastshift {
+  display: block;
+}
+x-lastshift .lastshift {
+  position: relative;
+}
+x-lastshift .lastshift-shift {
+  text-overflow: ellipsis;
+  -o-text-overflow: ellipsis;
+  /* for Opera*/
+  white-space: nowrap;
+  overflow: hidden;
+  /*width should be forced display "..." */
+  min-width: 100px;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-datetimegraduation {
+  /* To make is(':visible') works */
+  display: block;
+  margin: 0;
+  width: 100%;
+  height: 25px;
+}
+x-datetimegraduation .datetimegraduation {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  margin-bottom: 0;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+x-datetimegraduation .datetimegraduation .datetimegraduation-content {
+  border-width: 0;
+  border-style: solid;
+  border-color: transparent;
+}
+x-datetimegraduation .datetimegraduation .datetimegraduation-content .datetimegraduation-svg {
+  width: 100%;
+  overflow: unset;
+}
+x-datetimegraduation .datetimegraduation-axis text {
+  font: 10px sans-serif;
+  fill: var(--color_text);
+  stroke: none;
+}
+x-datetimegraduation .datetimegraduation-axis line,
+x-datetimegraduation .datetimegraduation-axis path {
+  fill: none;
+  stroke: var(--widget_separator);
+  shape-rendering: crispEdges;
+}
+x-datetimegraduation .datetimegraduation-axis .domain {
+  stroke: var(--widget_separator);
+}
+/*
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-reasonsubdetails {
+  /* To make is(':visible') works */
+  display: block;
+}
+.reasonsubdetails-display {
+  display: inline;
+}
+.reasonsubdetails-details {
+  display: inline;
+}
+.reasonsubdetails-details::before {
+  content: ' (';
+}
+.reasonsubdetails-details::after {
+  content: ')';
+}
+.reasonsubdetails-dev {
+  font-style: italic;
+}
+x-detailedreasonat {
+  display: block;
+}
+x-detailedreasonat .detailed-main {
+  flex-direction: column;
+}
+x-detailedreasonat .detailed-data {
+  display: inline-flex;
+}
+x-detailedreasonat .detailedreasonat,
+x-detailedreasonat .detailedmodeat {
+  display: flex;
+  margin: 4px 0;
+}
+x-detailedreasonat .detailedreasonat-reason {
+  display: block;
+  padding: 3px;
+  line-height: 1;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  -o-text-overflow: ellipsis;
+  /* for Opera*/
+  white-space: nowrap;
+  overflow: hidden;
+  display: inline-block;
+}
+x-detailedreasonat .detailedmodeat-modes {
+  display: block;
+  padding: 3px;
+  line-height: 1;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  -o-text-overflow: ellipsis;
+  /* for Opera*/
+  white-space: nowrap;
+  overflow: hidden;
+  font-style: italic;
+}
+x-detailedreasonat .detailed-more-auto-reason {
+  flex-shrink: 0;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-detailedmachinestateat {
+  display: block;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-detailedobservationstateat {
+  display: block;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-detailedproductionstateat {
+  display: block;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-detailedshiftat {
+  display: block;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-detailedalarmsat {
+  display: block;
+  /* To make is(':visible') works */
+}
+x-detailedalarmsat .detailed-main {
+  /*.detailed-title {
+      .detailedalarmsat-title-span{
+      }
+    }*/
+}
+x-detailedalarmsat .detailed-main .detailed-content .detailed-range {
+  display: none;
+}
+x-detailedalarmsat .detailed-main .detailed-content .detailed-module-content {
+  /*.detailed-module-data {
+          .detailed-module-data-focused {
+          }
+          .detailed-module-data-unknown {
+          }
+          .detailed-module-data-ignored {
+          }
+        } */
+  /*.detailedalarmsat-module-span::after {
+          content: " : ";
+        }*/
+}
+x-detailedalarmsat .detailed-main .detailed-content .detailed-module-content .detailed-module-span {
+  text-decoration: underline;
+}
+x-detailedalarmsat .detailed-main .detailed-content .detailed-module-content .detailedalarmsat-range {
+  display: none;
+}
+x-detailedalarmsat .detailed-main .detailed-content .detailed-module-content .detailed-single-data {
+  /*.detailedalarmsat-value{
+          }*/
+}
+x-detailedalarmsat .detailed-main .detailed-content .detailed-module-content .detailed-single-data .detailedalarmsat-color {
+  display: inline;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-detailedcncvaluesat {
+  display: block;
+  /* To make is(':visible') works */
+  /*.detailedcncvaluesat-singledata{
+    .detailed-single-data;
+  }*/
+  /*.detailedcncvaluesat-value {
+  }*/
+}
+x-detailedcncvaluesat .detailed-range {
+  display: none;
+}
+x-detailedcncvaluesat .detailedcncvaluesat-module-span {
+  text-decoration: underline;
+}
+x-detailedcncvaluesat .detailedcncvaluesat-module-span::after {
+  content: " : ";
+}
+x-detailedcncvaluesat .detailedcncvaluesat-field {
+  font-weight: bold;
+}
+x-detailedcncvaluesat .stacklight-svg path {
+  fill: transparent;
+  stroke: rgba(0, 0, 0, 0.3);
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-detailedworkinfoat {
+  display: block;
+}
+x-detailedworkinfoat .detailedobservationstateat-content {
+  display: inline;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-detailedsequenceat {
+  display: block;
+  /* To make is(':visible') works */
+}
+x-detailedsequenceat .detailedsequenceat-module-span {
+  text-decoration: underline;
+}
+x-detailedsequenceat .detailedsequenceat-module-span::after {
+  content: " : ";
+}
+x-detailedsequenceat .detailedsequenceat-data-sequence {
+  display: inline;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-detailedisofileat {
+  display: block;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-detailedpartsat {
+  display: block;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-detailedoperationcycleat {
+  display: block;
+}
+x-detailedoperationcycleat .detailedoperationcycleat-estimated-begin .range-begin {
+  font-style: italic;
+}
+x-detailedoperationcycleat .detailedoperationcycleat-estimated-begin .range-begin-end {
+  font-style: italic;
+}
+x-detailedoperationcycleat .detailedoperationcycleat-estimated-end .range-end {
+  font-style: italic;
+}
+x-detailedoperationcycleat .detailedoperationcycleat-estimated-end .range-begin-end {
+  font-style: italic;
+}
+x-detailedoperationcycleat .detailedoperationcycleat-estimated-begin.detailedoperationcycleat-estimated-end .range-begin-end-date {
+  font-style: italic;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+/* TO IMPORT BEFORE this file (else loop while grunt)
+// @import "x-reasonslotbar/x-reasonslotbar.less";*/
+x-workinfoslotlist {
+  display: block;
+  /* To make isVisible work. Chrome: always inline */
+  position: relative;
+  /*.workinfoslotlist-td-check {
+    width: 20px;
+    float: right;
+  }
+
+  .workinfoslotlist-td-icon {
+    float: left;
+    margin-top: 1px;
+  }*/
+}
+x-workinfoslotlist .workinfoslotlist {
+  height: 100%;
+}
+x-workinfoslotlist .workinfoslotlist-top-div,
+x-workinfoslotlist .workinfoslotlist-bottom-div {
+  display: inline-block;
+  width: 100%;
+}
+x-workinfoslotlist .workinfoslotlist-bar x-operationslotbar {
+  pointer-events: none;
+}
+x-workinfoslotlist .workinfoslotlist-bar x-highlightperiodsbar {
+  border-top: 1px solid transparent;
+}
+x-workinfoslotlist .fixed-header {
+  padding: 10px;
+}
+x-workinfoslotlist .fixed-header x-datetimerange {
+  margin-bottom: 5px;
+  display: block;
+}
+x-workinfoslotlist .scrollable-content {
+  overflow-y: auto;
+  position: absolute;
+  top: 140px;
+  bottom: 25px;
+  left: 10px;
+  right: 10px;
+  background-color: var(--color_window_alternate);
+  color: var(--color_text_alternate);
+  border: 1px solid var(--color_window_border);
+}
+x-workinfoslotlist .workinfoslotlist-tr {
+  padding: 3px;
+  /*&[is-selectable='true'] {
+      cursor: pointer;
+    }
+
+    .overwrite-required {
+      color: @color_missing_value_highlight;
+      font-weight: bold;
+    }*/
+}
+x-workinfoslotlist .workinfoslotlist-td-desc {
+  padding-right: 30px;
+  padding-left: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+x-workinfoslotlist .workinfoslotlist-td-range {
+  text-overflow: ellipsis;
+  -o-text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  width: 35%;
+  box-sizing: border-box;
+  display: inline-block;
+}
+x-workinfoslotlist .workinfoslotlist-td-workinfo {
+  text-overflow: ellipsis;
+  -o-text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  width: 20%;
+  box-sizing: border-box;
+  display: inline-block;
+}
+x-workinfoslotlist .workinfoslotlist-td-workinfo.workinfodocs-cell {
+  display: inline-flex;
+  vertical-align: top;
+}
+x-workinfoslotlist .workinfoslotlist-td-workinfo.missing {
+  font-style: italic;
+  color: var(--color_purple);
+  /*background-color: @color_missing_value_highlight; // pink color
+      color: @color_missing_text;
+      &:hover {
+        background-color: @color_missing_value_fade !important; // pink color with tranparency
+      }*/
+}
+x-workinfoslotlist .workinformation-data {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 80%;
+}
+x-workinfoslotlist .workinformation-data.nodata {
+  background-color: var(--color_purple);
+  color: var(--color_white);
+}
+x-workinfoslotlist .workinformation-data.nodata:hover {
+  background-color: var(--color_purple_fade50) !important;
+}
+.dialog-saveworkinfo x-workinfoslotlist {
+  height: 100%;
+}
+x-shiftslotbar {
+  /* To make is(':visible') works */
+  display: block;
+}
+x-shiftslotbar .shiftslotbar {
+  position: relative;
+  width: auto;
+}
+x-shiftslotbar .shiftslotbar-content .shiftslotbar-svg {
+  display: inline-block;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+}
+x-shiftslotbar .shiftslotbar-content .shiftslotbar-svg text {
+  pointer-events: none;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-revisionprogress {
+  display: block;
+  /* To make is(':visible') works */
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  z-index: 99999;
+  top: 0;
+  pointer-events: none;
+}
+x-revisionprogress .pulse-revisionprogress-content {
+  display: block;
+  height: 100%;
+  width: 100%;
+  z-index: 99999;
+  pointer-events: none;
+}
+x-revisionprogress .pulse-revisionprogress-content .revision-svg {
+  position: absolute;
+  left: 0;
+  height: 100%;
+  width: 100%;
+}
+x-revisionprogress .pulse-revisionprogress-content .revision-svg .revision-position {
+  fill: rgba(128, 128, 128, 0.5);
+  pointer-events: initial;
+}
+x-revisionprogress .pulse-revisionprogress-content .revision-svg .progress-line {
+  stroke: var(--color_highlight);
+}
+x-machinestatebar {
+  /* To make is(':visible') works */
+  display: block;
+}
+x-machinestatebar .machinestatebar {
+  position: relative;
+  width: auto;
+}
+x-machinestatebar .machinestatebar-content svg {
+  display: inline-block;
+  width: 100%;
+  height: 100%;
+}
+x-machinestatebar .machinestatebar-svg {
+  left: 0px;
+  top: 0px;
+  width: 100%;
+}
+x-machinestatebar .machinestatebar-svg text {
+  pointer-events: none;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-observationstatebar {
+  /* To make is(':visible') works */
+  display: block;
+  position: relative;
+}
+x-observationstatebar .observationstatebar {
+  position: relative;
+  width: auto;
+}
+x-observationstatebar .observationstatebar-content svg {
+  display: inline-block;
+  width: 100%;
+  height: 100%;
+}
+x-observationstatebar .observationstatebar-svg {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 100%;
+}
+x-observationstatebar .observationstatebar-svg text {
+  pointer-events: none;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-operationcyclebar {
+  /* To make is(':visible') works */
+  display: block;
+}
+x-operationcyclebar .operationcyclebar {
+  position: relative;
+  width: auto;
+}
+x-operationcyclebar .operationcyclebar-content {
+  position: relative;
+}
+x-operationcyclebar .operationcyclebar-content .operationcyclebar-svg {
+  display: inline-block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+}
+x-operationcyclebar .operationcyclebar-content .operationcyclebar-svg text {
+  pointer-events: none;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-operationslotbar {
+  /* To make is(':visible') works */
+  display: block;
+}
+x-operationslotbar .operationslotbar {
+  position: relative;
+  width: auto;
+}
+x-operationslotbar .operationslotbar-content {
+  position: relative;
+}
+x-operationslotbar .operationslotbar-content .operationslotbar-svg {
+  display: inline-block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0px;
+  top: 0px;
+}
+x-operationslotbar .operationslotbar-content .operationslotbar-svg text {
+  pointer-events: none;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-isofileslotbar {
+  /* To make is(':visible') works */
+  display: block;
+}
+x-isofileslotbar .isofileslotbar {
+  position: relative;
+  width: auto;
+}
+x-isofileslotbar .isofileslotbar-content {
+  position: relative;
+}
+x-isofileslotbar .isofileslotbar-content svg {
+  display: inline-block;
+  width: 100%;
+  height: 100%;
+}
+x-isofileslotbar .isofileslotbar-svg {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 100%;
+}
+x-isofileslotbar .isofileslotbar-svg text {
+  pointer-events: none;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-productionstatebar {
+  display: block;
+  /* To make isVisible work. Chrome: always inline */
+}
+x-productionstatebar .productionstatebar {
+  position: relative;
+  width: auto;
+}
+x-productionstatebar .productionstatebar-content {
+  position: relative;
+  width: 100%;
+}
+x-productionstatebar .productionstatebar-content .productionstatebar-svg {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 100%;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+/* NO need to import tho following files anywhere else */
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+/* TO IMPORT BEFORE this file (else loop while grunt)
+// @import "x-reasonslotbar/x-reasonslotbar.less";*/
+x-reasonslotlist {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  height: 100%;
+}
+x-reasonslotlist .reasonslotlist {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+x-reasonslotlist .reasonslotlist-reason-svg {
+  height: 28px;
+  width: 28px;
+}
+x-reasonslotlist .reasonslotlist-filter {
+  display: flex;
+  margin-left: 6px;
+  align-items: center;
+  font-size: 1em;
+}
+x-reasonslotlist .row-selected {
+  font-weight: bold;
+  color: var(--color_highlight);
+}
+x-reasonslotlist .row-selected .overwrite-required {
+  color: var(--color_highlight);
+}
+x-reasonslotlist .reasonslotlist-bar x-barstack {
+  height: auto;
+}
+x-reasonslotlist .reasonslotlist-bar x-barstack > x-reasonslotbar,
+x-reasonslotlist .reasonslotlist-bar x-barstack > .barstack-reason-group {
+  flex: 0 0 15px;
+  min-height: 15px;
+}
+x-reasonslotlist .reasonslotlist-bar x-barstack > x-highlightperiodsbar {
+  flex: 0 0 6px;
+  min-height: 6px;
+}
+x-reasonslotlist .reasonslotlist-bar x-reasonslotbar {
+  pointer-events: none;
+}
+x-reasonslotlist .reasonslotlist-bar x-highlightperiodsbar {
+  border-top: 1px solid transparent;
+}
+x-reasonslotlist .fixed-header {
+  padding: 10px;
+}
+x-reasonslotlist .fixed-header x-datetimerange {
+  margin-bottom: 5px;
+  display: block;
+}
+x-reasonslotlist .scrollable-content {
+  overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0 10px;
+  position: relative;
+  background-color: var(--color_background);
+  color: var(--color_text);
+  border: 1px solid var(--color_window_border);
+  border-radius: 6px;
+}
+x-reasonslotlist .reasonslotlist-tr {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 15px 5px 5px;
+}
+x-reasonslotlist .reasonslotlist-tr .overwrite-required {
+  color: var(--color_purple);
+  font-weight: bold;
+}
+x-reasonslotlist .reasonslotlist-td-check {
+  order: 9;
+  flex-grow: 1;
+  width: 20px;
+}
+x-reasonslotlist input {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--color_window_border);
+  border-radius: 3px;
+  background-color: var(--color_window);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+x-reasonslotlist input:checked {
+  background-color: var(--color_highlight);
+  border-color: var(--color_highlight);
+}
+x-reasonslotlist input:checked::after {
+  content: '\2713 ';
+  display: block;
+  text-align: center;
+  color: var(--color_window);
+  font-size: 16px;
+  line-height: 18px;
+}
+x-reasonslotlist input:checked:hover {
+  border-color: var(--color_highlight_lighten15);
+  background-color: var(--color_highlight_lighten15);
+}
+x-reasonslotlist input:hover {
+  border-color: var(--color_window_border_hover);
+}
+x-reasonslotlist .reasonslotlist-td-icon {
+  order: 1;
+  flex-grow: 1;
+  margin-top: 1px;
+}
+x-reasonslotlist .reasonslotlist-td-desc {
+  order: 1;
+  flex-grow: 99;
+  flex-shrink: 99;
+  cursor: pointer;
+  margin-left: 6px;
+  margin-right: 6px;
+  position: relative;
+}
+x-reasonslotlist .reasonslotlist-td-desc x-revisionprogress {
+  top: 0;
+}
+x-reasonslotlist .reasonslotlist-td-desc x-revisionprogress .pulse-revisionprogress-content {
+  background: gray;
+  opacity: 0.8;
+}
+x-reasonslotlist .reasonslotlist-td-range {
+  text-overflow: ellipsis;
+  -o-text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+x-reasonslotlist .reasonslotlist-td-reason {
+  text-overflow: ellipsis;
+  -o-text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 500px;
+}
+x-reasonslotlist .reasonslotlist-warning {
+  margin: 6px 10px 10px;
+  position: relative;
+  padding: 5px;
+  text-align: center;
+  background-color: var(--color_red_fade70);
+}
+x-reasonslotlist .reasonslotlist-header-label {
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+x-reasonslotlist .reasonslotlist-top-div {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  margin: 6px 10px;
+}
+.dialog-savereason x-reasonslotlist {
+  height: 100%;
+}
+.dialog-savereason-page2 {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+}
+.dialog-savereason-page2 x-savereason {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+  /* Remplacement de l'ancien 'absolute' */
+}
+/* PAS UN T\c9 L\c9 PHONE : ON FORCE L'AFFICHAGE C\d4 TE A C\d4 TE DE LA MODALE */
+
+/* SUR TELEPHONE : ON LAISSE PULSECUSTOMDIALOG GERER NATURELLEMENT LES 2 PAGES */
+
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-savereason {
+  display: block;
+  position: relative;
+}
+x-savereason .savereason-machine {
+  display: none;
+}
+x-savereason .savereason-period {
+  /*.savereason-one-period{
+    }
+    .savereason-multi-period{
+    }*/
+}
+x-savereason .savereason-period .savereason-no-period {
+  font-size: 2em;
+}
+x-savereason .savereason-mos-buttons {
+  vertical-align: middle;
+  text-align: center;
+  font-size: 1.3em;
+  border-radius: 4px;
+}
+x-savereason .savereason-mst-info {
+  display: block;
+  overflow: auto;
+}
+x-savereason .savereason-mst-info .savereason-infos {
+  display: block;
+  float: right;
+  margin-right: 5px;
+}
+x-savereason .savereason-mst-info .savereason-info-reason {
+  display: inline;
+  font-weight: bold;
+}
+x-savereason .savereason-mst-info .savereason-info-reason-details {
+  display: inline;
+  font-style: italic;
+}
+x-savereason .savereason-info-modes {
+  display: block;
+  /* ... */
+  text-overflow: ellipsis;
+  -o-text-overflow: ellipsis;
+  /* for Opera*/
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 400px;
+}
+x-savereason .savereason-scrollable {
+  overflow-y: auto;
+  position: absolute;
+  top: 110px;
+  bottom: 0px;
+  left: 0px;
+  right: 0px;
+}
+x-savereason .savereason-scrollable .savereason-table {
+  padding: 0;
+  margin: 0;
+  list-style-type: none;
+  border: 1px solid var(--color_window_border);
+  border-radius: 6px;
+}
+x-savereason .savereason-scrollable .savereason-table > li {
+  list-style-type: none;
+}
+x-savereason .savereason-scrollable .savereason-table > li > span {
+  background-color: var(--color_window);
+  color: var(--color_text);
+  font-weight: bold;
+  padding: 7px;
+  display: block;
+  cursor: pointer;
+  border-top: 1px solid var(--color_window_border_light);
+  border-bottom: 1px solid var(--color_window_border);
+}
+x-savereason .savereason-scrollable .savereason-table > li > span:hover {
+  background-color: var(--color_window_hover);
+}
+x-savereason .savereason-scrollable .savereason-table > li ul {
+  margin: 0;
+  padding: 0;
+}
+x-savereason .savereason-scrollable .savereason-table > li ul li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  list-style-type: none;
+  padding: 3px 5px 3px 5px;
+  height: 27px;
+}
+x-savereason .savereason-scrollable .savereason-table > li ul li .savereason-buttons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+x-savereason .savereason-scrollable .savereason-table > li ul li span {
+  line-height: 27px;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+x-savereason .savereason-scrollable .savereason-table > li ul li .applyreason,
+x-savereason .savereason-scrollable .savereason-table > li ul li .applyreasonwithcomment {
+  height: 24px;
+  line-height: 24px;
+}
+x-savereason .savereason-scrollable .savereason-table > li ul li .applyreason {
+  width: 85px;
+}
+x-savereason .savereason-scrollable .savereason-table > li ul li .applyreasonwithcomment {
+  width: 130px;
+}
+x-savereason .savereason-scrollable .savereason-table > li ul li[details-required='true'] .applyreasonwithcomment {
+  width: 240px;
+}
+x-savereason .savereason-scrollable .savereason-table > li:not([data-flat='true']) ul li {
+  padding-left: 6px;
+  border-left: 2px solid var(--color_highlight);
+}
+x-savereason .savereason-scrollable .savereason-table > li:not([data-flat='true']) ul li span {
+  line-height: 20px;
+}
+x-savereason .pushButton {
+  padding: 2px 10px;
+  background-color: var(--color_background_alternate);
+  color: var(--color_text_alternate);
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: bold;
+  border-radius: 6px;
+  text-align: center;
+}
+x-savereason .pushButton:hover {
+  color: var(--color_text);
+}
+x-savereason .savereason-periodlabel,
+x-savereason x-datetimerange {
+  display: inline-block;
+  vertical-align: middle;
+}
+x-savereason .savereason-periodlabel {
+  margin-right: 4px;
+}
+x-savereason .datetimerange-rangedisplay::after {
+  display: none !important;
+}
+x-savereason .datetimerange-rangedisplay {
+  background-color: transparent !important;
+  color: var(--color_text) !important;
+  overflow: initial !important;
+  margin: 0 !important;
+}
+x-savereason x-datetimerange .datetimerange-bar {
+  margin: 0;
+}
+x-savereason .savereason-splitbutton,
+x-savereason .savereason-defaultbutton {
+  float: right;
+  line-height: 24px;
+}
+x-savereason .savereason-reasonslabel {
+  display: inline-block;
+  font-weight: bold;
+  vertical-align: middle;
+  line-height: 30px;
+}
+x-savereason .savereason-infoperiod,
+x-savereason .savereason-info-reason,
+x-savereason .savereason-info-modes {
+  height: 24px;
+  line-height: 24px;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+x-savereason .savereason-infoperiod {
+  height: unset;
+}
+x-reasonslotbar {
+  display: block;
+  /* To make isVisible work. Chrome: always inline */
+}
+x-reasonslotbar .reasonslotbar {
+  position: relative;
+  width: auto;
+  height: 100%;
+}
+x-reasonslotbar .reasonslotbar-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+x-reasonslotbar .reasonslotbar-content .reasonslotbar-svg {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 100%;
+  height: 100%;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-cncalarmbar {
+  /* To make is(':visible') works */
+  display: block;
+  position: relative;
+  height: 0;
+  top: -17px;
+}
+x-cncalarmbar .cncalarmbar {
+  position: relative;
+  width: auto;
+}
+x-cncalarmbar .cncalarmbar-content {
+  position: relative;
+  pointer-events: none;
+}
+x-cncalarmbar .cncalarmbar-svg {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  pointer-events: none;
+}
+x-cncalarmbar .cncalarmbar-svg text {
+  pointer-events: none;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-redstacklightbar {
+  /* To make is(':visible') works */
+  display: block;
+  position: relative;
+  height: 0;
+  top: -17px;
+}
+x-redstacklightbar .redstacklightbar {
+  position: relative;
+  width: auto;
+}
+x-redstacklightbar .redstacklightbar-content {
+  position: relative;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+x-redstacklightbar .redstacklightbar-svg {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 100%;
+  pointer-events: none;
+}
+x-redstacklightbar .redstacklightbar-svg text {
+  pointer-events: none;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-bartimeselection {
+  /* To make is(':visible') works */
+  display: block;
+  height: 0px;
+  position: relative;
+}
+x-bartimeselection .bartimeselection {
+  position: relative;
+  width: auto;
+}
+x-bartimeselection .bartimeselection-content {
+  position: relative;
+}
+x-bartimeselection .bartimeselection-svg {
+  position: absolute;
+  left: 0px;
+  bottom: 0;
+  width: 100%;
+  pointer-events: initial;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-runningslotbar {
+  /* To make is(':visible') works */
+  display: block;
+}
+x-runningslotbar .runningslotbar {
+  position: relative;
+  width: auto;
+}
+x-runningslotbar .runningslotbar-content {
+  position: relative;
+}
+x-runningslotbar .runningslotbar-content svg {
+  display: inline-block;
+  width: 100%;
+  height: 100%;
+}
+x-runningslotbar .runningslotbar-svg {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 100%;
+}
+x-runningslotbar .runningslotbar-svg text {
+  pointer-events: none;
+}
+x-runningslotbar .fill-running {
+  fill: var(--color_green);
+}
+x-runningslotbar .fill-idle {
+  fill: var(--color_red);
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-cncvaluebar {
+  /* To make is(':visible') works */
+  display: block;
+}
+x-cncvaluebar .cncvaluebar {
+  position: relative;
+  width: auto;
+}
+x-cncvaluebar .cncvaluebar-content {
+  position: relative;
+}
+x-cncvaluebar .cncvaluebar-content > svg {
+  position: absolute;
+  width: 100%;
+  left: 0px;
+  top: 0px;
+}
+/* x-cncvaluebar.pulse-component-not-applicable {
+//&pulsecomponent-context-NotApplicable
+  display: none;
+} -> moved to global */
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-highlightperiodsbar {
+  display: block;
+  /* To make isVisible work. Chrome: always inline */
+}
+x-highlightperiodsbar .highlightperiodsbar {
+  position: relative;
+  width: auto;
+}
+x-highlightperiodsbar .highlightperiodsbar-content {
+  position: relative;
+}
+x-highlightperiodsbar .highlightperiodsbar-content svg {
+  display: inline-block;
+  width: 100%;
+  height: 100%;
+}
+x-highlightperiodsbar .highlightperiodsbar-svg {
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 100%;
+}
+x-highlightperiodsbar .highlight-fill-color {
+  fill: var(--color_text);
+}
+x-barstack {
+  position: relative;
+  background-color: var(--color_background_alternate);
+  color: var(--color_text);
+  border-radius: 0.2em;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+x-barstack a {
+  color: var(--widget_text);
+}
+x-barstack::after {
+  content: "";
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 3px;
+}
+x-barstack x-shiftslotbar,
+x-barstack x-machinestatebar,
+x-barstack x-observationstatebar,
+x-barstack x-operationcyclebar,
+x-barstack x-operationslotbar,
+x-barstack x-isofileslotbar {
+  flex: 25 1 0;
+  min-height: 0;
+}
+x-barstack .barstack-reason-group {
+  flex: 40 1 0;
+  min-height: 0;
+  position: relative;
+}
+x-barstack .barstack-reason-group x-reasonslotbar,
+x-barstack .barstack-reason-group x-runningslotbar,
+x-barstack .barstack-reason-group x-productionstatebar {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+x-barstack .barstack-reason-group x-cncalarmbar,
+x-barstack .barstack-reason-group x-redstacklightbar,
+x-barstack .barstack-reason-group x-bartimeselection {
+  position: absolute;
+  inset: 0;
+  height: 100% !important;
+  top: 0 !important;
+  pointer-events: none;
+}
+x-barstack .barstack-reason-group x-redstacklightbar .redstacklightbar-content {
+  display: flex !important;
+  align-items: center !important;
+}
+x-barstack .barstack-reason-group x-redstacklightbar .redstacklightbar-svg {
+  position: relative !important;
+  top: auto !important;
+}
+x-barstack .barstack-reason-group x-bartimeselection .bartimeselection,
+x-barstack .barstack-reason-group x-bartimeselection .bartimeselection-content {
+  height: 100% !important;
+  width: 100%;
+}
+x-barstack .barstack-reason-group x-bartimeselection .bartimeselection-svg {
+  height: 100%;
+  pointer-events: initial;
+}
+x-barstack > x-reasonslotbar,
+x-barstack > x-runningslotbar,
+x-barstack > x-productionstatebar {
+  flex: 40 1 0;
+  min-height: 0;
+}
+x-barstack x-cncvaluebar,
+x-barstack x-highlightperiodsbar {
+  flex: 10 1 0;
+  min-height: 0;
+}
+x-barstack .pulse-bar-content {
+  height: 100% !important;
+}
+x-barstack[auto-min-height] > x-shiftslotbar,
+x-barstack[auto-min-height] > x-machinestatebar,
+x-barstack[auto-min-height] > x-observationstatebar,
+x-barstack[auto-min-height] > x-operationcyclebar,
+x-barstack[auto-min-height] > x-operationslotbar,
+x-barstack[auto-min-height] > x-isofileslotbar {
+  min-height: 0.875em;
+}
+x-barstack[auto-min-height] > .barstack-reason-group {
+  min-height: 1.4em;
+}
+x-barstack[auto-min-height] > x-reasonslotbar,
+x-barstack[auto-min-height] > x-runningslotbar,
+x-barstack[auto-min-height] > x-productionstatebar {
+  min-height: 1.4em;
+}
+x-barstack[auto-min-height] > x-cncvaluebar,
+x-barstack[auto-min-height] > x-highlightperiodsbar {
+  min-height: 0.35em;
+}
+x-barstack x-shiftslotbar:has(.pulse-bar-content[style*="display: none"]),
+x-barstack x-machinestatebar:has(.pulse-bar-content[style*="display: none"]),
+x-barstack x-observationstatebar:has(.pulse-bar-content[style*="display: none"]),
+x-barstack x-operationcyclebar:has(.pulse-bar-content[style*="display: none"]),
+x-barstack x-operationslotbar:has(.pulse-bar-content[style*="display: none"]),
+x-barstack x-isofileslotbar:has(.pulse-bar-content[style*="display: none"]),
+x-barstack x-cncvaluebar:has(.pulse-bar-content[style*="display: none"]) {
+  flex: 0 0 0 !important;
+  min-height: 0 !important;
+  overflow: hidden;
+}
+x-barstack x-machinestatebar .machinestatebar-content svg {
+  display: block !important;
+}
+x-barstack x-cncvaluebar .cncvaluebar-content > svg {
+  height: 100%;
+}
+x-barstack x-productionstatebar .productionstatebar-content > svg {
+  height: 100%;
+  width: 100%;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-motionpercentage {
+  display: block;
+  /* To make is(':visible') works */
+}
+x-motionpercentage .motionpercentage .motionpercentage-text {
+  color: var(--color_text);
+  font-weight: bold;
+}
+x-motionpercentage .motionpercentage .motionpercentage-svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--color_text_alternate);
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-motiontime {
+  display: block;
+  /* To make is(':visible') works */
+}
+x-motiontime .motiontime {
+  display: inline;
+  font-weight: bold;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+.pulse-component-error x-periodtoolbar .datetimerange-display {
+  visibility: visible;
+  opacity: 0.8;
+  color: var(--color_text_orange);
+}
+.pulse-component-warning x-periodtoolbar .datetimerange-display {
+  visibility: visible;
+  opacity: 0.8;
+  color: var(--color_text_orange);
+}
+x-periodtoolbar {
+  display: flex;
+  height: 100%;
+}
+x-periodtoolbar .periodtoolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--box_color);
+  border: 1px solid var(--color_window_border);
+  padding: 0px 5px;
+  height: 100%;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+x-periodtoolbar .content-period-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+  height: calc(24px + 12px);
+}
+x-periodtoolbar .content-zoom-buttons {
+  display: flex;
+  align-items: center;
+}
+x-periodtoolbar .periodtoolbar-li-text {
+  height: 24px;
+  position: relative;
+}
+x-periodtoolbar .periodtoolbar-li-text .pulse-loader-div {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 100%;
+}
+x-periodtoolbar .periodtoolbar-li-text .pulse-message-div {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 100%;
+}
+x-periodtoolbar x-datetimerange .datetimerange-rangedisplay {
+  display: flex;
+  border-radius: 6px;
+}
+x-periodtoolbar x-datetimerange .datetimerange-display {
+  min-width: 200px;
+  padding: 0 5px;
+  line-height: 24px;
+  text-align: center;
+  justify-content: center;
+  vertical-align: middle;
+  text-wrap: nowrap;
+  white-space: nowrap;
+  letter-spacing: -1px;
+  color: var(--color_text_button);
+}
+x-periodtoolbar x-datetimerange .datetimerange-editable {
+  cursor: pointer;
+  display: flex;
+  color: var(--color_text_button);
+  border-radius: 6px;
+}
+x-periodtoolbar x-datetimerange .datetimerange-editable:hover {
+  background-color: var(--color_background_alternate);
+}
+x-periodtoolbar x-datetimerange .datetimerange-display-shift {
+  display: inline-block;
+}
+x-periodtoolbar .selected svg {
+  color: var(--color_highlight) !important;
+}
+x-periodtoolbar .selected svg rect {
+  fill: var(--color_highlight) !important;
+}
+x-periodtoolbar .selected svg polygon {
+  fill: var(--color_highlight) !important;
+}
+x-periodtoolbar .selected svg path {
+  fill: var(--color_highlight) !important;
+}
+x-periodtoolbar .periodtoolbar-btn {
+  height: 24px;
+  width: 24px;
+  cursor: pointer;
+  padding: 6px 6px;
+  box-sizing: content-box;
+  border-radius: 6px;
+}
+x-periodtoolbar .periodtoolbar-prev {
+  background-image: url('../images/previous.svg');
+  background-repeat: no-repeat;
+}
+x-periodtoolbar .periodtoolbar-prev svg {
+  height: 100%;
+  width: 100%;
+  fill: var(--box_text_color);
+  color: var(--box_text_color);
+  transition: stroke 0.3s ease-in-out, fill 0.3s ease-in-out;
+}
+x-periodtoolbar .periodtoolbar-prev:hover {
+  background-color: var(--color_background_alternate);
+}
+x-periodtoolbar .periodtoolbar-prev:disabled svg {
+  fill: var(--box_text_color);
+  color: var(--box_text_color);
+  opacity: 0.5;
+}
+x-periodtoolbar .periodtoolbar-next {
+  background-image: url('../images/next.svg');
+  background-repeat: no-repeat;
+}
+x-periodtoolbar .periodtoolbar-next svg {
+  height: 100%;
+  width: 100%;
+  fill: var(--box_text_color);
+  color: var(--box_text_color);
+  transition: stroke 0.3s ease-in-out, fill 0.3s ease-in-out;
+}
+x-periodtoolbar .periodtoolbar-next:hover {
+  background-color: var(--color_background_alternate);
+}
+x-periodtoolbar .periodtoolbar-next:disabled svg {
+  fill: var(--box_text_color);
+  color: var(--box_text_color);
+  opacity: 0.5;
+}
+x-periodtoolbar .periodtoolbar-zoomin {
+  background-image: url('../images/periodtoolbar-zoomin.svg');
+  background-repeat: no-repeat;
+}
+x-periodtoolbar .periodtoolbar-zoomin svg {
+  height: 100%;
+  width: 100%;
+  fill: var(--box_text_color);
+  color: var(--box_text_color);
+  transition: stroke 0.3s ease-in-out, fill 0.3s ease-in-out;
+}
+x-periodtoolbar .periodtoolbar-zoomin:hover {
+  background-color: var(--color_background_alternate);
+}
+x-periodtoolbar .periodtoolbar-zoomin:disabled svg {
+  fill: var(--box_text_color);
+  color: var(--box_text_color);
+  opacity: 0.5;
+}
+x-periodtoolbar .periodtoolbar-zoomout {
+  background-image: url('../images/periodtoolbar-zoomout.svg');
+  background-repeat: no-repeat;
+}
+x-periodtoolbar .periodtoolbar-zoomout svg {
+  height: 100%;
+  width: 100%;
+  fill: var(--box_text_color);
+  color: var(--box_text_color);
+  transition: stroke 0.3s ease-in-out, fill 0.3s ease-in-out;
+}
+x-periodtoolbar .periodtoolbar-zoomout:hover {
+  background-color: var(--color_background_alternate);
+}
+x-periodtoolbar .periodtoolbar-zoomout:disabled svg {
+  fill: var(--box_text_color);
+  color: var(--box_text_color);
+  opacity: 0.5;
+}
+x-periodtoolbar .periodtoolbar-periodselection {
+  background-image: url('../images/periodtoolbar-periodselection.svg');
+  background-repeat: no-repeat;
+}
+x-periodtoolbar .periodtoolbar-periodselection svg {
+  height: 100%;
+  width: 100%;
+  fill: var(--box_text_color);
+  color: var(--box_text_color);
+  transition: stroke 0.3s ease-in-out, fill 0.3s ease-in-out;
+}
+x-periodtoolbar .periodtoolbar-periodselection:hover {
+  background-color: var(--color_background_alternate);
+}
+x-periodtoolbar .periodtoolbar-periodselection:disabled svg {
+  fill: var(--box_text_color);
+  color: var(--box_text_color);
+  opacity: 0.5;
+}
+x-periodtoolbar .periodtoolbar-home {
+  background-image: url('../images/periodtoolbar-nowzoom.svg');
+  background-repeat: no-repeat;
+}
+x-periodtoolbar .periodtoolbar-home svg {
+  height: 100%;
+  width: 100%;
+  fill: var(--box_text_color);
+  color: var(--box_text_color);
+  transition: stroke 0.3s ease-in-out, fill 0.3s ease-in-out;
+}
+x-periodtoolbar .periodtoolbar-home:hover {
+  background-color: var(--color_background_alternate);
+}
+x-periodtoolbar .periodtoolbar-home:disabled svg {
+  fill: var(--box_text_color);
+  color: var(--box_text_color);
+  opacity: 0.5;
+}
+x-periodtoolbar .periodtoolbar-day {
+  background-image: url('../images/periodtoolbar-1dayzoom.svg');
+  background-repeat: no-repeat;
+}
+x-periodtoolbar .periodtoolbar-day svg {
+  height: 100%;
+  width: 100%;
+  fill: var(--box_text_color);
+  color: var(--box_text_color);
+  transition: stroke 0.3s ease-in-out, fill 0.3s ease-in-out;
+}
+x-periodtoolbar .periodtoolbar-day:hover {
+  background-color: var(--color_background_alternate);
+}
+x-periodtoolbar .periodtoolbar-day:disabled svg {
+  fill: var(--box_text_color);
+  color: var(--box_text_color);
+  opacity: 0.5;
+}
+x-periodtoolbar .periodtoolbar-shift {
+  background-image: url('../images/periodtoolbar-shiftzoom.svg');
+  background-repeat: no-repeat;
+}
+x-periodtoolbar .periodtoolbar-shift svg {
+  height: 100%;
+  width: 100%;
+  fill: var(--box_text_color);
+  color: var(--box_text_color);
+  transition: stroke 0.3s ease-in-out, fill 0.3s ease-in-out;
+}
+x-periodtoolbar .periodtoolbar-shift:hover {
+  background-color: var(--color_background_alternate);
+}
+x-periodtoolbar .periodtoolbar-shift:disabled svg {
+  fill: var(--box_text_color);
+  color: var(--box_text_color);
+  opacity: 0.5;
+}
+x-periodtoolbar .periodtoolbar-week {
+  background-image: url('../images/periodtoolbar-1weekzoom.svg');
+  background-repeat: no-repeat;
+}
+x-periodtoolbar .periodtoolbar-week svg {
+  height: 100%;
+  width: 100%;
+  fill: var(--box_text_color);
+  color: var(--box_text_color);
+  transition: stroke 0.3s ease-in-out, fill 0.3s ease-in-out;
+}
+x-periodtoolbar .periodtoolbar-week:hover {
+  background-color: var(--color_background_alternate);
+}
+x-periodtoolbar .periodtoolbar-week:disabled svg {
+  fill: var(--box_text_color);
+  color: var(--box_text_color);
+  opacity: 0.5;
+}
+x-periodtoolbar .periodtoolbar-month {
+  background-image: url('../images/periodtoolbar-1monthzoom.svg');
+  background-repeat: no-repeat;
+}
+x-periodtoolbar .periodtoolbar-month svg {
+  height: 100%;
+  width: 100%;
+  fill: var(--box_text_color);
+  color: var(--box_text_color);
+  transition: stroke 0.3s ease-in-out, fill 0.3s ease-in-out;
+}
+x-periodtoolbar .periodtoolbar-month:hover {
+  background-color: var(--color_background_alternate);
+}
+x-periodtoolbar .periodtoolbar-month:disabled svg {
+  fill: var(--box_text_color);
+  color: var(--box_text_color);
+  opacity: 0.5;
+}
+x-periodtoolbar .periodtoolbar-quarter {
+  background-image: url('../images/periodtoolbar-1quarterzoom.svg');
+  background-repeat: no-repeat;
+}
+x-periodtoolbar .periodtoolbar-quarter svg {
+  height: 100%;
+  width: 100%;
+  fill: var(--box_text_color);
+  color: var(--box_text_color);
+  transition: stroke 0.3s ease-in-out, fill 0.3s ease-in-out;
+}
+x-periodtoolbar .periodtoolbar-quarter:hover {
+  background-color: var(--color_background_alternate);
+}
+x-periodtoolbar .periodtoolbar-quarter:disabled svg {
+  fill: var(--box_text_color);
+  color: var(--box_text_color);
+  opacity: 0.5;
+}
+x-periodtoolbar .periodtoolbar-semester {
+  background-image: url('../images/periodtoolbar-1semesterzoom.svg');
+  background-repeat: no-repeat;
+}
+x-periodtoolbar .periodtoolbar-semester svg {
+  height: 100%;
+  width: 100%;
+  fill: var(--box_text_color);
+  color: var(--box_text_color);
+  transition: stroke 0.3s ease-in-out, fill 0.3s ease-in-out;
+}
+x-periodtoolbar .periodtoolbar-semester:hover {
+  background-color: var(--color_background_alternate);
+}
+x-periodtoolbar .periodtoolbar-semester:disabled svg {
+  fill: var(--box_text_color);
+  color: var(--box_text_color);
+  opacity: 0.5;
+}
+x-periodtoolbar .periodtoolbar-year {
+  background-image: url('../images/periodtoolbar-1yearzoom.svg');
+  background-repeat: no-repeat;
+}
+x-periodtoolbar .periodtoolbar-year svg {
+  height: 100%;
+  width: 100%;
+  fill: var(--box_text_color);
+  color: var(--box_text_color);
+  transition: stroke 0.3s ease-in-out, fill 0.3s ease-in-out;
+}
+x-periodtoolbar .periodtoolbar-year:hover {
+  background-color: var(--color_background_alternate);
+}
+x-periodtoolbar .periodtoolbar-year:disabled svg {
+  fill: var(--box_text_color);
+  color: var(--box_text_color);
+  opacity: 0.5;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-reasonbutton {
+  /* To make is(':visible') works */
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+x-reasonbutton .pulse-icon-content {
+  width: 100%;
+  height: 100%;
+  /* [MODIFICATION] Centrage parfait du SVG */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+x-reasonbutton .reasonbutton-svg {
+  /* Inner container takes up full space */
+  width: 100%;
+  height: 100%;
+  /* Ensure it also acts as a centered container for the SVG */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+x-reasonbutton .reasonbutton-svg svg {
+  /* [CHANGE] SVG adapts without distortion */
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  /* Let aspect ratio manage width */
+  height: auto;
+  /* Let aspect ratio manage height */
+}
+x-runningdialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 0.5em;
+  overflow: hidden;
+}
+x-runningdialog .hidden-content {
+  display: none;
+}
+x-runningdialog .running-header {
+  display: flex;
+  flex-direction: row-reverse;
+  margin-bottom: 0.5em;
+  align-items: center;
+  flex-wrap: wrap;
+  height: 45px;
+  box-sizing: border-box;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+x-runningdialog .running-header x-periodtoolbar {
+  flex: 0 1 auto;
+  min-width: 280px;
+  margin: 0 auto;
+}
+x-runningdialog .running-header x-periodtoolbar .periodtoolbar {
+  display: flex;
+  justify-content: center;
+  border: 1px solid var(--color_window_border);
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+x-runningdialog .running-header .div-datetime {
+  box-sizing: border-box;
+  background-color: var(--color_background);
+  border: 1px solid var(--color_window_border);
+  padding: 0 5px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 5px;
+  height: 100%;
+  width: 8em;
+  margin-left: 0.8em;
+  font-size: clamp(0.6rem, 1.8vh + 0.35rem, 3rem);
+  font-weight: bold;
+}
+x-runningdialog .running-header .div-datetime .label-current {
+  font-size: 0.5em;
+}
+x-runningdialog .running-header .div-datetime x-clock {
+  font-size: 0.7em;
+}
+x-runningdialog .running-header .div-datetime .clock-div {
+  display: flex;
+  align-items: center;
+  line-height: normal;
+}
+x-runningdialog .tile {
+  font-size: clamp(0.6rem, 1.8vh + 0.35rem, 3rem);
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid var(--color_window_border);
+  box-sizing: border-box;
+  background-color: var(--color_background);
+  color: var(--box_text_color);
+  padding: 5px 0;
+  gap: 2px;
+  width: auto;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+x-runningdialog .datetimegraduation {
+  margin: 0 2.4em 0 8em !important;
+  padding: 0 2.3em !important;
+  width: auto !important;
+}
+x-runningdialog x-grouplist .group-single {
+  min-height: fit-content !important;
+}
+x-runningdialog x-grouplist .group-main {
+  gap: 0.5em;
+}
+x-runningdialog .one_machine_cell {
+  display: flex;
+  flex-direction: row;
+  padding: 0 0.8em;
+  height: auto;
+  align-items: center;
+}
+x-runningdialog .div-machine {
+  border: 1px solid #3f3f46;
+  border-radius: 6px;
+  padding: 0.2em 0.5em;
+  box-sizing: border-box;
+  width: 8em;
+  min-height: fit-content;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+x-runningdialog .div-machine x-machinedisplay {
+  font-size: 0.7em;
+}
+x-runningdialog .div-machine .div-current {
+  background-color: transparent;
+  height: fit-content;
+  display: flex;
+  flex-direction: row;
+}
+x-runningdialog .div-machine .div-current .clock-div {
+  display: inline-block;
+  padding: 0 5px;
+}
+x-runningdialog .div-machine .div-current .div-current-left {
+  height: 1.3em;
+  width: 1.3em;
+}
+x-runningdialog .div-machine .div-current .div-current-right {
+  flex-grow: 1;
+  padding-left: 4px;
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.5em;
+  height: fit-content;
+}
+x-runningdialog .div-machine .div-current .div-current-right a {
+  color: var(--color_text_alternate);
+}
+x-runningdialog x-barstack {
+  flex: 1;
+  align-self: stretch;
+  height: auto;
+  overflow: hidden;
+  margin: 0 1.5em;
+}
+x-runningdialog .div-percent {
+  width: 3em;
+  font-size: 0.8em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 685px), (max-width: 1000px) and (orientation: landscape) and (pointer: coarse) {
+  x-runningdialog .datetimegraduation {
+    margin: 0 50px 0 38vw !important;
+    padding: 0 3.2vw !important;
+  }
+  x-runningdialog .one_machine_cell {
+    min-height: 70px;
+    align-items: stretch;
+  }
+  x-runningdialog .div-machine {
+    width: 38vw;
+    padding: 4px 2vw;
+  }
+  x-runningdialog .div-machine x-machinedisplay {
+    font-size: 18px;
+  }
+  x-runningdialog .div-machine .div-current .div-current-left {
+    height: 24px;
+    width: 24px;
+  }
+  x-runningdialog .div-machine .div-current .div-current-right {
+    font-size: 13px;
+  }
+  x-runningdialog .div-percent {
+    width: 50px;
+  }
+  x-runningdialog .div-percent x-motionpercentage,
+  x-runningdialog .div-percent x-motiontime {
+    font-size: 20px;
+    line-height: 20px;
+  }
+  x-runningdialog x-barstack {
+    margin: 0 1.2vw !important;
+  }
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-savemachinestatetemplate {
+  display: block;
+}
+.savemachinestatetemplate-dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 0.8em;
+  overflow: hidden;
+}
+.savemachinestatetemplate-dialog .savemachinestatetemplate-dialog-dtp-div {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5em;
+  padding-bottom: 0.6em;
+}
+.savemachinestatetemplate-dialog .savemachinestatetemplate-dialog-dtp-div x-datetimerange {
+  width: auto;
+  min-width: fit-content;
+}
+.savemachinestatetemplate-dialog .savemachinestatetemplate-dialog-dtp-div x-datetimerange .datetimerange-display {
+  font-size: 1.3em;
+  padding: 0.4em 0.5em;
+  white-space: nowrap;
+  width: auto;
+}
+.savemachinestatetemplate-dialog .savemachinestatetemplate-dialog-dtp-div x-datetimerange .datetimerange-rangedisplay {
+  background-color: transparent;
+  color: var(--color_text_button);
+  border: 1px solid var(--color_window_border);
+}
+.savemachinestatetemplate-dialog .savemachinestatetemplate-dialog-dtp-div x-datetimerange .datetimerange-rangedisplay:hover {
+  background-color: var(--color_background_alternate);
+}
+.savemachinestatetemplate-dialog .savemachinestatetemplate-dialog-dtp-div x-datetimerange .datetimerange-rangedisplay .datetimerange-editable:hover {
+  color: var(--color_text_button);
+}
+.savemachinestatetemplate-dialog .savemachinestatetemplate-home-btn {
+  flex: 0 0 auto;
+  width: 2.2em;
+  height: 2.2em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.savemachinestatetemplate-dialog .savemachinestatetemplate-home-btn:hover {
+  background-color: var(--color_background_alternate);
+}
+.savemachinestatetemplate-dialog .savemachinestatetemplate-home-btn .savemachinestatetemplate-home-svg {
+  background-image: url('../images/periodtoolbar-nowzoom.svg');
+  background-repeat: no-repeat;
+  width: 1.4em;
+  height: 1.4em;
+}
+.savemachinestatetemplate-dialog .savemachinestatetemplate-home-btn .savemachinestatetemplate-home-svg svg {
+  height: 100%;
+  width: 100%;
+  fill: var(--box_text_color);
+  color: var(--box_text_color);
+  transition: stroke 0.3s ease-in-out, fill 0.3s ease-in-out;
+}
+.savemachinestatetemplate-dialog .savemachinestatetemplate-home-btn .savemachinestatetemplate-home-svg:hover {
+  background-color: var(--color_background_alternate);
+}
+.savemachinestatetemplate-dialog .savemachinestatetemplate-home-btn .savemachinestatetemplate-home-svg:disabled svg {
+  fill: var(--box_text_color);
+  color: var(--box_text_color);
+  opacity: 0.5;
+}
+.savemachinestatetemplate-dialog .savemachinestatetemplate-dialog-div-select {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.savemachinestatetemplate-dialog .savemachinestatetemplate-dialog-label {
+  display: inline-block;
+  line-height: 1.6em;
+  vertical-align: middle;
+  margin: 0 0.2em;
+}
+.savemachinestatetemplate-dialog .savemachinestatetemplate-cells-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: start;
+  list-style: none;
+  margin: 0;
+  padding: 2em;
+  gap: 2em;
+}
+.savemachinestatetemplate-dialog .savemachinestatetemplate-cells-list .savemachinestatetemplate-cell-item {
+  list-style-type: none;
+}
+.savemachinestatetemplate-dialog .savemachinestatetemplate-cells-list .savemachinestatetemplate-cell-item .savemachinestatetemplate-cell-box {
+  width: 100%;
+  height: 5em;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid var(--color_window_border);
+  border-left: 1.5em solid transparent;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+.savemachinestatetemplate-dialog .savemachinestatetemplate-cells-list .savemachinestatetemplate-cell-item .savemachinestatetemplate-cell-box:hover {
+  background-color: var(--color_background_alternate);
+  border-color: var(--color_window_border_hover);
+  border-left-color: inherit;
+}
+.savemachinestatetemplate-dialog .savemachinestatetemplate-cells-list .savemachinestatetemplate-cell-item .savemachinestatetemplate-cell-box .savemachinestatetemplate-cell-text {
+  font-size: 1em;
+  line-height: 1.3;
+  text-align: center;
+  margin: 0 0.5em;
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.savemachinestatetemplate-dialog input[name=dtp_date] {
+  min-width: 200px;
+}
+/***********
+ Buttons
+***********/
+.buttonDialog {
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-color: transparent;
+  background-position: center;
+  height: 28px;
+  width: 28px;
+  border: none;
+  cursor: pointer;
+  position: relative;
+}
+.button_disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+/**********
+ Structure
+**********/
+/* Native <dialog> overrides: cover full viewport, transparent background,
+   no UA border/padding. Inner .customDialogWindow handles the visible chrome.
+   ::backdrop replaces the legacy .customDialogShadow div. */
+
+
+
+
+
+
+/* --- AFFICHAGE TELEPHONE (PLEIN ECRAN 100vw / 100vh) --- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/***********
+ Navigation
+***********/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* hide buttons */
+
+
+
+/*#########################
+## PRECONFIGURED DIALOGS ##
+#########################*/
+
+
+/*#################
+## PROGRESS BARS ##
+#################*/
+.customProgress {
+  height: 10px;
+  overflow: hidden;
+  background-color: var(--color_window_border_light);
+  color: var(--color_text);
+  border-radius: 4px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+  background-image: linear-gradient(to bottom, var(--color_window_border) 0%, var(--color_window_border_light) 100%);
+  background-repeat: repeat-x;
+}
+.customProgressBar {
+  -webkit-animation: progress-bar-stripes 2s linear infinite;
+  -o-animation: progress-bar-stripes 2s linear infinite;
+  animation: progress-bar-stripes 2s linear infinite;
+  background-image: linear-gradient(45deg, rgba(255, 255, 255, 0.15) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0.15) 75%, transparent 75%, transparent);
+  background-size: 40px 40px;
+  background-repeat: repeat-x;
+  float: left;
+  height: 100%;
+  background-color: var(--color_highlight);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+}
+@-webkit-keyframes progress-bar-stripes {
+  from {
+    background-position: 40px 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@keyframes progress-bar-stripes {
+  from {
+    background-position: 40px 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+/*####################################
+## machine name in the dialog title ##
+####################################*/
+.customDialog .customDialogTitle x-machinedisplay {
+  display: inline;
+}
+.customDialog .customDialogTitle x-machinedisplay::before {
+  content: ' (';
+}
+.customDialog .customDialogTitle x-machinedisplay::after {
+  content: ')';
+}
+.customDialog .customDialogTitle x-machinedisplay .machinedisplay-data {
+  vertical-align: bottom;
+  width: auto;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-machinedisplay {
+  display: block;
+  /* To make isVisible work. Chrome: always inline */
+  font-weight: bold;
+  position: relative;
+}
+x-machinedisplay .machinedisplay-data {
+  display: inline-block;
+  text-overflow: ellipsis;
+  -o-text-overflow: ellipsis;
+  /* for Opera*/
+  white-space: nowrap;
+  overflow: hidden;
+  width: 100%;
+  vertical-align: middle;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-freetext {
+  display: block;
+  /* To make is(':visible') works */
+}
+x-machineselection {
+  display: block;
+}
+.machineselection-page1 {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  font-size: 1.5em;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.machineselection-page1 .machineselection-switch-group-machines {
+  display: flex;
+  border-bottom: 1px solid var(--color_window_border);
+  position: relative;
+}
+.machineselection-page1 .machineselection-switch-group-machines::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  height: 1px;
+  width: 50%;
+  background-color: var(--color_highlight);
+  transition: transform 0.3s ease;
+  z-index: 1;
+}
+.machineselection-page1 .machineselection-switch-group-machines button {
+  background-color: transparent;
+  border-width: 0px;
+  color: var(--color_text_alternate);
+  font-size: 1.4em;
+  padding: 16px;
+  transition: color 0.3s ease;
+  flex: 1;
+}
+.machineselection-page1 .machineselection-switch-group-machines button:hover {
+  color: var(--color_text);
+}
+.machineselection-page1 .machineselection-switch-group-machines:has(button:first-child.selected)::after {
+  transform: translateX(0);
+}
+.machineselection-page1 .machineselection-switch-group-machines:has(button:last-child.selected)::after {
+  transform: translateX(100%);
+}
+.machineselection-page1 .machineselection-switch-group-machines .selected {
+  position: relative;
+  color: var(--color_highlight);
+}
+.machineselection-page1 .machineselection-switch-group-machines .selected:hover {
+  color: var(--color_highlight);
+}
+.machineselection-container-page1 {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  border-radius: 12px;
+  border: 1px solid var(--color_window_border);
+  margin: 10px auto 0 auto;
+  width: 90%;
+  padding: 0 2.5% 10px 2.5%;
+}
+.machineselection-buttons {
+  display: flex;
+  flex-direction: row;
+  justify-content: end;
+}
+.machineselection-buttons .machineselection-button {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  height: 2em;
+  font-weight: bold;
+  background-color: var(--color_background_alternate);
+  color: var(--color_text_alternate);
+  border-width: 0px;
+  padding: 3.5px 14px;
+  font-size: 1em;
+  transition: all 0.3s ease;
+}
+.machineselection-buttons .machineselection-button:hover {
+  color: var(--color_text);
+}
+.machineselection-buttons .machineselection-button.selected {
+  color: var(--color_highlight);
+  cursor: default;
+}
+.machineselection-loading-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3.5em 0;
+}
+.machineselection-loading-spinner-host {
+  position: relative;
+  width: 3em;
+  height: 3em;
+  font-size: 6px;
+}
+.machineselection-categorylist {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  color: var(--color_text_alternate);
+  font-size: 1.1em;
+  padding: 0;
+  margin: 0;
+}
+.machineselection-categorylist .machineselection-categorylist-full {
+  display: flex;
+  flex-direction: column;
+}
+.machineselection-subcategory-visibility {
+  box-sizing: border-box;
+  width: 19px;
+  height: 16px;
+}
+.machineselection-category-display-group {
+  display: flex;
+  flex-direction: row;
+  column-gap: 16px;
+  align-items: center;
+}
+.machineselection-category-display-group:hover {
+  cursor: pointer;
+}
+.machineselection-category.main-category {
+  border-bottom: 1px solid var(--color_window_border);
+}
+.machineselection-category.expandable .machineselection-subcategory-visibility .show-sub {
+  cursor: pointer;
+  height: 19px;
+  width: 19px;
+  transform: translate(4px, -25%);
+}
+.machineselection-category.expandable .machineselection-subcategory-visibility .hide-sub {
+  cursor: pointer;
+  height: 19px;
+  width: 19px;
+  transform: translate(4px, 10%);
+}
+.machineselection-category.expandable .machineselection-subcategory-visibility:not(.opened) .hide-sub {
+  display: none;
+}
+.machineselection-category.expandable .machineselection-subcategory-visibility:not(.closed) .show-sub {
+  display: none;
+}
+.machineselection-category.expandable .machineselection-subcategory-visibility.opened .hide-sub {
+  display: block;
+}
+.machineselection-category.expandable .machineselection-subcategory-visibility.closed .show-sub {
+  display: block;
+}
+.machineselection-category.expandable .machineselection-category-content {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px dashed var(--color_text_alternate);
+  margin-left: 11px;
+  padding-left: 9px;
+}
+.machineselection-category-row span {
+  vertical-align: text-bottom;
+}
+.machineselection-category-row span.category-display {
+  display: inline-block;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 220px;
+}
+.machineselection-category-row span.machineselection-dynamic-label {
+  float: right;
+  margin: 2px 10px 0 auto !important;
+  padding: 0px 3px !important;
+  background-color: var(--color_highlight);
+  font-weight: bold;
+  font-size: 0.74em;
+  border-radius: 3px;
+  color: var(--color_window_alternate);
+  align-content: center;
+}
+.machineselection-category-row .number-of-selections {
+  margin-left: -9px;
+}
+.machineselection-category-row input {
+  float: left;
+  margin: 0;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--color_window_border);
+  border-radius: 3px;
+  background-color: var(--color_window);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.machineselection-category-row input:checked {
+  background-color: var(--color_highlight);
+  border-color: var(--color_highlight);
+}
+.machineselection-category-row input:checked::after {
+  content: '\2713 ';
+  display: block;
+  text-align: center;
+  color: var(--color_window);
+  font-size: 16px;
+  line-height: 18px;
+}
+.machineselection-category-row input:checked:hover {
+  border-color: var(--color_highlight_lighten15);
+  background-color: var(--color_highlight_lighten15);
+}
+.machineselection-category-row input:hover {
+  border-color: var(--color_window_border_hover);
+}
+.machineselection-category-row.is-main {
+  color: var(--color_text);
+  font-weight: bold;
+  padding: 14px 2px;
+  display: flex;
+  column-gap: 16px;
+  align-items: center;
+}
+.machineselection-category-row.is-main .show-sub {
+  background-image: url('../images/machineselection-sort-down-solid.svg');
+  background-repeat: no-repeat;
+}
+.machineselection-category-row.is-main .show-sub svg {
+  height: 100%;
+  width: 100%;
+  stroke: var(--color_text);
+  fill: var(--color_text);
+  color: var(--color_text);
+  transition-property: transform, fill;
+}
+.machineselection-category-row.is-main .show-sub:hover svg {
+  stroke: var(--color_highlight);
+  fill: var(--color_highlight);
+  color: var(--color_highlight);
+}
+.machineselection-category-row.is-main .show-sub:disabled svg {
+  stroke: var(--color_text);
+  fill: var(--color_text);
+  color: var(--color_text);
+  opacity: 0.5;
+}
+.machineselection-category-row.is-main .hide-sub {
+  background-image: url('../images/machineselection-sort-up-solid.svg');
+  background-repeat: no-repeat;
+}
+.machineselection-category-row.is-main .hide-sub svg {
+  height: 100%;
+  width: 100%;
+  stroke: var(--color_text);
+  fill: var(--color_text);
+  color: var(--color_text);
+  transition-property: transform, fill;
+}
+.machineselection-category-row.is-main .hide-sub:hover svg {
+  stroke: var(--color_highlight);
+  fill: var(--color_highlight);
+  color: var(--color_highlight);
+}
+.machineselection-category-row.is-main .hide-sub:disabled svg {
+  stroke: var(--color_text);
+  fill: var(--color_text);
+  color: var(--color_text);
+  opacity: 0.5;
+}
+.machineselection-category-row:not(.is-main) {
+  margin: 4px 2px 4px 2px;
+  display: flex;
+  column-gap: 16px;
+}
+.machineselection-category-row:not(.is-main) .show-sub {
+  background-image: url('../images/machineselection-sort-down-solid.svg');
+  background-repeat: no-repeat;
+}
+.machineselection-category-row:not(.is-main) .show-sub svg {
+  height: 100%;
+  width: 100%;
+  stroke: var(--color_text_alternate);
+  fill: var(--color_text_alternate);
+  color: var(--color_text_alternate);
+  transition-property: transform, fill;
+}
+.machineselection-category-row:not(.is-main) .show-sub:hover svg {
+  stroke: var(--color_highlight);
+  fill: var(--color_highlight);
+  color: var(--color_highlight);
+}
+.machineselection-category-row:not(.is-main) .show-sub:disabled svg {
+  stroke: var(--color_text_alternate);
+  fill: var(--color_text_alternate);
+  color: var(--color_text_alternate);
+  opacity: 0.5;
+}
+.machineselection-category-row:not(.is-main) .hide-sub {
+  background-image: url('../images/machineselection-sort-up-solid.svg');
+  background-repeat: no-repeat;
+}
+.machineselection-category-row:not(.is-main) .hide-sub svg {
+  height: 100%;
+  width: 100%;
+  stroke: var(--color_text_alternate);
+  fill: var(--color_text_alternate);
+  color: var(--color_text_alternate);
+  transition-property: transform, fill;
+}
+.machineselection-category-row:not(.is-main) .hide-sub:hover svg {
+  stroke: var(--color_highlight);
+  fill: var(--color_highlight);
+  color: var(--color_highlight);
+}
+.machineselection-category-row:not(.is-main) .hide-sub:disabled svg {
+  stroke: var(--color_text_alternate);
+  fill: var(--color_text_alternate);
+  color: var(--color_text_alternate);
+  opacity: 0.5;
+}
+.machineselection-machines-search-div {
+  display: flex;
+  flex-direction: row;
+  justify-content: start;
+  align-items: center;
+  margin: 8px 0;
+}
+.machineselection-machines-search-div .machineselection-machines-title {
+  font-weight: bold;
+  font-size: 0.9em;
+}
+.machineselection-machines-search-div .machineselection-machines-search-input {
+  flex-grow: 1;
+  max-width: 40%;
+  background-color: var(--color_window);
+  color: var(--color_text);
+  border-radius: 6px;
+  outline: 0 none transparent;
+  outline-offset: 0;
+  border: 1px solid var(--color_window_border);
+  font-size: 1em;
+}
+.machineselection-machines-search-div .machineselection-machines-search-input:hover {
+  border-color: var(--color_window_border_hover);
+}
+.machineselection-machines-search-div .machineselection-machines-search-input:focus {
+  border-color: var(--color_highlight);
+}
+.machineselection-machines-search-div .machineselection-clear-search {
+  margin-left: 5px;
+  height: 16px !important;
+  width: 16px !important;
+  background-image: url('../images/machineselection-cancel.svg');
+  background-repeat: no-repeat;
+}
+.machineselection-machines-search-div .machineselection-clear-search svg {
+  height: 100%;
+  width: 100%;
+  stroke: var(--color_text);
+  fill: var(--color_text);
+  color: var(--color_text);
+  transition-property: transform, fill;
+}
+.machineselection-machines-search-div .machineselection-clear-search:hover svg {
+  stroke: var(--color_highlight);
+  fill: var(--color_highlight);
+  color: var(--color_highlight);
+}
+.machineselection-machines-search-div .machineselection-clear-search:disabled svg {
+  stroke: var(--color_text);
+  fill: var(--color_text);
+  color: var(--color_text);
+  opacity: 0.5;
+}
+.machineselection-machines-list-container {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: block;
+  background-color: var(--color_background);
+  color: var(--color_text_alternate);
+}
+.machineselection-machines-list-container .machineselection-machines-list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  background-color: var(--color_background);
+  color: var(--color_text_alternate);
+  font-size: 1.1em;
+  justify-content: space-between;
+}
+.machineselection-machines-list-container .machineselection-machines-list .machines-div {
+  flex-shrink: 0;
+  position: relative;
+  background-color: var(--color_background_alternate);
+  color: var(--color_text);
+  border-radius: 0.2em;
+  overflow: hidden;
+  margin: 3px 2px;
+  padding: 4px 12px;
+  min-width: 49%;
+  box-sizing: border-box;
+  font-weight: normal;
+  cursor: pointer;
+}
+.machineselection-machines-list-container .machineselection-machines-list .machines-div a {
+  color: var(--widget_text);
+}
+.machineselection-machines-list-container .machineselection-machines-list .machines-div::after {
+  content: "";
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 3px;
+}
+.machineselection-machines-list-container .machineselection-machines-list .machines-div:not(.selected) {
+  color: var(--color_text_alternate);
+}
+.machineselection-machines-list-container .machineselection-machines-list .machines-div:not(.selected) .machineselection-add-machine-button {
+  display: block;
+}
+.machineselection-machines-list-container .machineselection-machines-list .machines-div:not(.selected) .machineselection-remove-machine-button {
+  display: none;
+}
+.machineselection-machines-list-container .machineselection-machines-list .machines-div:not(.selected):hover {
+  color: var(--color_text);
+}
+.machineselection-machines-list-container .machineselection-machines-list .machines-div:not(.selected):hover svg {
+  color: var(--color_text);
+}
+.machineselection-machines-list-container .machineselection-machines-list .machines-div.selected {
+  color: var(--color_highlight);
+}
+.machineselection-machines-list-container .machineselection-machines-list .machines-div.selected .machineselection-add-machine-button {
+  display: none;
+}
+.machineselection-machines-list-container .machineselection-machines-list .machines-div.selected .machineselection-remove-machine-button {
+  display: block;
+}
+.machineselection-machines-list-container .machineselection-machines-list .machines-div .machineselection-add-machine-button {
+  float: right;
+  height: 1em;
+  width: 1em;
+  margin: 0 4px;
+  pointer-events: none;
+  background-image: url('../images/machineselection-arrow-right.svg');
+  background-repeat: no-repeat;
+}
+.machineselection-machines-list-container .machineselection-machines-list .machines-div .machineselection-add-machine-button svg {
+  height: 100%;
+  width: 100%;
+  stroke: var(--color_text_alternate);
+  fill: var(--color_text_alternate);
+  color: var(--color_text_alternate);
+  transition-property: transform, fill;
+}
+.machineselection-machines-list-container .machineselection-machines-list .machines-div .machineselection-add-machine-button:hover svg {
+  stroke: var(--color_text);
+  fill: var(--color_text);
+  color: var(--color_text);
+}
+.machineselection-machines-list-container .machineselection-machines-list .machines-div .machineselection-add-machine-button:disabled svg {
+  stroke: var(--color_text_alternate);
+  fill: var(--color_text_alternate);
+  color: var(--color_text_alternate);
+  opacity: 0.5;
+}
+.machineselection-machines-list-container .machineselection-machines-list .machines-div .machineselection-remove-machine-button {
+  float: right;
+  height: 1em;
+  width: 1em;
+  margin: 0 4px;
+  pointer-events: none;
+  background-image: url('../images/machineselection-arrow-left.svg');
+  background-repeat: no-repeat;
+}
+.machineselection-machines-list-container .machineselection-machines-list .machines-div .machineselection-remove-machine-button svg {
+  height: 100%;
+  width: 100%;
+  stroke: var(--color_highlight);
+  fill: var(--color_highlight);
+  color: var(--color_highlight);
+  transition-property: transform, fill;
+}
+.machineselection-machines-list-container .machineselection-machines-list .machines-div .machineselection-remove-machine-button:hover svg {
+  stroke: var(--color_text_alternate);
+  fill: var(--color_text_alternate);
+  color: var(--color_text_alternate);
+}
+.machineselection-machines-list-container .machineselection-machines-list .machines-div .machineselection-remove-machine-button:disabled svg {
+  stroke: var(--color_highlight);
+  fill: var(--color_highlight);
+  color: var(--color_highlight);
+  opacity: 0.5;
+}
+.machineselection-machines-list-container .machineselection-machines-list .machines-div .machines-display {
+  white-space: nowrap;
+  margin-left: 2px;
+  pointer-events: none;
+}
+.machineSelectionDialogPart1 {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+}
+.machineSelectionDialogPart2 {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+}
+.machineSelectionDialogPart2 .machineselection-page2 {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex: 1 1 auto;
+  min-height: 0;
+  border-radius: 12px;
+  border: 1px solid var(--color_window_border);
+  padding: 10px 0px;
+  width: 95%;
+  margin: 10px auto 0 auto;
+  row-gap: 15px;
+  font-size: 1.5em;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-title {
+  font-weight: bold;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-header {
+  font-weight: bold;
+  margin: 3px 28.5px;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-header .machineselection-title {
+  font-size: 1.2em;
+  padding: 4px;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  background-color: var(--color_background);
+  color: var(--color_text_alternate);
+  padding-left: 28.5px;
+  padding-right: 28.5px;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .no-selection {
+  font-style: italic;
+  padding: 4px;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list {
+  display: flex;
+  flex-direction: column;
+  color: var(--color_highlight);
+  font-size: 1.1em;
+  row-gap: 6px;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection {
+  max-height: 30px;
+  position: relative;
+  background-color: var(--color_background_alternate);
+  border-radius: 6px;
+  padding: 4px 12px;
+  overflow: hidden;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection span.machineselection-dynamic-label {
+  float: right;
+  margin: 2px 10px 0 auto !important;
+  padding: 0px 3px !important;
+  background-color: var(--color_highlight);
+  font-weight: bold;
+  font-size: 0.74em;
+  border-radius: 3px;
+  color: var(--color_window_alternate);
+  align-content: center;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection .machineselection-machine-label,
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection .machineselection-group-label {
+  position: relative;
+  background-color: var(--color_background_alternate);
+  color: var(--color_text);
+  border-radius: 0.2em;
+  overflow: hidden;
+  float: right;
+  margin: 2px 10px 0 0 !important;
+  padding: 0px 3px !important;
+  font-size: 0.74em;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection .machineselection-machine-label a,
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection .machineselection-group-label a {
+  color: var(--widget_text);
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection .machineselection-machine-label::after,
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection .machineselection-group-label::after {
+  content: "";
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 3px;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection div,
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection label {
+  position: relative;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection .selection-position {
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection .selection-position .reorderHighlight {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color_highlight);
+  opacity: 0;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection .selection-position .reorderUpButton,
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection .selection-position .reorderDownButton,
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection .selection-position .reorderButton {
+  background-position: center;
+  background-repeat: no-repeat;
+  flex-shrink: 0;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection .selection-position .reorderUpButton {
+  background-image: url('../images/machineselection-caret-up.svg');
+  background-repeat: no-repeat;
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  z-index: 1;
+  cursor: pointer;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection .selection-position .reorderUpButton svg {
+  height: 100%;
+  width: 100%;
+  stroke: var(--color_text_alternate);
+  fill: var(--color_text_alternate);
+  color: var(--color_text_alternate);
+  transition-property: transform, fill;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection .selection-position .reorderUpButton:hover svg {
+  stroke: var(--color_highlight);
+  fill: var(--color_highlight);
+  color: var(--color_highlight);
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection .selection-position .reorderUpButton:disabled svg {
+  stroke: var(--color_text_alternate);
+  fill: var(--color_text_alternate);
+  color: var(--color_text_alternate);
+  opacity: 0.5;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection .selection-position .reorderDownButton {
+  background-image: url('../images/machineselection-caret-down.svg');
+  background-repeat: no-repeat;
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  z-index: 1;
+  cursor: pointer;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection .selection-position .reorderDownButton svg {
+  height: 100%;
+  width: 100%;
+  stroke: var(--color_text_alternate);
+  fill: var(--color_text_alternate);
+  color: var(--color_text_alternate);
+  transition-property: transform, fill;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection .selection-position .reorderDownButton:hover svg {
+  stroke: var(--color_highlight);
+  fill: var(--color_highlight);
+  color: var(--color_highlight);
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection .selection-position .reorderDownButton:disabled svg {
+  stroke: var(--color_text_alternate);
+  fill: var(--color_text_alternate);
+  color: var(--color_text_alternate);
+  opacity: 0.5;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection .selection-position .reorderButton {
+  background-image: url('../images/machineselection-reorder.png');
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  cursor: grab;
+  margin: 2px 4px;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection .selection-position .selection-display {
+  display: inline-block;
+  vertical-align: super;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection .selection-position .remove-button {
+  float: right;
+  height: 1em;
+  width: 1em;
+  margin: 2px;
+  margin-left: 3px;
+  background-image: url('../images/machineselection-times-circle.svg');
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection .selection-position .remove-button svg {
+  height: 100%;
+  width: 100%;
+  stroke: var(--color_text_alternate);
+  fill: var(--color_text_alternate);
+  color: var(--color_text_alternate);
+  transition-property: transform, fill;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection .selection-position .remove-button:hover svg {
+  stroke: var(--color_red);
+  fill: var(--color_red);
+  color: var(--color_red);
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection .selection-position .remove-button:disabled svg {
+  stroke: var(--color_text_alternate);
+  fill: var(--color_text_alternate);
+  color: var(--color_text_alternate);
+  opacity: 0.5;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection .selection-position .selection-left-side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 1 auto;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection .selection-position .selection-right-side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 1 auto;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection[draggable] {
+  user-select: none;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection.dragOverTop {
+  border-top: 2px solid var(--color_highlight);
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-selection-list-container .machineselection-selection-list .machineselection-selection.dragOverBottom {
+  border-bottom: 2px solid var(--color_highlight);
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-preview-header {
+  font-weight: bold;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 3px 28.5px;
+  font-size: 1.2em;
+  align-items: center;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-preview-header .machineselection-preview-title {
+  font-size: 0.9em;
+  font-style: italic;
+  opacity: 0.7;
+  color: var(--color_text);
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-preview-header x-freetext {
+  font-size: 0.6em;
+  font-style: italic;
+  font-weight: normal;
+  color: var(--color_highlight);
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-preview-header .machineselection-usemachines-button {
+  height: 1em;
+  width: 1em;
+  margin-right: 13px;
+  background-image: url('../images/machineselection-arrow-alt-circle-up-solid.svg');
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-preview-header .machineselection-usemachines-button svg {
+  height: 100%;
+  width: 100%;
+  stroke: var(--color_text);
+  fill: var(--color_text);
+  color: var(--color_text);
+  transition-property: transform, fill;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-preview-header .machineselection-usemachines-button:hover svg {
+  stroke: var(--color_highlight);
+  fill: var(--color_highlight);
+  color: var(--color_highlight);
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-preview-header .machineselection-usemachines-button:disabled svg {
+  stroke: var(--color_text);
+  fill: var(--color_text);
+  color: var(--color_text);
+  opacity: 0.5;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-preview-list-container {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding-left: 28.5px;
+  padding-right: 28.5px;
+  color: var(--color_text_alternate);
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-preview-list-container .machineselection-preview-list {
+  box-sizing: border-box;
+  font-size: 10pt;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  position: relative;
+  min-height: 60px;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-preview-list-container .machineselection-preview-list .hidden-content {
+  display: none;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-preview-list-container .machineselection-preview-list > .preview-error,
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-preview-list-container .machineselection-preview-list > .no-machines {
+  width: 100%;
+  padding: 8px 0;
+  font-style: italic;
+  opacity: 0.7;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-preview-list-container .machineselection-preview-list .preview-machine-position {
+  flex: 0 0 33.33%;
+  box-sizing: border-box;
+  padding: 4px;
+  display: block;
+  min-width: 0;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-preview-list-container .machineselection-preview-list .preview-machine-position x-machinedisplay {
+  display: block;
+  font-weight: normal;
+  position: relative;
+  background-color: var(--color_background_alternate);
+  color: var(--color_text);
+  border-radius: 0.2em;
+  opacity: 0.6;
+  padding: 1px 3px;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-preview-list-container .machineselection-preview-list .preview-machine-position x-machinedisplay a {
+  color: var(--widget_text);
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-preview-list-container .machineselection-preview-list .preview-machine-position x-machinedisplay::after {
+  content: "";
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 3px;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-preview-list-container .machineselection-preview-list .preview-machine-position x-machinedisplay .machinedisplay-data {
+  cursor: default;
+  font-size: 1.725em;
+  width: 100%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  display: block;
+}
+.machineSelectionDialogPart2 .machineselection-page2 .machineselection-preview-list-container .machineselection-preview-list .preview-machine-position x-machinedisplay span {
+  color: var(--color_text);
+}
+@media (min-width: 1001px), (min-width: 686px) and (orientation: portrait), (min-width: 686px) and (pointer: fine) {
+  .machineSelectionDialogPart1 {
+    width: 60% !important;
+    flex: 0 0 60% !important;
+    border-right: 1px solid var(--color_window_border);
+  }
+  .machineSelectionDialogPart2 {
+    width: 40% !important;
+    flex: 0 0 40% !important;
+  }
+  .reorderUpButton,
+  .reorderDownButton {
+    display: none !important;
+  }
+  .machineselection-machine-label,
+  .machineselection-group-label {
+    display: none;
+  }
+}
+@media (max-width: 685px), (max-width: 1000px) and (orientation: landscape) and (pointer: coarse) {
+  .reorderButton {
+    display: none !important;
+  }
+  .machineselection-machine-label,
+  .machineselection-group-label {
+    display: none !important;
+  }
+  .machineselection-machines-list-container .machineselection-machines-list {
+    gap: 4px;
+  }
+  .machineselection-machines-list-container .machineselection-machines-list .machines-div {
+    margin: 0;
+    width: 100%;
+    min-width: unset;
+  }
+  .machineselection-selection-list-container {
+    padding-left: 2.5% !important;
+    padding-right: 2.5% !important;
+  }
+  .selection-position {
+    justify-content: flex-start !important;
+    gap: 4px;
+  }
+  .selection-position .selection-left-side {
+    flex: 1 1 auto !important;
+    min-width: 0;
+  }
+  .selection-position .selection-right-side {
+    flex: 0 0 auto !important;
+    margin-left: auto;
+  }
+  .machineselection-page1 .machineselection-switch-group-machines button {
+    font-size: 1em !important;
+    padding: 10px !important;
+  }
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+.pulse-report-hidden {
+  display: none;
+}
+x-reportdatetime {
+  /* To make is(':visible') works */
+  display: block;
+}
+x-reportdatetime.pulse-component-loading .pulse-report-datetime-min-div {
+  display: none !important;
+}
+x-reportdatetime.pulse-component-loading .pulse-report-datetime-max-div {
+  display: none !important;
+}
+x-reportdatetime .pulse-report-isdate .hide-for-full-day {
+  display: none;
+}
+x-reportdatetime .pulse-report-content {
+  display: inline-block;
+  width: 100%;
+  min-height: 2em;
+}
+x-reportdatetime .pulse-report-content .pulse-report-datetime-main-sel-div {
+  display: flex;
+  margin-bottom: 5px;
+  width: 100%;
+}
+x-reportdatetime .pulse-report-content .pulse-report-datetime-main-sel-div .pulse-report-datetime-type-CB {
+  flex-basis: 33%;
+}
+x-reportdatetime .pulse-report-content .pulse-report-datetime-main-sel-div .pulse-report-datetime-past-number {
+  width: 33%;
+  flex-basis: 33%;
+}
+x-reportdatetime .pulse-report-content .pulse-report-datetime-main-sel-div .pulse-report-datetime-past-unit-CB {
+  flex-basis: 34%;
+}
+x-reportdatetime .pulse-report-content .pulse-report-datetime-main-sel-div .pulse-report-datetime-current-CB {
+  flex-basis: 67%;
+}
+x-reportdatetime .pulse-report-content .pulse-report-datetime-min-max-div {
+  display: inline-block;
+  position: relative;
+  width: 100%;
+  min-height: 1em;
+}
+x-reportdatetime .pulse-report-content .pulse-report-datetime-min-max-div .pulse-report-datetime-min-div {
+  display: inline-block;
+  width: 50%;
+}
+x-reportdatetime .pulse-report-content .pulse-report-datetime-min-max-div .pulse-report-datetime-max-div {
+  display: inline-block;
+  width: 50%;
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-datetimepicker {
+  display: block;
+}
+x-datetimepicker .datetimepicker-datetimediv {
+  position: relative;
+  min-height: 1px;
+  padding-left: 15px;
+  padding-right: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5em;
+}
+x-datetimepicker .datetimepicker-input-time {
+  min-width: 140px;
+}
+x-datetimepicker .datetimepicker-input-date {
+  min-width: 140px;
+}
+x-datetimepicker input[type="date"] {
+  appearance: none;
+  -moz-appearance: none;
+  position: relative;
+}
+x-datetimepicker .datetimepicker-input-nullable {
+  margin-left: 6px;
+  vertical-align: bottom;
+}
+x-datetimepicker .datetimepicker-input-nullable-label {
+  margin-left: 6px;
+  vertical-align: bottom;
+  font-style: italic;
+}
+.datetimerange-dialog-divinput {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.datetimerange-dialog-divinput x-datetimepicker .datetimepicker-input-time {
+  font-size: 30px;
+  background-color: var(--color_window);
+  color: var(--color_text_alternate);
+  border-radius: 6px;
+  outline: 0 none transparent;
+  outline-offset: 0;
+  border: 1px solid var(--color_window_border);
+}
+.datetimerange-dialog-divinput x-datetimepicker .datetimepicker-input-time:hover {
+  border-color: var(--color_window_border_hover);
+  color: var(--color_text);
+}
+.datetimerange-dialog-divinput x-datetimepicker .datetimepicker-input-time:focus {
+  border-color: var(--color_highlight);
+  color: var(--color_text);
+}
+.datetimerange-dialog-divinput x-datetimepicker .datetimepicker-input-date {
+  font-size: 30px;
+  background-color: var(--color_window);
+  color: var(--color_text_alternate);
+  border-radius: 6px;
+  outline: 0 none transparent;
+  outline-offset: 0;
+  border: 1px solid var(--color_window_border);
+}
+.datetimerange-dialog-divinput x-datetimepicker .datetimepicker-input-date:hover {
+  border-color: var(--color_window_border_hover);
+  color: var(--color_text);
+}
+.datetimerange-dialog-divinput x-datetimepicker .datetimepicker-input-date:focus {
+  border-color: var(--color_highlight);
+  color: var(--color_text);
+}
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-datepicker {
+  display: block;
+}
+x-datepicker .datepicker-datetimediv {
+  position: relative;
+  min-height: 1px;
+  padding-left: 15px;
+  padding-right: 15px;
+}

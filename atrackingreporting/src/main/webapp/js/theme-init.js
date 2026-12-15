@@ -6,9 +6,7 @@
 // and the config files, so that the theme is set before the first paint.
 //
 // The colors are CSS variables (css/theme-colors.css): switching the theme is only
-// toggling the class "dark" on <html>. Only the style sheets of the web components
-// (pulse.exports.light.css) exist once per theme: both are in the page, and the one
-// of the other theme is disabled with its attribute "media".
+// toggling the class "dark" on <html>, also for the web components (pulse.exports.light.css).
 
 var themeManager = {
   _itemName: 'theme',
@@ -44,15 +42,7 @@ var themeManager = {
   },
 
   _apply: function (name) {
-    var isDark = name == 'dark';
-    document.documentElement.classList.toggle('dark', isDark);
-    var setEnabled = function (id, enabled) {
-      var link = document.getElementById(id);
-      if (link)
-        link.media = enabled ? 'all' : 'not all';
-    };
-    setEnabled('components-dark', isDark);
-    setEnabled('components-light', !isDark);
+    document.documentElement.classList.toggle('dark', name == 'dark');
   }
 };
 

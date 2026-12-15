@@ -122,6 +122,11 @@ strong { font-weight: bold; }
 
 input, button, select { vertical-align: middle; }
 
+/* The style sheet of the web components (pulse.exports.light.css) gives a style to every
+   button: undo what the classes of the buttons of the reports do not set themselves */
+button { position: static; overflow: visible; font-weight: normal; }
+button::after { content: none; }
+
 input[type="text"], input[type="number"], input[type="date"], input[type="time"],
 input[type="datetime"], input[type="datetime-local"], select {
   font-family: Arial, Helvetica, sans-serif;
