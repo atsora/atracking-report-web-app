@@ -29,6 +29,6 @@
     $(function () {
       var time = $('#${scalarParameter.name}_currentvalue').val();
       // Format should already be "HH:mm:ss"
-      $('#${scalarParameter.name}_value').attr('defaultdate', time);
+      $('#${scalarParameter.name}_value').attr('defaulttime', time);
     });
   </script>

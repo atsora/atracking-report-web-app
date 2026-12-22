@@ -64,10 +64,10 @@ function ScalarParameter(element) {
         });
       } break;
       case 'TIMEBOX': {
-        var time = $("#NEW" + this.name)[0].getValueAsIs();
-        if (time != null && time.isValid()) {
+        var time = this._element.find('#' + this.name + '_value')[0].getValueAsIs(); // HH:mm(:ss)
+        if (time != null && time != '') {
           this.value = new Array();
-          this.value[0] = time.format('HH:mm:ss'); // Remove .SSS');
+          this.value[0] = time.length == 5 ? time + ':00' : time; // HH:mm:ss
         }
       } break;
       case 'DATETIMEBOX': {
