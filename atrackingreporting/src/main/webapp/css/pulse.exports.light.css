@@ -5958,3 +5958,18 @@ x-datepicker .datepicker-datetimediv {
   padding-left: 15px;
   padding-right: 15px;
 }
+/*
+ * Copyright (C) 2009-2023 Lemoine Automation Technologies
+ * Copyright (C) 2023-2026 Atsora Solutions
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+x-timepicker {
+  display: block;
+}
+x-timepicker .timepicker-timediv {
+  position: relative;
+  min-height: 1px;
+  padding-left: 15px;
+  padding-right: 15px;
+}
